@@ -2712,6 +2712,57 @@ html[data-cat]:not(.dark) body.pr .cfg-top{background:#F2F1EC!important;color:#1
 .prev-tag{display:inline-block;font:700 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:middle}
 .prev-note{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.35}
 .prev-tag-row{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 2px 4px}
+/* ===== Noticia: cambio de pareja ===== */
+.tr-card{position:relative;overflow:hidden;margin:14px 0;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(150deg,#17171C 0%,#101013 60%,#1A2200 100%);box-shadow:inset 0 0 0 1px rgba(204,255,0,.22),0 30px 60px -40px rgba(204,255,0,.5);color:#F5F5F2;animation:trIn .8s cubic-bezier(.16,1,.3,1) both}
+html[data-cat]:not(.dark) .tr-card{background:linear-gradient(150deg,#15131C 0%,#101013 60%,#1A2200 100%)}
+@keyframes trIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.tr-card.tr-bye{animation:trOut .45s cubic-bezier(.7,0,.84,0) forwards}
+@keyframes trOut{to{opacity:0;transform:translateY(-10px) scale(.97);height:0;margin:0;padding:0}}
+.tr-top{display:flex;align-items:center;gap:10px}
+.tr-eb{display:inline-flex;align-items:center;gap:8px;font:800 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#CCFF00}
+.tr-eb i{width:8px;height:8px;border-radius:50%;background:#CCFF00;box-shadow:0 0 0 0 rgba(204,255,0,.6);animation:trPulse 1.8s infinite}
+@keyframes trPulse{70%{box-shadow:0 0 0 8px rgba(204,255,0,0)}100%{box-shadow:0 0 0 0 rgba(204,255,0,0)}}
+html[data-cat] body .tr-x{margin-left:auto;background:transparent!important;border:0!important;box-shadow:none!important;color:#9A9AA3!important;font-size:16px!important;padding:4px 6px!important;cursor:pointer}
+.tr-swap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:16px 0 12px}
+.tr-side{min-width:0;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tr-lab{display:block;font:800 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9A9AA3;margin-bottom:6px}
+.tr-side b{display:block;font:900 28px/1 Inter,sans-serif;letter-spacing:-.04em}
+.tr-side small{display:block;font-size:11.5px;color:#9A9AA3;margin-top:6px;line-height:1.3}
+.tr-out b{color:#9A9AA3}
+.tr-out s{text-decoration:none;background:linear-gradient(#FF5D5D,#FF5D5D) left 55%/0% 2.5px no-repeat;animation:trStrike .9s cubic-bezier(.16,1,.3,1) .6s forwards}
+@keyframes trStrike{to{background-size:100% 2.5px}}
+.tr-out{animation:trFade 1.2s ease .6s both}
+@keyframes trFade{to{opacity:.6;filter:grayscale(1)}}
+.tr-in{background:rgba(204,255,0,.08);box-shadow:inset 0 0 0 1px rgba(204,255,0,.4),0 14px 40px -18px rgba(204,255,0,.55);animation:trArrive .9s cubic-bezier(.16,1,.3,1) .9s both}
+.tr-in b{color:#CCFF00}
+.tr-in .tr-lab{color:#CCFF00}
+@keyframes trArrive{from{opacity:0;transform:translateX(26px) scale(.94)}}
+.tr-arrow{display:flex;gap:2px}
+.tr-arrow span{width:9px;height:9px;border-top:2.5px solid #CCFF00;border-right:2.5px solid #CCFF00;transform:rotate(45deg);opacity:.2;animation:trChev 1.4s infinite}
+.tr-arrow span:nth-child(2){animation-delay:.15s}.tr-arrow span:nth-child(3){animation-delay:.3s}
+@keyframes trChev{40%{opacity:1}80%,100%{opacity:.2}}
+.tr-txt{font-size:13.5px;color:#C8C8CF;line-height:1.45;margin:0}
+html[data-cat] body .tr-go{margin-top:14px!important;display:inline-flex!important;align-items:center;gap:8px;background:#CCFF00!important;color:#0B0B0D!important;border:0!important;border-radius:999px!important;padding:10px 16px!important;font:800 13.5px Inter,sans-serif!important;box-shadow:none!important;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+html[data-cat] body .tr-go:hover{transform:translateY(-2px)}
+.tr-confetti{position:absolute;right:22%;top:46%;width:0;height:0;pointer-events:none}
+.tr-confetti i{position:absolute;width:6px;height:9px;border-radius:2px;background:#CCFF00;opacity:0;animation:trBoom 1.3s cubic-bezier(.16,1,.3,1) 1.2s forwards;transform:rotate(calc(var(--i)*26deg)) translateY(0)}
+.tr-confetti i:nth-child(3n){background:#F5F5F2}.tr-confetti i:nth-child(4n){background:#2B5BD7}.tr-confetti i:nth-child(5n){background:#FF8FC2}
+@keyframes trBoom{0%{opacity:1;transform:rotate(calc(var(--i)*26deg)) translateY(0)}100%{opacity:0;transform:rotate(calc(var(--i)*26deg)) translateY(-70px) rotate(220deg)}}
+@media (max-width:380px){.tr-side b{font-size:23px}}
+/* contactar con el rival */
+.ct-tip{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:14px;border-radius:18px;background:rgba(37,211,102,.08);box-shadow:inset 0 0 0 1px rgba(37,211,102,.35)}
+.ct-tip .ct-ic{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;background:rgba(37,211,102,.16);color:#25D366}
+.ct-tip .ct-ic .ico{width:20px;height:20px}
+.ct-tip>div{flex:1;min-width:0}.ct-tip b{font-size:14px}.ct-tip p{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--muted)}.ct-tip p b{color:var(--text);font-size:13px}
+html[data-cat] body .ct-x{align-self:center;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--text)!important;font:700 12.5px Inter,sans-serif!important;text-decoration:underline;padding:4px!important;margin:0!important;cursor:pointer}
+.rc-box{display:flex;flex-direction:column;gap:8px;padding:14px 0 4px}
+.rc-wa{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:rgba(37,211,102,.1);box-shadow:inset 0 0 0 1px rgba(37,211,102,.35);color:var(--text);text-decoration:none}
+.rc-wa .ico{width:22px;height:22px;color:#25D366}.rc-wa span{flex:1}.rc-wa b{display:block;font-size:14.5px}.rc-wa small{color:var(--muted);font-size:12px}.rc-wa i{font-style:normal;color:var(--muted);font-size:18px}
+.rc-note{font-size:12px;margin:10px 2px 0}
+.info-steps{margin:6px 0 14px;padding-left:20px;font-size:13.5px;line-height:1.5}.info-steps li{margin:4px 0}
+html[data-cat] body .info-kicker{display:flex!important;align-items:center;gap:8px;background:transparent!important;color:var(--hl-line,#8DB800)!important;-webkit-text-fill-color:currentColor!important;padding:0!important;border:0!important;box-shadow:none!important;font:800 11px Inter,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;margin:16px 0 6px!important}
+html.dark[data-cat] body .info-kicker{color:#CCFF00!important}
+html[data-cat] body .info-kicker::before{content:"";width:16px;height:2px;background:currentColor;border-radius:2px}
 </style>
 </head>
 <body>
@@ -2732,6 +2783,7 @@ html[data-cat]:not(.dark) body.pr .cfg-top{background:#F2F1EC!important;color:#1
 <main class="wrap">
  <div id="homePanel">
   <div id="wxStrip"></div>
+  <div id="homeNews"></div>
   <div id="homeMsg"></div>
   <div id="homeAlerts"></div>
   <div id="homeFriendlies"></div>
@@ -4031,6 +4083,12 @@ function renderInfo(){
        <p><b>C/ José Gutiérrez Abascal, 2<br>28006 Madrid</b></p>
        <p>Los partidos de la liga se disputan en las pistas de la Escuela.</p>
      </div>
+     <div class="info-kicker">Cómo contactar con otra pareja</div>
+     <ol class="info-steps">
+       <li><b>Inicia sesión</b> con tu cuenta (Perfil).</li>
+       <li>En <b>Mis partidos</b>, pulsa <b>«Escribir»</b> en el partido: te salen los WhatsApp de la pareja rival con un mensaje ya escrito.</li>
+       <li>¿Quieres el de otra pareja? <b>Mis partidos → Mi perfil → «Contacto de otras parejas»</b>, elige la pareja y verás sus teléfonos.</li>
+     </ol>
      <div class="info-kicker">Club Deportivo</div>
      <a class="info-social" onclick="trackEvent('instagram_cdindustriales')" href="https://www.instagram.com/cdindustriales/" target="_blank" rel="noopener">@cdindustriales</a>
      <div class="credits">
@@ -4684,6 +4742,7 @@ setInterval(()=>{ if(document.visibilityState==="visible") loadWeather(true).the
 // Iconos dibujados (trazo), en lugar de emoticonos.
 // ---------------------------------------------------------------------------
 const ICONS={
+ wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
  calplus:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v5M9.5 16.5h5"/>',
@@ -5007,6 +5066,7 @@ async function playerDashboard(){
     const si=getMatchSchedule(k,m.home,m.away);
     const btns=[
       status?"":`<button class="pf4-btn pf5-b${hasDate&&daysDiffFromToday(m.when.date)<=0?" pf5-main":""}" onclick="openPlayerProposal('${esc(m.key)}')">${icon("pen")}Resultado</button>`,
+      `<button class="pf4-btn pf5-b" data-opp="${esc(m.opponent)}" data-j="${m.round}" onclick="openRivalContact(this.dataset.opp,this.dataset.j)">${icon("wa")}Escribir</button>`,
       AV_LEAGUES.includes(k)?`<button class="pf4-btn pf5-b" data-opp="${esc(m.opponent)}" onclick="openMatchAvailability(this.dataset.opp)">${icon("clock")}¿Cuándo?</button>`:"",
       si&&si.date&&si.time?`<button type="button" class="cal-btn pf5-b pf5-cal" data-league="${esc(k)}" data-home="${esc(m.home)}" data-away="${esc(m.away)}" title="Añadir a tu calendario" aria-label="Añadir a tu calendario">${icon("calplus")}</button>`:""
     ].join("");
@@ -5046,6 +5106,7 @@ async function playerDashboard(){
    <div class="pf4-pane" data-tab="partidos" ${tab==="partidos"?"":"hidden"}>
     ${AV_LEAGUES.includes(k)?myAvailabilityCardHTML():""}
     ${MR_LEAGUES.includes(k)?matchRequestsHTML(all):""}
+    ${hasLeague?contactTipHTML():""}
     ${changesHTML(k,L)}
     ${agendaHTML}
    </div>
@@ -6347,6 +6408,56 @@ document.body.classList.add("pr");
   document.addEventListener("click",e=>{ if(e.target.closest(".hs-tabs button,.league-tabs button,.liga-sub button,.bottom-nav button,.primary,.hf-pub")&&navigator.vibrate) try{navigator.vibrate(8)}catch(_){} },{passive:true});
 })();
 
+/* ===== Noticias en Inicio: cambio de pareja (estilo «fichaje») ===== */
+const LIGA_NEWS=[
+  {id:"amb2-2026-12",until:"2026-12-21",league:"pro",out:{team:"AMB",who:"Lucas Rojo · David Morales"},in:{team:"AMB2",who:"Rodrigo Álvarez · Aitor Pérez"},
+   text:"AMB deja la liga. AMB2 ocupa su puesto y hereda sus 6 partidos jugados. ¡Bienvenidos a la PRO!"}
+];
+function newsSeen(id){try{return localStorage.getItem("liga_news_"+id)==="1"}catch(_){return false}}
+function closeNews(id){try{localStorage.setItem("liga_news_"+id,"1")}catch(_){} const el=document.querySelector(`.tr-card[data-id="${id}"]`); if(el){ el.classList.add("tr-bye"); setTimeout(renderHomeNews,450); } }
+function renderHomeNews(){
+  const box=document.getElementById("homeNews"); if(!box) return;
+  const today=new Date().toISOString().slice(0,10);
+  const list=LIGA_NEWS.filter(n=>today<=n.until&&!newsSeen(n.id));
+  const key=list.map(n=>n.id).join(","); if(box.dataset.k===key) return; box.dataset.k=key;
+  box.innerHTML=list.map(n=>{const L=db.leagues[n.league];
+    return `<article class="tr-card" data-id="${n.id}" aria-label="Cambio de pareja en ${esc(L?L.name:n.league)}">
+     <div class="tr-top"><span class="tr-eb"><i></i>Cambio de pareja · ${esc(L?L.name:n.league)}</span><button class="tr-x" onclick="closeNews('${n.id}')" aria-label="Cerrar">✕</button></div>
+     <div class="tr-swap">
+      <div class="tr-side tr-out"><span class="tr-lab">Se despide</span><b><s>${esc(n.out.team)}</s></b><small>${esc(n.out.who)}</small></div>
+      <div class="tr-arrow" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="tr-side tr-in"><span class="tr-lab">Llega</span><b>${esc(n.in.team)}</b><small>${esc(n.in.who)}</small></div>
+     </div>
+     <p class="tr-txt">${esc(n.text)}</p>
+     <button class="tr-go" onclick="showTeam('${n.league}','${esc(n.in.team)}')">Ver la ficha de ${esc(n.in.team)} <span aria-hidden="true">→</span></button>
+     <span class="tr-confetti" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</span>
+    </article>`;}).join("");
+}
+(function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ if(currentView==="inicio") renderHomeNews(); }catch(_){} return o; }; })();
+setTimeout(()=>{ try{ if(currentView==="inicio") renderHomeNews(); }catch(_){} },800);
+/* ===== Contactar con la pareja rival ===== */
+function contactTipSeen(){try{return localStorage.getItem("liga_tip_contactos")==="1"}catch(_){return false}}
+function contactTipHTML(){
+  if(contactTipSeen()) return "";
+  return `<div class="ct-tip" id="ctTip"><span class="ct-ic">${icon("wa")}</span><div><b>¿Cómo hablo con mi rival?</b><p>Pulsa <b>«Escribir»</b> en tu partido y te salen sus WhatsApp con un mensaje ya escrito. Para cualquier otra pareja: pestaña <b>Mi perfil → «Contacto de otras parejas»</b>.</p></div><button class="ct-x" onclick="try{localStorage.setItem('liga_tip_contactos','1')}catch(_){};document.getElementById('ctTip').remove()" aria-label="Entendido">Entendido</button></div>`;
+}
+async function openRivalContact(team,round){
+  const solo=(db.leagues[playerSession.league]?.sport==="Tenis");
+  openModal(`<div class="msg-modal"><div class="msg-head"><span class="msg-av">${icon("wa")}</span><div><b>Escribir a ${esc(team)}</b><small>${round?"Jornada "+esc(round)+" · ":""}cerrad día y hora por WhatsApp</small></div><button class="msg-x" onclick="closeModal()" aria-label="Cerrar">✕</button></div>
+   <div id="rcBox" class="rc-box"><p class="muted">Buscando sus teléfonos…</p></div>
+   <p class="muted rc-note">Cuando tengáis día y hora, avisad a la organización (Escribe a Velasco) para que lo apunte en el calendario.</p></div>`);
+  const box=document.getElementById("rcBox");
+  try{
+    if(!contactsCache) contactsCache=await cloudWrite({action:"playerContacts",username:playerSession.username,token:playerSession.token});
+    const c=(contactsCache.contacts||[]).find(x=>x.team===team);
+    const players=(c&&c.players||[]).filter(p=>waNumber(p.phone));
+    const me=String(playerSession.name||"").split(" ")[0];
+    const txt=encodeURIComponent(`¡Hola! Soy ${me}${solo?"":" de "+playerSession.team} (${db.leagues[playerSession.league]?.name||"liga"}). Os escribo para cuadrar nuestro partido${round?" de la jornada "+round:""}. ¿Qué días y horas os vienen bien?`);
+    if(box) box.innerHTML=players.length
+      ?players.map(p=>`<a class="rc-wa" href="https://wa.me/${waNumber(p.phone)}?text=${txt}" target="_blank" rel="noopener">${icon("wa")}<span><b>${esc(p.name)}</b><small>${esc(p.phone)}</small></span><i>›</i></a>`).join("")
+      :`<p class="muted">No tenemos teléfono de ${esc(team)}. Escribe a la organización y te lo pasamos.</p>`;
+  }catch(e){ if(box) box.innerHTML=`<p class="muted">No se ha podido cargar: ${esc(e.message)}</p>`; }
+}
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
