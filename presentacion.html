@@ -338,6 +338,9 @@ footer a:hover{color:var(--text)}
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Parejas sustituidas: sus resultados cuentan para la pareja que las reemplaza
+  const SUCCESSORS = { pro: { "AMB": "AMB2" } };
+  const SUCC = (k, n) => (SUCCESSORS[k] || {})[n] || n;
   const NM = { pro: "PRO", media: "MEDIA", fem: "FEM", mixta: "MIXTA", tenis: "TENIS" };
   const COL = { pro: "#CCFF00", media: "#CCFF00", fem: "#FF8FC2", mixta: "#B69CFF", tenis: "#F06A12" };
 
@@ -399,11 +402,11 @@ footer a:hover{color:var(--text)}
     const rows = {}; teams.forEach(t => rows[t] = { team: t, pj: 0, pg: 0, sd: 0, gd: 0 });
     data.results.filter(r => r.league === k && r.winner).forEach(r => {
       const m = String(r.key).match(/^v2:(.*)\|\|(.*)$/); if (!m) return;
-      const a = decodeURIComponent(m[1]), b = decodeURIComponent(m[2]);
+      const a = SUCC(r.league, decodeURIComponent(m[1])), b = SUCC(r.league, decodeURIComponent(m[2]));
       const match = sched.find(x => (x.home === a && x.away === b) || (x.home === b && x.away === a)) || { home: a, away: b };
       const H = rows[match.home] || (rows[match.home] = { team: match.home, pj: 0, pg: 0, sd: 0, gd: 0 });
       const A = rows[match.away] || (rows[match.away] = { team: match.away, pj: 0, pg: 0, sd: 0, gd: 0 });
-      H.pj++; A.pj++; (r.winner === match.home ? H : A).pg++;
+      H.pj++; A.pj++; (SUCC(r.league, r.winner) === match.home ? H : A).pg++;
       (r.sets || []).forEach(s => { const x = +s[0], y = +s[1]; if (!Number.isFinite(x) || !Number.isFinite(y) || (s[0] === "" && s[1] === "")) return; H.gd += x - y; A.gd += y - x; if (x > y) { H.sd++; A.sd--; } else if (y > x) { A.sd++; H.sd--; } });
     });
     return Object.values(rows).sort((p, q) => q.pg - p.pg || q.sd - p.sd || q.gd - p.gd || p.team.localeCompare(q.team));
@@ -422,12 +425,12 @@ footer a:hover{color:var(--text)}
   const renderFeed = () => {
     const withDate = data.results.filter(r => r.winner).map(r => {
       const m = String(r.key).match(/^v2:(.*)\|\|(.*)$/); if (!m) return null;
-      const a = decodeURIComponent(m[1]), b = decodeURIComponent(m[2]);
+      const a = SUCC(r.league, decodeURIComponent(m[1])), b = SUCC(r.league, decodeURIComponent(m[2]));
       const s = data.schedule.find(x => x.league === r.league && ((x.home === a && x.away === b) || (x.home === b && x.away === a)));
       const home = s ? s.home : a, away = s ? s.away : b;
       const flip = home !== a;
       const sets = (r.sets || []).filter(x => x[0] !== "" && x[1] !== "").map(x => x.join("-")).join(" ");
-      return { k: r.league, home, away, w: r.winner, sets, wo: r.home_note === "NP" || r.away_note === "NP", d: (s?.date || "") + (s?.time || "") + (r.updated_at || "") };
+      return { k: r.league, home, away, w: SUCC(r.league, r.winner), sets, wo: r.home_note === "NP" || r.away_note === "NP", d: (s?.date || "") + (s?.time || "") + (r.updated_at || "") };
     }).filter(Boolean).sort((x, y) => y.d.localeCompare(x.d)).slice(0, 6);
     $("#feed").innerHTML = withDate.map(x => `<div class="res" style="--c:${COL[x.k] || "#CCFF00"}"><span class="lgt">${NM[x.k] || esc(x.k)}</span><span class="t"><span class="${x.w === x.home ? "w" : ""}">${esc(x.home)}</span><span class="${x.w === x.away ? "w" : ""}">${esc(x.away)}</span></span><span class="s">${x.wo ? "W.O." : esc(x.sets)}</span></div>`).join("") || `<p class="muted">Todavía no hay resultados.</p>`;
   };
