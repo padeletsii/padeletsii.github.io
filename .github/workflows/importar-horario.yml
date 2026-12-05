@@ -1,0 +1,33 @@
+name: Importar horario de partidos
+
+# Se lanza a mano (o desde una tarea automática) con el texto del horario en
+# formato web, el mismo que se pega en Admin -> Importar horario.
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Horario en formato web (JORNADA N, días, horas y pistas)"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Importar horario en la web
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          TEXTO: ${{ inputs.texto }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ADMIN_PASSWORD}" ]; then echo "Falta el secreto ADMIN_PASSWORD"; exit 1; fi
+          API="https://sjksfplsiiyaumwjedte.supabase.co/functions/v1/api"
+          KEY="sb_publishable_sxD3OscMCOxhDlWQ55zNIw_Z2hoBpbT"
+          resp=$(curl -sS -X POST "$API" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            --data-urlencode "action=importSchedule" \
+            --data-urlencode "password=${ADMIN_PASSWORD}" \
+            --data-urlencode "text=${TEXTO}")
+          echo "$resp" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d); sys.exit(0 if d.get("ok") else 1)'
