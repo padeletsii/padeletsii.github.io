@@ -2764,6 +2764,16 @@ html[data-cat] body .ct-x{align-self:center;background:transparent!important;bor
 html[data-cat] body .info-kicker{display:flex!important;align-items:center;gap:8px;background:transparent!important;color:var(--hl-line,#8DB800)!important;-webkit-text-fill-color:currentColor!important;padding:0!important;border:0!important;box-shadow:none!important;font:800 11px Inter,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;margin:16px 0 6px!important}
 html.dark[data-cat] body .info-kicker{color:#CCFF00!important}
 html[data-cat] body .info-kicker::before{content:"";width:16px;height:2px;background:currentColor;border-radius:2px}
+/* WhatsApp: enlace discreto (ya está todo el mundo en el grupo) */
+html[data-cat] body .whatsapp-banner.wa-mini{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 16px!important;margin:22px 0 0!important}
+html[data-cat] body.pr .whatsapp-banner.wa-mini .wrap,html[data-cat] body .whatsapp-banner.wa-mini .wrap{display:flex!important;justify-content:center!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html[data-cat] body .whatsapp-banner.wa-mini .wrap::after{display:none!important}
+html[data-cat] body .whatsapp-banner.wa-mini a{display:inline-flex!important;align-items:center;gap:8px;background:transparent!important;color:var(--muted)!important;border:0!important;box-shadow:none!important;padding:8px 10px!important;font:600 13px Inter,sans-serif!important;text-transform:none!important;letter-spacing:0!important;border-radius:999px!important;transition:color .25s}
+html[data-cat] body .whatsapp-banner.wa-mini a:hover{color:var(--text)!important}
+html[data-cat] body .whatsapp-banner.wa-mini svg{width:16px;height:16px;color:#25D366}
+html[data-cat] body .whatsapp-banner.wa-mini a span{font-size:15px;opacity:.7}
+html[data-cat] body.pr .whatsapp-banner.wa-mini>.wrap{display:block!important;text-align:center!important;max-width:none!important;width:auto!important}
+html[data-cat] body .whatsapp-banner.wa-mini a{justify-content:center!important;width:auto!important;max-width:100%}
 </style>
 </head>
 <body>
@@ -2797,7 +2807,7 @@ html[data-cat] body .info-kicker::before{content:"";width:16px;height:2px;backgr
   <div id="content" class="content"></div>
  </section>
 </main>
-<div class="whatsapp-banner"><div class="wrap"><div><strong>Únete al grupo de WhatsApp</strong><span>Por el grupo se concretan los horarios de los partidos.</span></div><a href="https://chat.whatsapp.com/FvMwrv1TFQhBtuukJVumSv?mode=gi_t" target="_blank" rel="noopener">UNIRME AL GRUPO</a></div></div>
+<div class="whatsapp-banner wa-mini"><div class="wrap"><a href="https://chat.whatsapp.com/FvMwrv1TFQhBtuukJVumSv?mode=gi_t" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>Grupo de WhatsApp de la liga<span aria-hidden="true">›</span></a></div></div>
 <footer>
  <div class="ft-tools">
   <button class="ft-btn" onclick="currentView='info';render();window.scrollTo({top:0})">ⓘ Información de la liga</button>
