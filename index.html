@@ -3491,15 +3491,25 @@ function scheduleForLeague(L){
 function leagueKeyFromObject(L){
   return Object.keys(db.leagues).find(k=>db.leagues[k]===L)||currentLeague;
 }
+// Jornada actual automática: la jornada más avanzada que ya está «en marcha»,
+// es decir, con al menos la mitad de sus partidos jugados o con fecha puesta.
+// Así avanza sola según se juega y se meten horarios, y un partido aplazado
+// de una jornada antigua no la deja atascada.
 function currentRoundFor(k){
-  const n=Number(currentRounds[k]||1);
-  return Number.isFinite(n)&&n>0?n:1;
+  const L=db.leagues[k]; if(!L) return 1;
+  const sch=(L.schedule&&L.schedule.length)?L.schedule:[]; if(!sch.length) return 1;
+  let cur=1;
+  sch.forEach((round,r)=>{
+    const busy=round.filter((m,i)=>getResult(L,r,i)?.winner||getMatchSchedule(k,m.home,m.away)?.date).length;
+    if(busy/Math.max(1,round.length)>=0.5) cur=r+1;
+  });
+  return cur;
 }
 function adminRoundControl(k,L){
   if(!admin)return "";
   const rounds=scheduleForLeague(L);
   const cur=Math.min(currentRoundFor(k),Math.max(1,rounds.length));
-  return `<div class="admin-round-box"><div><b>Jornada actual</b><span>La que verán los jugadores de ${esc(L.name)} en su perfil.</span></div><div class="admin-round-actions"><select id="adminCurrentRound">${Array.from({length:Math.max(1,rounds.length)},(_,i)=>`<option value="${i+1}" ${i+1===cur?"selected":""}>Jornada ${i+1}</option>`).join("")}</select><button onclick="saveCurrentRound('${k}')">Guardar jornada</button><button class="secondary" onclick="exportRoundResults(+v('adminCurrentRound')-1,'${k}')">📸 Exportar resultados</button><button class="secondary" onclick="exportRoundResults(+v('adminCurrentRound')-1,'__all')">📸 Todas las ligas</button></div></div>`;
+  return `<div class="admin-round-box"><div><b>Jornada actual: ${cur} (automática)</b><span>Se calcula sola: la jornada más avanzada que ya tiene al menos la mitad de sus partidos jugados o con fecha.</span></div><div class="admin-round-actions"><button class="secondary" onclick="exportRoundResults(${cur-1},'${k}')">📸 Exportar resultados</button><button class="secondary" onclick="exportRoundResults(${cur-1},'__all')">📸 Todas las ligas</button></div></div>`;
 }
 async function saveCurrentRound(k){
   if(!admin)return;
@@ -6137,7 +6147,7 @@ function openRoundExport(){
   const maxR=Math.max(0,...Object.values(db.leagues).map(L=>(L.schedule||[]).length));
   if(!maxR){alert("Todavía no hay jornadas.");return}
   const leagues=Object.entries(db.leagues).filter(([k,L])=>(L.schedule||[]).length);
-  const cur=currentRounds[currentLeague]||1;
+  const cur=currentRoundFor(currentLeague);
   openModal(`<h3>Resultados de una jornada</h3><p class="muted" style="font-size:13px">Genera una imagen por liga con todos los partidos de la jornada (jugados y pendientes).</p>
    <div class="admin-team-form">
     <label>Jornada<select id="rexp_r">${Array.from({length:maxR},(_,i)=>`<option value="${i}" ${i+1===cur?"selected":""}>Jornada ${i+1}</option>`).join("")}</select></label>
