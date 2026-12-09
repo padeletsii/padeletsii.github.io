@@ -2548,7 +2548,8 @@ html.pr-cur-text .pr-cur-dot,html.pr-cur-text .pr-cur-ring{opacity:0!important}
 .pr-cur-ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(204,255,0,.08)}
 .pr-cur-ring.press{width:26px;height:26px;margin:-13px 0 0 -13px}
 .pr-cur-dot.big{width:4px;height:4px;margin:-2px 0 0 -2px}
-html.pr-cursor.pr-cur-on body,html.pr-cursor.pr-cur-on body *:not(input):not(textarea):not(select){cursor:none!important}
+/* el puntero del sistema se queda visible: nunca tiene retardo */
+.pr-cur-dot{display:none!important}
 /* ---------- hover: escala fluida en tarjetas y botones (solo ratón) ---------- */
 @media (hover:hover) and (pointer:fine){
  html[data-cat] body.pr :is(.hf-card,.hs-st,.rr,.journey .match,.pf5,.team-card,.rec,.next-hero){transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1)!important}
@@ -3264,7 +3265,7 @@ function minutesFromHHMM(hhmm){
   return Number(mm[1])*60+Number(mm[2]);
 }
 // Duración estimada de un partido, para saber si "se está jugando ahora mismo".
-const MATCH_DURATION_MIN=120;
+const MATCH_DURATION_MIN=60; // todos los partidos duran 1 hora
 function matchLiveStatus(dateISO,time){
   if(daysDiffFromToday(dateISO)!==0) return null;
   const start=minutesFromHHMM(time);
@@ -4623,11 +4624,13 @@ function wxQuip(t,code,wind,rainLater,day=1){
   if(code>=95) return "Tormenta: hoy ni globos ni bandejas ⛈️";
   if(wxIsRain(code)) return "Pista mojada = resbalones. Mejor aplazar";
   if(rainLater) return `Ojo: lluvia hacia las ${rainLater}. Revisad si suspendéis`;
+  t=Math.round(t);
   if(t>=32) return "Hidrátate, que hoy se suda 🥵";
-  if(t<=7) return "Calienta bien o te lesionas 🥶";
+  if(t<=9) return "Calienta bien o te lesionas 🥶";
   if(wind>=30) return "Viento: excusa perfecta si fallas el globo 💨";
   if(!day) return code<=2?"Noche despejada: mañana, a la pista 🌙":"Noche nublada: a descansar para mañana 😴";
-  if(code===0) return "Crema solar, que no hay excusa 😎";
+  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos 🧣":"Fresco: calienta bien antes de empezar 🧣";
+  if(code===0&&t>=20) return "Crema solar, que no hay excusa 😎";
   if(code<=2) return "Día perfecto para jugar 🎾";
   return "Nublado pero jugable 👌";
 }
@@ -6383,7 +6386,7 @@ document.body.classList.add("pr");
     const txt=e.target.closest&&e.target.closest("input,textarea,[contenteditable]"); document.documentElement.classList.toggle("pr-cur-text",!!txt); },{passive:true});
   addEventListener("pointerdown",()=>ring.classList.add("press")); addEventListener("pointerup",()=>ring.classList.remove("press"));
   document.addEventListener("pointerleave",()=>document.documentElement.classList.remove("pr-cur-on"));
-  (function loop(){ rx+=(x-rx)*.55; ry+=(y-ry)*.55; dot.style.transform=`translate3d(${x}px,${y}px,0)`; ring.style.transform=`translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(loop); })();
+  addEventListener("pointermove",e=>{ const t=`translate3d(${e.clientX}px,${e.clientY}px,0)`; dot.style.transform=t; ring.style.transform=t; },{passive:true});
 })();
 
 /* ===== «¡Qué chulo!»: títulos palabra a palabra, cascada en la clasificación y vibración ===== */
