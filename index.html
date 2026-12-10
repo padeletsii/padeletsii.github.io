@@ -2362,6 +2362,9 @@ html[data-cat] body .am-main{display:flex;align-items:center;gap:12px;width:100%
  .rr-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-weight:600}
  .rr-t span.w{color:var(--text);font-weight:800}
  .rr-s{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+ .rr-s{display:inline-flex;align-items:baseline}
+ .rr-s i{font-style:normal}
+ .rr-s i+i::before{content:"·";opacity:.4;margin:0 7px}
  #content.st-wide{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(320px,30vw,440px);column-gap:24px;align-items:start}
  #content.st-wide>*:not(.st-side){grid-column:1;min-width:0}
  #content.st-wide .st-side{grid-column:2;grid-row:1 / span 20}
@@ -6265,7 +6268,7 @@ function recentResultsHTML(onlyK,n,title){
   const list=recentResults(onlyK,n); if(!list.length) return "";
   return `<div class="hs-h"><b>${title||"Últimos resultados"}</b></div><div class="hs-st rr">${list.map(x=>{
     const hw=x.res.winner===x.m.home;
-    return `<div class="rr-r">${onlyK?"":`<span class="rr-l">${NM[x.k]||x.k}</span>`}<div class="rr-t"><span class="${hw?"w":""}">${esc(x.res.prevTeam&&predecessorOf(x.k,x.m.home)?x.res.prevTeam:x.m.home)}</span><span class="${hw?"":"w"}">${esc(x.res.prevTeam&&predecessorOf(x.k,x.m.away)?x.res.prevTeam:x.m.away)}</span></div><span class="rr-s">${esc(formatScore(x.res).replace(/ · /g," "))}</span></div>`;}).join("")}</div>`;
+    return `<div class="rr-r">${onlyK?"":`<span class="rr-l">${NM[x.k]||x.k}</span>`}<div class="rr-t"><span class="${hw?"w":""}">${esc(x.res.prevTeam&&predecessorOf(x.k,x.m.home)?x.res.prevTeam:x.m.home)}</span><span class="${hw?"":"w"}">${esc(x.res.prevTeam&&predecessorOf(x.k,x.m.away)?x.res.prevTeam:x.m.away)}</span></div><span class="rr-s">${(x.res.wo?"<i>W.O.</i>":"")+((x.res.sets||[]).filter(s=>s[0]!==""&&s[1]!=="").map(s=>`<i>${esc(s[0])}-${esc(s[1])}</i>`).join("")||"<i>Resultado</i>")}</span></div>`;}).join("")}</div>`;
 }
 function renderHomeSide(){
   const box=document.getElementById("homeSide"); if(!box||!db||!db.leagues) return;
