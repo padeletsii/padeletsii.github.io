@@ -2792,7 +2792,7 @@ html[data-cat] body header{overflow:visible!important}
 body.xmas .pr-ball{display:none!important}
 .xm-orn{position:absolute;right:14%;top:0;width:42px;transform-origin:21px 0;animation:xmSwing 3s ease-in-out infinite;z-index:1;pointer-events:none}
 @keyframes xmSwing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-.xm-ground{position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;background:radial-gradient(60% 120% at 20% 100%,#fff 60%,transparent 61%),radial-gradient(50% 120% at 65% 100%,#f2f2f2 60%,transparent 61%),radial-gradient(40% 120% at 95% 100%,#fff 60%,transparent 61%);opacity:.85}
+.xm-ground{display:none!important;position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;background:radial-gradient(60% 120% at 20% 100%,#fff 60%,transparent 61%),radial-gradient(50% 120% at 65% 100%,#f2f2f2 60%,transparent 61%),radial-gradient(40% 120% at 95% 100%,#fff 60%,transparent 61%);opacity:.85}
 body.xmas .pr-hero .pr-eyebrow{color:#FF5D5D!important}
 html[data-cat]:not(.dark) body.xmas .pr-hero .pr-eyebrow{color:#C81E28!important}
 .xm-wr,.xm-modal .g{color:#fff}
@@ -2906,6 +2906,20 @@ html[data-cat] body .wr-x{position:absolute;right:12px;top:calc(env(safe-area-in
 html[data-cat] body .w-acts button{flex:1;border-radius:999px!important;padding:13px!important;font:800 15px Inter,sans-serif!important;border:0!important;box-shadow:none!important;min-height:0!important}
 html[data-cat] body .w-share{background:#CCFF00!important;color:#0B0B0D!important}
 html[data-cat] body .w-again{background:rgba(255,255,255,.12)!important;color:#fff!important}
+
+/* El tiempo en Inicio: discreto y apagado */
+html[data-cat] body #homePanel .wx-strip{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important;text-shadow:none!important;color:var(--text)!important;min-height:0!important;padding:10px 14px!important;gap:12px!important;border-radius:16px!important;margin:0 0 18px!important;flex-wrap:nowrap!important;align-items:center!important}
+html[data-cat]:not(.dark) body #homePanel .wx-strip{background:rgba(0,0,0,.03)!important;border-color:rgba(0,0,0,.08)!important}
+#homePanel .wx-strip .wx-fx,#homePanel .wx-strip .wx-next,#homePanel .wx-strip .wx-sun,#homePanel .wx-strip .wx-sunrays,#homePanel .wx-strip .wx-moon{display:none!important}
+#homePanel .wx-strip .wx-ic{font-size:22px!important;filter:saturate(.35) brightness(.95);opacity:.9}
+#homePanel .wx-strip .wx-t{font-size:22px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--text)}
+#homePanel .wx-strip .wx-mid{flex:1!important}
+#homePanel .wx-strip .wx-mid b{font-size:13px!important;margin:0!important;font-weight:700}
+#homePanel .wx-strip .wx-mid span{font-size:12px!important;color:var(--muted,#8a8a93);opacity:1}
+#homePanel .wx-strip .wx-go{font-size:18px!important;color:var(--muted,#8a8a93);opacity:1}
+#homePanel .wx-strip.wx-alert{border-color:rgba(120,160,220,.25)!important}
+/* aire debajo del resumen del año */
+#homeXmas .xm-wr{margin-bottom:30px}
 </style>
 </head>
 <body>
@@ -6763,7 +6777,7 @@ function applyXmas(){
   const h=document.getElementById("prHero");
   if(h&&!h.dataset.xmas){ h.dataset.xmas="1";
     const e=h.querySelector(".pr-eyebrow"); if(e) e.textContent="Felices fiestas · CD Industriales";
-    h.insertAdjacentHTML("beforeend",'<svg class="xm-orn" viewBox="0 0 46 110" aria-hidden="true"><line x1="23" y1="0" x2="23" y2="52" stroke="#9A9AA3" stroke-width="1.5"/><rect x="16" y="50" width="14" height="9" rx="2" fill="#C9A84A"/><circle cx="23" cy="80" r="22" fill="#CCFF00"/><path d="M3 76 Q23 66 43 76" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><path d="M5 88 Q23 98 41 88" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><circle cx="15" cy="72" r="5" fill="#fff" opacity=".45"/></svg><span class="xm-ground" aria-hidden="true"></span>'); }
+    h.insertAdjacentHTML("beforeend",'<svg class="xm-orn" viewBox="0 0 46 110" aria-hidden="true"><line x1="23" y1="0" x2="23" y2="52" stroke="#9A9AA3" stroke-width="1.5"/><rect x="16" y="50" width="14" height="9" rx="2" fill="#C9A84A"/><circle cx="23" cy="80" r="22" fill="#CCFF00"/><path d="M3 76 Q23 66 43 76" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><path d="M5 88 Q23 98 41 88" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><circle cx="15" cy="72" r="5" fill="#fff" opacity=".45"/></svg>'); }
   // tarjeta del resumen del año
   const hp=document.getElementById("homePanel"), fr=document.getElementById("homeFriendlies");
   if(hp&&!document.getElementById("homeXmas")){ const d=document.createElement("div"); d.id="homeXmas"; const hr=document.getElementById("prHero"); hp.insertBefore(d,hr?hr.nextSibling:hp.firstChild); }
