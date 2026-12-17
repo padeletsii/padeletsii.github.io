@@ -2920,6 +2920,14 @@ html[data-cat]:not(.dark) body #homePanel .wx-strip{background:rgba(0,0,0,.03)!i
 #homePanel .wx-strip.wx-alert{border-color:rgba(120,160,220,.25)!important}
 /* aire debajo del resumen del año */
 #homeXmas .xm-wr{margin-bottom:30px}
+
+/* Últimos resultados: cada set separado */
+html[data-cat] body .rr-s{display:inline-flex!important;align-items:center;gap:6px;flex:0 0 auto}
+html[data-cat] body .rr-s i{font-style:normal!important;margin:0!important;padding:4px 7px;border-radius:8px;background:rgba(255,255,255,.07);font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1}
+html[data-cat]:not(.dark) body .rr-s i{background:rgba(0,0,0,.06)}
+
+/* iPhone: que nada verde ni la nieve toquen la barra de la hora */
+@media (max-width:759px){ .pr-progress{display:none!important} .xm-snow{top:56px!important} }
 </style>
 </head>
 <body>
