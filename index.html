@@ -2972,6 +2972,23 @@ html[data-cat] body .st-r .nm,html[data-cat] body .st-r .nm *,html[data-cat] bod
 .fx.fx-in:not(.fx-done) .rr-s i{animation:fxFlip .5s cubic-bezier(.3,1.4,.4,1) both;animation-delay:calc(var(--fi,0)*70ms + 220ms + var(--fj,0)*110ms);transform-origin:50% 0}
 @keyframes fxRow{from{opacity:0;transform:translateX(-22px)}}
 @keyframes fxFlip{0%{transform:perspective(220px) rotateX(-95deg);opacity:0}60%{opacity:1}100%{transform:none}}
+
+/* ===== H3 · raya de forma ===== */
+html[data-cat] body .st-a .st-r:not(.st-hd),html[data-cat] body #homeSide .hs-r:not(.hd){position:relative}
+.fbar{position:absolute;left:46px;right:16px;bottom:0;height:2px;display:flex;gap:3px;pointer-events:none}
+#homeSide .fbar{left:34px;right:14px}
+.fbar i{flex:1;background:rgba(255,255,255,.09)}
+.fbar i.w{background:var(--hl,#CCFF00);opacity:.75}
+.fbar i.e{background:transparent}
+html[data-cat]:not(.dark) .fbar i{background:rgba(0,0,0,.08)}
+html[data-cat]:not(.dark) .fbar i.w{background:#7FA300;opacity:1}
+html[data-cat]:not(.dark) .fbar i.e{background:transparent}
+#homeSide.hs-tenis .fbar i.w{background:#C4572A}
+html[data-cat] body.pr #homeSide .hs-r .pr-bar{display:none!important}
+.fbar-leg{display:flex;align-items:center;gap:10px;margin:8px 2px 0;font-size:12.5px;line-height:1.35;color:var(--muted,#8a8a93)}
+.fbar-leg.hs{margin:0;padding:10px 16px 12px;border-top:1px solid var(--line)}
+.fbar-leg b{color:var(--text);font-weight:700}
+.fbar.demo{position:static;flex:0 0 46px;height:3px}
 </style>
 </head>
 <body>
@@ -6903,6 +6920,30 @@ function fxPrepare(){
 (function(){ if(typeof renderLiveNow!=="function") return; const _l=renderLiveNow; renderLiveNow=function(){ const o=_l.apply(this,arguments); try{ dedupeLiveNow(); fxPrepare(); }catch(_){} return o; }; })();
 (function(){ if(typeof renderHomeSide!=="function") return; const _h=renderHomeSide; renderHomeSide=function(){ const o=_h.apply(this,arguments); try{ clayMarks(); fxPrepare(); }catch(_){} return o; }; })();
 setTimeout(()=>{ try{ if(currentView==="inicio"){ renderMyNext(); dedupeLiveNow(); } clayMarks(); fxPrepare(); }catch(_){} },1200);
+/* ===== H3 · Forma: raya fina con los últimos 5 partidos ===== */
+function formOf(k){ const L=db.leagues[k], f={}; if(!L) return f;
+  (L.schedule||[]).forEach((rd,r)=>rd.forEach((m,i)=>{ const res=getResult(L,r,i); if(!res||!res.winner) return;
+    [m.home,m.away].forEach(t=>{ (f[t]=f[t]||[]).push(res.winner===t?"w":"l"); }); })); return f; }
+function formBarHTML(arr){ const a=(arr||[]).slice(-5); const w=a.filter(x=>x==="w").length;
+  const cells=Array.from({length:5},(_,i)=>{ const x=a[i-(5-a.length)]; return `<i class="${x||"e"}"></i>`; }).join("");
+  return `<span class="fbar" role="img" aria-label="Últimos ${a.length} partidos: ${w} ganados, ${a.length-w} perdidos" title="Últimos ${a.length} partidos: ${w} ganados, ${a.length-w} perdidos">${cells}</span>`; }
+const FBAR_LEG=`<span class="fbar demo" aria-hidden="true"><i class="w"></i><i class="w"></i><i class="l"></i><i class="w"></i><i class="l"></i></span><span>Raya bajo cada nombre: sus últimos 5 partidos. <b>Encendido</b>, ganó; apagado, perdió.</span>`;
+function addForm(){
+  const sa=document.querySelector("#content .st-a");
+  if(sa&&currentView==="standings"&&db.leagues[currentLeague]){ const f=formOf(currentLeague);
+    sa.querySelectorAll(".st-r:not(.st-hd)").forEach(r=>{ if(r.querySelector(".fbar")) return; const nm=r.querySelector(".nm"); if(!nm) return; r.insertAdjacentHTML("beforeend",formBarHTML(f[nm.textContent.trim()])); });
+    const note=sa.querySelector(".st-note"); if(note&&!sa.querySelector(".fbar-leg")) note.insertAdjacentHTML("afterend",`<p class="fbar-leg">${FBAR_LEG}</p>`); }
+  const hs=document.querySelector("#homeSide .hs-st");
+  if(hs){ const on=hs.querySelector(".hs-tabs button.on"); const NMR={PRO:"pro",MEDIA:"media",FEM:"fem",MIXTA:"mixta",TENIS:"tenis"}; const k=on&&NMR[on.textContent.trim()];
+    if(k&&db.leagues[k]){ const f=formOf(k);
+      hs.querySelectorAll(".hs-r:not(.hd)").forEach(r=>{ if(r.querySelector(".fbar")) return; const b=r.querySelector("b"); if(!b) return; r.insertAdjacentHTML("beforeend",formBarHTML(f[b.textContent.trim()])); });
+      const ft=hs.querySelector(".hs-ft"); if(ft&&!hs.querySelector(".fbar-leg")) ft.insertAdjacentHTML("afterend",`<p class="fbar-leg hs">${FBAR_LEG}</p>`); } }
+}
+(function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ addForm(); setTimeout(addForm,60); }catch(_){} return o; }; })();
+(function(){ if(typeof renderHomeSide!=="function") return; const _h=renderHomeSide; renderHomeSide=function(){ const o=_h.apply(this,arguments); try{ addForm(); setTimeout(addForm,60); }catch(_){} return o; }; })();
+setTimeout(()=>{ try{ addForm(); }catch(_){} },1400);
+(function(){ const c=document.getElementById("content"); if(!c||!("MutationObserver" in window)) return; let t=0;
+  new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{ try{ addForm(); fxPrepare(); }catch(_){} },30); }).observe(c,{childList:true,subtree:false}); })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
