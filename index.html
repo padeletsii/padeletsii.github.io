@@ -3114,6 +3114,26 @@ html[data-cat="tenis"] .tl-r.q .p{background:none;color:#D9693A}
 /* Z · «Qué se juega» oculto si no hay partidos con fecha */
 #liveNow:empty{display:none!important}
 #prShLive:has(+ #liveNow:empty){display:none!important}
+
+/* ===== X · Agenda de la semana ===== */
+#homeAgenda{margin:6px 0 26px}#homeAgenda:empty{display:none}
+.ag7-h .eb{font:700 11.5px Inter,sans-serif;letter-spacing:.14em;color:var(--hl-line,#8DB800);text-transform:uppercase}
+html.dark .ag7-h .eb{color:var(--hl,#CCFF00)}
+.ag7-h h3{font:900 30px/1.05 Inter,sans-serif!important;letter-spacing:-.035em;color:var(--text);margin:8px 0 10px!important;text-transform:none!important}
+.ag7-d{font:800 12px Inter,sans-serif;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.ag7-r{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ag7-r time{font:700 15px ui-monospace,Menlo,monospace;color:var(--text)}.ag7-r time small{display:block;font:600 11.5px Inter,sans-serif;color:var(--muted);margin-top:1px}
+.ag7-r b{display:block;font-size:14.5px;font-weight:700;color:var(--text);line-height:1.3;min-width:0}
+.ag7-r b .team-link{color:inherit!important;font:inherit!important;background:none!important;padding:0!important;border:0!important}
+.ag7-r b i{font-style:normal;color:var(--muted);font-weight:500;margin:0 6px;font-size:12px}
+.ag7-c{font:800 10px Inter,sans-serif;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:3px 6px;border-radius:4px}
+.ag7-c.t{color:#D9693A;border-color:rgba(217,105,58,.4)}
+.ag7-r.me b{color:var(--hl-line,#8DB800)}html.dark .ag7-r.me b{color:var(--hl,#CCFF00)}
+/* ===== Y · Cómo va cada rival ===== */
+.tp-rv{display:flex;gap:8px;align-items:center;margin-top:3px;font-size:12px;color:var(--muted);font-weight:600}
+.tp-rv .f{display:flex;gap:2px}.tp-rv .f i{width:9px;height:3px;background:var(--line)}
+.tp-rv .f i.w{background:var(--hl-line,#8DB800)}html.dark .tp-rv .f i.w{background:var(--hl,#CCFF00)}
+html[data-cat="tenis"] .tp-rv .f i.w{background:#D9693A}
 </style>
 </head>
 <body>
@@ -3692,6 +3712,7 @@ function renderLiveNow(){
   }else if(!live.length){
     html+=`<div class="livenow-empty">Hoy no hay partidos programados.</div>`;
   }
+  { const ag=document.getElementById("homeAgenda"); if(ag&&ag.innerHTML.trim()) upcoming.length=0; } /* la semana va en la agenda */
   if(upcoming.length){
     const groups=[];
     let lastDate=null,groupArr=null;
@@ -4287,7 +4308,9 @@ function showTeam(k,name){
  const chart=n>=2?`<div class="tp-ch"><div class="tp-chh"><span>Posición jornada a jornada</span><span>${pos+1}º ahora</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Posición por jornada: ${posHist.join(", ")}"><line x1="0" x2="${W}" y1="${ys(cupN+.5)}" y2="${ys(cupN+.5)}" class="cup"/><text x="${W-2}" y="${ys(cupN+.5)-5}" text-anchor="end">Copa</text><path d="${posHist.map((v,i)=>(i?"L":"M")+xs(i).toFixed(1)+" "+ys(v).toFixed(1)).join(" ")}" class="ln"/>${posHist.map((v,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="${i===n-1?4.5:2.5}" class="${i===n-1?"last":""}"/>`).join("")}</svg></div>`:"";
  const fmtW=w=>w&&w.date?new Date(w.date+"T12:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"})+(w.time?" · "+w.time:"")+(w.court?" · "+w.court:""):"";
  const rowP=x=>`<div class="tp-row tp-stk"><span class="j">J${x.r+1}</span><div>${x.res.prevTeam?`<small class="tp-prev">Jugado por ${esc(x.res.prevTeam)}</small>`:""}<div class="msb msb-sm">${msbRow(k,x.m.home,x.res,1)}${msbRow(k,x.m.away,x.res,0)}</div></div></div>`;
- const rowN=x=>{const f=fmtW(x.when); return `<div class="tp-row pend"><span class="j">J${x.r+1}</span><span class="o">${esc(x.opponent)}<small class="${f?"d":""}">${f||"Sin fecha"}</small></span><span></span><span></span></div>`};
+ const rowN=x=>{const f=fmtW(x.when); const rs=standings.findIndex(z=>z.team===x.opponent), rst=standings[rs], rf=(lastOf[x.opponent]||[]).slice(-5);
+   return `<div class="tp-row pend"><span class="j">J${x.r+1}</span><span class="o">${esc(x.opponent)}${rst&&L.complete?`<span class="tp-rv">${rs+1}º · ${rst.pg}–${rst.pp}${rf.length?`<span class="f">${rf.map(w=>`<i class="${w?"w":""}"></i>`).join("")}</span>`:""}</span>`:""}<small class="${f?"d":""}">${f||"Sin fecha"}</small></span><span></span><span></span></div>`};
+ const lastOf={}; (L.schedule||[]).forEach((round,r)=>round.forEach((m,i)=>{const rr=getResult(L,r,i); if(!rr||!rr.winner) return; [m.home,m.away].forEach(n=>(lastOf[n]=lastOf[n]||[]).push(rr.winner===n));}));
  const pred=predecessorOf(k,name);
  openModal(`<div class="tp2">
  <div class="eb">${esc(L.name)} · ${pos+1}º de ${N}</div><h3>${esc(t.team)}</h3>${(()=>{const pp=[t.p1,t.p2].filter(x=>x&&nameCase(x)!==nameCase(t.team));return pp.length?`<div class="pl">${pp.map(esc).join(" · ")}</div>`:""})()}
@@ -4497,6 +4520,7 @@ function drawGallery(){
  else up=`<div class="muted" style="margin-bottom:10px;font-size:12.5px">Inicia sesión en <b>Mis partidos</b> para subir tus fotos de la liga.</div>`;
  const pend=admin&&galPending.length?`<div class="gal-pending"><h4>${icon("inbox","em")} Fotos pendientes de aprobar (${galPending.length})</h4>${galPending.map((it,i)=>`<div class="gal-pcard"><img src="${esc(it.image)}" alt="" onclick="openPendingPhoto(${i})"><div class="gal-pinfo"><b>${esc(it.author||"")}</b><span>${esc(it.caption||"Sin pie de foto")}</span><div class="gal-pend-actions"><button onclick="reviewPhoto('${esc(it.id)}','approve')">✓ Aprobar</button><button class="danger" onclick="reviewPhoto('${esc(it.id)}','reject')">✕ Rechazar</button></div></div></div>`).join("")}</div>`:"";
  box.innerHTML=up+pend+((galItems||[]).length?`<div class="gal-grid">${galItems.map((it,i)=>`<button class="gal-item" onclick="openPhoto(${i})"><img loading="lazy" src="${esc(it.image)}" alt="${esc(it.caption||"Foto de la liga")}">${it.caption||it.author?`<span>${esc(it.caption||"")}${it.author?` <em>${icon("camera","em")} ${esc(nameCase(it.author))}</em>`:""}</span>`:""}</button>`).join("")}</div>`:`<div class="muted">Todavía no hay fotos. ¡Pronto subiremos las de las primeras jornadas!</div>`);
+ { const sec=box.closest(".gal-section"); if(sec) sec.style.display=(!(galItems||[]).length&&!admin&&!playerSession&&!(galPending||[]).length)?"none":""; } /* fotos: oculto si no hay */
 }
 function openPendingPhoto(i){const it=galPending[i]; if(!it) return; openModal(`<img class="gal-big" src="${esc(it.image)}" alt=""><p style="margin:10px 0">${esc(it.author||"")}${it.caption?" · "+esc(it.caption):""}</p><div class="admin-round-actions"><button onclick="reviewPhoto('${esc(it.id)}','approve')">Aprobar</button><button class="danger" onclick="reviewPhoto('${esc(it.id)}','reject')">Rechazar</button><button class="secondary" onclick="closeModal()">Cerrar</button></div>`)}
 async function reviewPhoto(id,decision){
@@ -7060,7 +7084,7 @@ function renderMyNext(){
   window._myNext=m;
   box.innerHTML=`<section class="my-next" aria-label="Tu próximo partido">
     <div class="mn-top"><span>Tu próximo partido</span><span>Jornada ${m.round}</span></div>
-    <div class="mn-vs"><b>${esc(playerSession.team)}</b><i>contra</i><b>${esc(m.opponent)}</b></div>
+    <div class="mn-vs"><b>${esc(playerSession.team)}</b><i>vs</i><b>${esc(m.opponent)}</b></div>
     ${hasDate?flapHTML(m.when):`<div class="mn-when no">${esc(when)}</div>`}
     <div class="mn-acts"><button class="mn-a go" onclick="openRivalContact(window._myNext.opponent,window._myNext.round)">${icon("wa")}Escribir${solo?"le":"les"}</button><button class="mn-a" onclick="openPlayerProposal(window._myNext.key)">${icon("pen")}Poner resultado</button></div>
   </section>`;
@@ -7169,6 +7193,29 @@ function nameCase(v){ const s=String(v??"").trim(); if(!s||/^por confirmar$/i.te
   return s.toLowerCase().split(/(\s+|-)/).map((w,i)=>!w||/^(\s+|-)$/.test(w)?w:(i>0&&NC_LOW.has(w)?w:w.charAt(0).toUpperCase()+w.slice(1))).join(""); }
 function normPeopleNames(){ try{ Object.values(db.leagues||{}).forEach(L=>(L.teams||[]).forEach(t=>{ if(t.p1) t.p1=nameCase(t.p1); if(t.p2) t.p2=nameCase(t.p2); })); }catch(_){} }
 (function(){ const _r=render; render=function(){ normPeopleNames(); return _r.apply(this,arguments); }; })();
+
+/* ===== X · Agenda de la semana ===== */
+function renderAgenda(){
+ const hp=document.getElementById("homePanel"), ln=document.getElementById("liveNow"); if(!hp||!ln) return;
+ let box=document.getElementById("homeAgenda");
+ if(!box){ box=document.createElement("section"); box.id="homeAgenda"; }
+ if(box.previousElementSibling!==ln) ln.insertAdjacentElement("afterend",box);
+ let list=[]; try{ list=getAllScheduledMatches().filter(m=>{const d=daysDiffFromToday(m.date); return d>=1&&d<=6;}); }catch(_){}
+ list.sort((a,b)=>(a.date+(a.time||"99:99")).localeCompare(b.date+(b.time||"99:99")));
+ const key=list.map(m=>[m.league,m.home,m.away,m.date,m.time,m.court].join("|")).join(";");
+ if(box.dataset.k===key&&box.innerHTML) return; box.dataset.k=key;
+ if(!list.length){ box.innerHTML=""; return; }
+ const NM={pro:"PRO",media:"MEDIA",fem:"FEM",mixta:"MIXTA",tenis:"TENIS"}, me=playerSession&&playerSession.team;
+ const DW=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+ const dayLbl=iso=>{const d=new Date(iso+"T12:00"), r=daysDiffFromToday(iso); return (r===1?"Mañana · ":"")+DW[d.getDay()]+" "+d.getDate();};
+ let html=`<div class="ag7-h"><span class="eb">Esta semana</span><h3>Quién juega y cuándo.</h3></div>`, last="";
+ list.forEach(m=>{ if(m.date!==last){ html+=`<div class="ag7-d">${esc(dayLbl(m.date))}</div>`; last=m.date; }
+   const mine=me&&(m.home===me||m.away===me), ct=m.court?String(m.court):"";
+   html+=`<div class="ag7-r${mine?" me":""}"><time>${esc(m.time||"--:--")}${ct?`<small>${esc(ct)}</small>`:""}</time><b>${teamLinkHTML(m.league,m.home)}<i>vs</i>${teamLinkHTML(m.league,m.away)}</b><span class="ag7-c${m.league==="tenis"?" t":""}">${NM[m.league]||esc(m.leagueName)}</span></div>`; });
+ box.innerHTML=html;
+}
+(function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ if(currentView==="home") renderAgenda(); }catch(_){} return o; };
+  if(typeof renderLiveNow==="function"){ const _l=renderLiveNow; renderLiveNow=function(){ try{ renderAgenda(); }catch(_){} return _l.apply(this,arguments); }; } })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
