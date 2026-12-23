@@ -3090,6 +3090,23 @@ html[data-cat="tenis"] .msb-r.w::before{border-left-color:#D9693A}
 .tp-row.tp-stk{grid-template-columns:34px 1fr}
 .tp-prev{display:block;font-size:11.5px;color:var(--muted);opacity:.7;margin:0 0 2px 12px}
 .pf-match-vs .msb-sm{min-width:0}
+
+/* ===== T · Parejas en lista ===== */
+.tl{margin:4px 0 6px}
+.tl-s{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 12px;background:var(--soft,rgba(255,255,255,.05));border:1px solid var(--line);border-radius:8px;color:var(--text);font:500 15px Inter,sans-serif}
+.tl-h{display:flex;justify-content:space-between;font:800 12px Inter,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;padding:4px 2px 6px;border-bottom:1px solid var(--line)}
+.tl-r{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.tl-r[hidden]{display:none}
+.tl-r .p{font:700 13px Inter,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-r.q .p{color:var(--hl-line,#8DB800)}html.dark .tl-r.q .p{color:var(--hl,#CCFF00)}
+.tl-n{min-width:0}.tl-n b{display:block;font-size:15.5px;font-weight:800;color:var(--text)}
+.tl-n small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35;font-weight:500}
+.tl-r .f{display:flex;gap:2px}.tl-r .f i{width:10px;height:3px;background:var(--line)}
+.tl-r .f i.w{background:var(--hl-line,#8DB800)}html.dark .tl-r .f i.w{background:var(--hl,#CCFF00)}
+html[data-cat="tenis"] .tl-r .f i.w,html[data-cat="tenis"] .tl-r.q .p{background:#D9693A}
+html[data-cat="tenis"] .tl-r.q .p{background:none;color:#D9693A}
+.tl-none{color:var(--muted);font-size:14px;padding:14px 2px}
+@media(hover:hover){.tl-r:hover .tl-n b{text-decoration:underline;text-underline-offset:3px}}
 </style>
 </head>
 <body>
@@ -4192,7 +4209,27 @@ async function copyTeamSql(btn){
     alert("No se ha podido copiar automáticamente. Te he seleccionado el texto de arriba: pulsa Cmd/Ctrl+C.");
   }
 }
-function renderTeams(L){document.getElementById("content").innerHTML=adminTeamManageBox(L)+teamsCards(L)}
+function renderTeams(L){document.getElementById("content").innerHTML=adminTeamManageBox(L)+teamsListHTML(L)}
+/* ===== T · Parejas en lista ===== */
+function teamsListHTML(L){
+ const k=leagueKeyFromObject(L), tenis=L.sport==="Tenis", S=L.complete||L.provisional?calcStandings(L):L.teams.map(t=>({team:t.team}));
+ const cut=8, last={};
+ (L.schedule||[]).forEach((round,r)=>round.forEach((m,i)=>{const res=getResult(L,r,i); if(!res||!res.winner) return; [m.home,m.away].forEach(n=>{(last[n]=last[n]||[]).push(res.winner===n)}); }));
+ const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const rows=S.map((s,i)=>{const t=L.teams.find(x=>x.team===s.team); if(!t) return "";
+   const f=(last[t.team]||[]).slice(-5), played=L.complete&&f.length;
+   const ppl=tenis?"":[t.p1,t.p2].filter(Boolean).map(esc).join(" · ");
+   return `<button type="button" class="tl-r${L.complete&&i<cut?" q":""}" data-q="${esc(norm([t.team,t.p1,t.p2].join(" ")))}" onclick="showTeam('${k}',this.dataset.t)" data-t="${esc(t.team)}">
+   <span class="p">${L.complete?(i+1)+"º":""}</span><span class="tl-n"><b>${esc(t.team)}</b>${ppl?`<small>${ppl}</small>`:""}</span>
+   <span class="f" aria-label="${played?`Últimos ${f.length}: ${f.filter(Boolean).length} ganados`:"Sin partidos"}">${played?f.map(w=>`<i class="${w?"w":""}"></i>`).join(""):""}</span></button>`;}).join("");
+ return `<div class="tl"><input type="search" class="tl-s" placeholder="Buscar ${tenis?"jugador":"pareja o jugador"}…" aria-label="Buscar" oninput="teamsFilter(this)">
+ <div class="tl-h"><span>${L.teams.length} ${tenis?"jugadores":"parejas"}</span>${L.complete?"<span>Últimos 5</span>":""}</div>${rows}<p class="tl-none" hidden>No hay nadie con ese nombre.</p></div>`;
+}
+function teamsFilter(inp){
+ const q=inp.value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(); let n=0;
+ inp.closest(".tl").querySelectorAll(".tl-r").forEach(r=>{const ok=!q||r.dataset.q.includes(q); r.hidden=!ok; if(ok)n++;});
+ const e=inp.closest(".tl").querySelector(".tl-none"); if(e) e.hidden=n>0;
+}
 function computeBadges(list,name){
  // list: [{m:{home,away}, res}] solo partidos con ganador
  const out=[]; let run=0,best=0,clean=0,comeback=0,wins=0,losses=0;
@@ -4249,7 +4286,7 @@ function showTeam(k,name){
  const rowN=x=>{const f=fmtW(x.when); return `<div class="tp-row pend"><span class="j">J${x.r+1}</span><span class="o">${esc(x.opponent)}<small class="${f?"d":""}">${f||"Sin fecha"}</small></span><span></span><span></span></div>`};
  const pred=predecessorOf(k,name);
  openModal(`<div class="tp2">
- <div class="eb">${esc(L.name)} · ${pos+1}º de ${N}</div><h3>${esc(t.team)}</h3><div class="pl">${[t.p1,t.p2].filter(Boolean).map(esc).join(" · ")}</div>
+ <div class="eb">${esc(L.name)} · ${pos+1}º de ${N}</div><h3>${esc(t.team)}</h3>${(()=>{const pp=[t.p1,t.p2].filter(x=>x&&nameCase(x)!==nameCase(t.team));return pp.length?`<div class="pl">${pp.map(esc).join(" · ")}</div>`:""})()}
  ${pred?`<div class="prev-note">Sustituye a <b>${esc(pred.team)}</b> (${esc(pred.p1)} y ${esc(pred.p2)}). Hereda su puesto y sus partidos jugados.</div>`:""}
  <div class="tprec"><div><b>${st.pg}<i>–</i>${st.pp}</b><span>partidos</span></div><div><b>${st.sf}<i>–</i>${st.sc}</b><span>sets</span></div><div><b>${st.jf}<i>–</i>${st.jc}</b><span>juegos</span></div></div>
  ${chart}
