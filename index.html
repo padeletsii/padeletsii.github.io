@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Liga Pádel ETSII</title>
+<meta name="description" content="Clasificación, partidos y resultados de la liga interna de pádel y tenis de la ETSII (UPM) · CD Industriales, temporada 2026/27.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Liga Pádel ETSII">
+<meta property="og:title" content="Liga Pádel ETSII · Clasificación y partidos">
+<meta property="og:description" content="La liga de pádel y tenis de la ETSII. Mira cómo va tu pareja, tu próximo partido y los resultados.">
+<meta property="og:url" content="https://padeletsii.github.io/">
+<meta property="og:image" content="https://padeletsii.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Escudo de la Liga Pádel ETSII y el titular «La liga de pádel y tenis de la ETSII».">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1027,7 +1039,7 @@ body.tennis-theme .livenow-day-label{color:#fff;background:#e8600a}
   transition:transform .15s ease,box-shadow .15s ease}
 .livenow-match:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 .livenow-match-big{border:2px solid #c0261f;background:#fff5f4;position:relative}
-.livenow-match-big::before{content:"🔴 EN JUEGO";position:absolute;top:-11px;left:10px;
+.livenow-match-big::before{content:"● EN JUEGO";position:absolute;top:-11px;left:10px;
   background:#c0261f;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.03em;
   padding:2px 8px;border-radius:999px}
 .livenow-league{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted,#777);margin-bottom:4px}
@@ -2135,6 +2147,8 @@ body:not(.admin-mode) .sync-status.ok{display:none!important}
 footer .ft-admin{font-size:12px;padding:6px 12px;color:var(--muted)}
 /* ---- Iconos dibujados y pantalla de Configuración ---- */
 .ico{width:20px;height:20px;flex:0 0 auto;display:inline-block;vertical-align:middle}
+.ico.em{width:1.1em;height:1.1em;vertical-align:-.2em;stroke-width:2}.ico.wi{width:1em;height:1em;vertical-align:-.12em;stroke-width:1.8}.ico.fab-u{width:60%;height:60%}
+.pf4-menu button span .ico{width:19px;height:19px;color:var(--hl-line,#8DB800)}.bdg i .ico{color:var(--hl-line,#8DB800)}
 .pf4-gear{border:1px solid var(--line);background:var(--paper);color:var(--text);width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:6px}
 .cfg-page{position:fixed;inset:0;z-index:19;background:var(--cream,#f4f3ef);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;visibility:hidden}
 .cfg-page.open{transform:none;visibility:visible}
@@ -2989,15 +3003,40 @@ html[data-cat] body.pr #homeSide .hs-r .pr-bar{display:none!important}
 .fbar-leg.hs{margin:0;padding:10px 16px 12px;border-top:1px solid var(--line)}
 .fbar-leg b{color:var(--text);font-weight:700}
 .fbar.demo{position:static;flex:0 0 46px;height:3px}
+
+/* ===== M · Marcador de paletas ===== */
+.flap{display:flex;flex-wrap:nowrap;gap:3px;margin:10px 0 2px;perspective:300px}
+.flap span{position:relative;display:grid;place-items:center;flex:1 1 0;min-width:0;max-width:24px;height:32px;padding:0;background:#050506;color:#F2F1EC;font:800 17px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transform-origin:50% 50%}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.9);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.flap span.gap{background:none;box-shadow:none;flex:0 0 6px}.flap span.gap::after{display:none}
+.flap span.hl{color:var(--hl,#CCFF00)}
+.flap span.go{animation:flapTick .07s linear}
+@keyframes flapTick{0%{transform:rotateX(0)}50%{transform:rotateX(-70deg)}100%{transform:rotateX(0)}}
+.flap-sub{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px}
+/* ===== J · Foco que sigue al ratón (ordenador) ===== */
+.spot-l{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:3}
+.spot-l::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),var(--hl,#CCFF00),color-mix(in srgb,var(--hl,#CCFF00) 30%,transparent) 40%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.spot-l::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--hl,#CCFF00) 10%,transparent),transparent 60%)}
+.spot-on>.spot-l{opacity:1}
+/* ===== N · Pelota que bota mientras carga ===== */
+.bload{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0 16px;color:var(--muted);font-size:13px;font-weight:600}
+.bload .bl-k{position:relative;width:40px;height:48px}
+.bload .bl-b{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--hl,#CCFF00);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12);animation:blBounce .62s cubic-bezier(.5,0,.5,1) infinite alternate}
+.bload .bl-b::before{content:"";position:absolute;inset:2px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);border-top-color:transparent;border-bottom-color:transparent;transform:rotate(20deg)}
+.bload .bl-s{position:absolute;left:50%;bottom:0;width:22px;height:4px;margin-left:-11px;border-radius:50%;background:currentColor;opacity:.35;animation:blShadow .62s cubic-bezier(.5,0,.5,1) infinite alternate}
+@keyframes blBounce{0%{transform:translateY(0) scale(1)}86%{transform:translateY(27px) scale(1,1)}100%{transform:translateY(30px) scale(1.18,.82)}}
+@keyframes blShadow{0%{transform:scale(.45);opacity:.12}100%{transform:scale(1);opacity:.4}}
+html[data-cat="tenis"] .bload .bl-b{background:#D9693A}
+@media(prefers-reduced-motion:reduce){.bload .bl-b,.bload .bl-s{animation:none!important}.flap span.go{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="promoBanner"></div>
-<div id="adminbar" class="adminbar"><div class="wrap"><b>MODO ADMINISTRADOR</b><div><button class="secondary" onclick="openAdminInbox()">Mensajes<span id="adminMsgCount"></span></button> <button class="secondary" onclick="openBroadcast()">Enviar aviso</button> <button class="secondary" onclick="openPromoBannerAdmin()">Publicidad</button> <button class="secondary" onclick="showAnalytics()">Estadísticas</button> <details class="admin-dl"><summary class="secondary">⬇ Descargas</summary><div class="admin-dl-menu"><button onclick="this.closest('details').open=false;exportAllStandings()">🏆 Clasificaciones (imágenes)</button><button onclick="this.closest('details').open=false;openRoundExport()">📸 Resultados de una jornada</button><button onclick="this.closest('details').open=false;downloadUpdatedSite()">🌐 Web actualizada</button><button onclick="this.closest('details').open=false;exportData()">💾 Copia de seguridad</button></div></details> <button class="danger" onclick="toggleAdmin(false)">Salir</button></div></div></div>
+<div id="adminbar" class="adminbar"><div class="wrap"><b>MODO ADMINISTRADOR</b><div><button class="secondary" onclick="openAdminInbox()">Mensajes<span id="adminMsgCount"></span></button> <button class="secondary" onclick="openBroadcast()">Enviar aviso</button> <button class="secondary" onclick="openPromoBannerAdmin()">Publicidad</button> <button class="secondary" onclick="showAnalytics()">Estadísticas</button> <details class="admin-dl"><summary class="secondary">⬇ Descargas</summary><div class="admin-dl-menu"><button onclick="this.closest('details').open=false;exportAllStandings()"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg> Clasificaciones (imágenes)</button><button onclick="this.closest('details').open=false;openRoundExport()"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg> Resultados de una jornada</button><button onclick="this.closest('details').open=false;downloadUpdatedSite()"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Web actualizada</button><button onclick="this.closest('details').open=false;exportData()"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v5h7M8 21v-7h8v7"/></svg> Copia de seguridad</button></div></details> <button class="danger" onclick="toggleAdmin(false)">Salir</button></div></div></div>
 <div id="nameSuggestions"></div>
 <header>
  <div class="wrap">
-  <div class="brand"><div class="brand-left"><div><h1>LIGA PÁDEL ETSII</h1><p>Partidos · clasificación · cruces · copa</p></div></div><div class="brand-right"><div class="badge">CD INDUSTRIALES · 2026/27</div><div class="brand-tools"><button id="profileFab" class="profile-fab" onclick="currentView='profile';render()"><span id="profileFabIcon" class="profile-fab-avatar">👤</span><span id="profileFabLabel">Iniciar sesión</span></button></div></div></div>
+  <div class="brand"><div class="brand-left"><div><h1>LIGA PÁDEL ETSII</h1><p>Partidos · clasificación · cruces · copa</p></div></div><div class="brand-right"><div class="badge">CD INDUSTRIALES · 2026/27</div><div class="brand-tools"><button id="profileFab" class="profile-fab" onclick="currentView='profile';render()"><span id="profileFabIcon" class="profile-fab-avatar"><svg class="ico fab-u" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span id="profileFabLabel">Iniciar sesión</span></button></div></div></div>
   <nav id="nav">
    <button data-view="adminProposals" class="admin-nav-only">Resultados propuestos</button>
    <button data-view="inicio" class="active">Inicio</button>
@@ -3028,7 +3067,7 @@ html[data-cat] body.pr #homeSide .hs-r .pr-bar{display:none!important}
   <button class="ft-btn" onclick="currentView='info';render();window.scrollTo({top:0})">ⓘ Información de la liga</button>
   <button class="ft-btn ft-cfg ft-msg" onclick="openContact()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> Escribe a Velasco</button>
   <button class="ft-btn ft-cfg" onclick="openConfig()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configuración</button>
-  <div class="ft-theme" role="group" aria-label="Apariencia"><button data-theme="auto" onclick="setThemeMode('auto')">Automático</button><button data-theme="light" onclick="setThemeMode('light')">☀️ Claro</button><button data-theme="dark" onclick="setThemeMode('dark')">🌙 Oscuro</button></div>
+  <div class="ft-theme" role="group" aria-label="Apariencia"><button data-theme="auto" onclick="setThemeMode('auto')">Automático</button><button data-theme="light" onclick="setThemeMode('light')"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Claro</button><button data-theme="dark" onclick="setThemeMode('dark')"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg> Oscuro</button></div>
  </div>
  <div>Liga interna ETSII · Pádel</div>
 </footer>
@@ -3455,7 +3494,7 @@ function updateProfileFab(){
   fab.classList.toggle("logged-in",!!playerSession);
   fab.title=playerSession?`${playerSession.name} · Mis partidos`:"Iniciar sesión";
   if(playerSession&&myProfile&&myProfile.avatar){ icon.innerHTML=`<img src="${esc(myProfile.avatar)}" alt="">`; icon.classList.add("has-img"); }
-  else { icon.classList.remove("has-img"); icon.textContent=playerSession?initialsOf(playerSession.name):"👤"; }
+  else { icon.classList.remove("has-img"); if(playerSession) icon.textContent=initialsOf(playerSession.name); else icon.innerHTML='<svg class="ico fab-u" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'; }
   icon.style.fontSize=playerSession?"12px":"13px";
   fab.classList.toggle("has-notif",!!(playerSession&&pendingInviteCount>0));
   if(typeof updateBottomProfile==="function") updateBottomProfile();
@@ -3561,7 +3600,7 @@ function renderLiveNow(){
     <div class="livenow-kicker">¿Qué se juega en la ETSII?</div>`+nextHeroHTML(live,todayRest,upcoming);
 
   if(live.length){
-    html+=`<div class="livenow-live"><div class="livenow-subhead">🔴 Jugándose ahora</div>
+    html+=`<div class="livenow-live"><div class="livenow-subhead"><span class="live-dot">●</span> Jugándose ahora</div>
       <div class="livenow-grid">${live.map(m=>livenowMatchRow(m,true)).join("")}</div></div>`;
   }
   if(todayRest.length){
@@ -3724,7 +3763,7 @@ function adminRoundControl(k,L){
   if(!admin)return "";
   const rounds=scheduleForLeague(L);
   const cur=Math.min(currentRoundFor(k),Math.max(1,rounds.length));
-  return `<div class="admin-round-box"><div><b>Jornada actual: ${cur} (automática)</b><span>Se calcula sola: la jornada más avanzada que ya tiene al menos la mitad de sus partidos jugados o con fecha.</span></div><div class="admin-round-actions"><button class="secondary" onclick="exportRoundResults(${cur-1},'${k}')">📸 Exportar resultados</button><button class="secondary" onclick="exportRoundResults(${cur-1},'__all')">📸 Todas las ligas</button></div></div>`;
+  return `<div class="admin-round-box"><div><b>Jornada actual: ${cur} (automática)</b><span>Se calcula sola: la jornada más avanzada que ya tiene al menos la mitad de sus partidos jugados o con fecha.</span></div><div class="admin-round-actions"><button class="secondary" onclick="exportRoundResults(${cur-1},'${k}')">${icon("image","em")} Exportar resultados</button><button class="secondary" onclick="exportRoundResults(${cur-1},'__all')">${icon("image","em")} Todas las ligas</button></div></div>`;
 }
 async function saveCurrentRound(k){
   if(!admin)return;
@@ -3779,7 +3818,7 @@ function renderMatches(L){
   <div class="match-team${res?(homeWin?" is-winner":" is-loser"):""}"><span class="match-avatar">${esc(initialsOf(m.home))}</span><span class="match-team-name">${matchTeamHTML(k,m.home,res)}</span></div>
   <div class="match-score ${res?"played":"pending"}">${res?score:"VS"}</div>
   <div class="match-team match-team-away${res?(awayWin?" is-winner":" is-loser"):""}"><span class="match-team-name">${matchTeamHTML(k,m.away,res)}</span><span class="match-avatar">${esc(initialsOf(m.away))}</span></div>
-  </div>${res?`<div class="match-actions"><button class="match-share" onclick="shareMatch('${k}',${r},${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>Compartir</button></div>`:""}<div class="admin-edit"><button onclick="editMatch(${r},${i})">${res?"Editar resultado":"Añadir resultado"}</button>${res?`<button onclick="deleteResult(${r},${i})">Borrar</button>`:""}${si&&(si.date||si.time||si.court)?`<button class="danger" onclick="clearMatchSchedule(${r},${i})">🗑 Quitar horario</button>`:""}</div></div>`
+  </div>${res?`<div class="match-actions"><button class="match-share" onclick="shareMatch('${k}',${r},${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>Compartir</button></div>`:""}<div class="admin-edit"><button onclick="editMatch(${r},${i})">${res?"Editar resultado":"Añadir resultado"}</button>${res?`<button onclick="deleteResult(${r},${i})">Borrar</button>`:""}${si&&(si.date||si.time||si.court)?`<button class="danger" onclick="clearMatchSchedule(${r},${i})">${icon("trash","em")} Quitar horario</button>`:""}</div></div>`
  }).join("")}</div>`).join("")}</div>`;
 }
 function setMatchRound(k,n){
@@ -3892,7 +3931,7 @@ async function importScheduleFromText(){
  if(pre.changes.length||pre.problems.length){
   let msg="";
   if(pre.changes.length) msg+="He reconocido estos nombres:\n• "+pre.changes.join("\n• ")+"\n\n";
-  if(pre.problems.length) msg+="⚠️ Revisa estos (se importan tal cual):\n• "+pre.problems.join("\n• ")+"\n\n";
+  if(pre.problems.length) msg+="Revisa estos (se importan tal cual):\n• "+pre.problems.join("\n• ")+"\n\n";
   if(!confirm(msg+"¿Importar el horario?")) return;
  }
  const text=pre.text;
@@ -4098,15 +4137,15 @@ function computeBadges(list,name){
   if(won&&sets.length&&sets.every(t=>t[0]>t[1])) clean++;
   if(won&&sets.length>=3&&sets[0][0]<sets[0][1]) comeback++;
  });
- if(wins>=1) out.push(["🥇","Primera victoria"]);
- if(best>=3) out.push(["🔥","Racha de "+best]);
- if(list.length>=2&&losses===0) out.push(["✨","Pleno de victorias"]);
- if(clean>=1) out.push(["💎","Ganó sin ceder set"+(clean>1?" ×"+clean:"")]);
- if(comeback>=1) out.push(["💪","Remontada"+(comeback>1?" ×"+comeback:"")]);
- if(list.length>=5) out.push(["🎖️",list.length+" partidos jugados"]);
+ if(wins>=1) out.push(["medal","Primera victoria"]);
+ if(best>=3) out.push(["flame","Racha de "+best]);
+ if(list.length>=2&&losses===0) out.push(["spark","Pleno de victorias"]);
+ if(clean>=1) out.push(["gem","Ganó sin ceder set"+(clean>1?" ×"+clean:"")]);
+ if(comeback>=1) out.push(["trend","Remontada"+(comeback>1?" ×"+comeback:"")]);
+ if(list.length>=5) out.push(["trophy",list.length+" partidos jugados"]);
  return out;
 }
-function badgesHTML(b){return b.length?`<div class="badge-row">${b.map(x=>`<span class="bdg" title="${esc(x[1])}"><i>${x[0]}</i>${esc(x[1])}</span>`).join("")}</div>`:""}
+function badgesHTML(b){return b.length?`<div class="badge-row">${b.map(x=>`<span class="bdg" title="${esc(x[1])}"><i>${ICONS[x[0]]?icon(x[0],"em"):x[0]}</i>${esc(x[1])}</span>`).join("")}</div>`:""}
 function showTeam(k,name){
  const L=db.leagues[k],t=L.teams.find(x=>x.team===name); if(!t)return;
  const standings=calcStandings(L);
@@ -4199,7 +4238,7 @@ function renderCup(L){
     <div class="cup-head"><b>${cupLabel}</b><span>${done?"Cuadro final":"Cuadro provisional"} · ${cupScope}${done?"":" Se cierra al terminar la liga."}</span></div>
     <div class="cup-lbl">Cuartos de final</div>
     <div class="cup-qf">${QF.map(p=>`<div class="cup-tie"><div><i>${p[0]+1}º</i><span>${nm(p[0])}</span></div><div><i>${p[1]+1}º</i><span>${nm(p[1])}</span></div></div>`).join("")}</div>
-    <div class="cup-rest"><span>Semifinales</span><span>Final</span><span>🏆 Por definir</span></div>
+    <div class="cup-rest"><span>Semifinales</span><span>Final</span><span>${icon("trophy","em")} Por definir</span></div>
     <details class="cup-more"><summary>Ver cuadro completo</summary><div class="bracket-wrap">${bracketSVG(top,currentLeague,L)}</div></details>
    </div>`;
  }else{
@@ -4289,13 +4328,13 @@ function renderAmistosos(){
     <div class="am-sub">Publicado ${friendlyTimeAgo(f.created_at).toLowerCase()}</div>
     <div class="am-tags"><span class="am-tag sport">${esc(f.sport)}</span><span class="am-tag level">${f.level?"Nivel "+esc(f.level).toLowerCase():"Sin nivel indicado"}</span>${f.availability?`<span class="am-tag day">${esc(f.availability)}</span>`:""}</div>
     ${f.message?`<div class="am-msg">${esc(f.message)}</div>`:""}
-    <div class="am-actions">${mine?`<button class="am-close" onclick="closeAmistoso('${esc(f.id)}')">Cerrar anuncio</button>`:""}${wa?`<a class="am-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">💬 Contactar por WhatsApp</a>`:`<span class="muted" style="font-size:12px">Teléfono no disponible</span>`}</div>
+    <div class="am-actions">${mine?`<button class="am-close" onclick="closeAmistoso('${esc(f.id)}')">Cerrar anuncio</button>`:""}${wa?`<a class="am-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">${icon("wa","em")} Contactar por WhatsApp</a>`:`<span class="muted" style="font-size:12px">Teléfono no disponible</span>`}</div>
    </div>
   </div>`;
  };
  const optS=["Todos","Pádel","Tenis"].map(x=>`<option value="${x}" ${amSport===x?"selected":""}>${x==="Todos"?"Todo deporte":x}</option>`).join("");
  const optL=[["","Todo nivel"],["Pro","Pro"],["Media","Media"],["Iniciación","Iniciación"]].map(x=>`<option value="${x[0]}" ${amLevel===x[0]?"selected":""}>${x[1]}</option>`).join("");
- c.innerHTML=`<div class="am-head"><div class="am-count"><b>${list.length}</b> amistoso${list.length===1?"":"s"} abierto${list.length===1?"":"s"}</div><div class="am-head-btns"><button class="am-publish-btn" onclick="toggleAmForm()">${playerSession?(amFormOpen?"Cerrar":"＋ Publicar"):"＋ Publicar"}</button><button class="secondary am-players-btn" onclick="openPlayersView()">👥 Jugadores</button></div></div>
+ c.innerHTML=`<div class="am-head"><div class="am-count"><b>${list.length}</b> amistoso${list.length===1?"":"s"} abierto${list.length===1?"":"s"}</div><div class="am-head-btns"><button class="am-publish-btn" onclick="toggleAmForm()">${playerSession?(amFormOpen?"Cerrar":"＋ Publicar"):"＋ Publicar"}</button><button class="secondary am-players-btn" onclick="openPlayersView()">${icon("users","em")} Jugadores</button></div></div>
  ${formHTML}
  <div class="am-filterbar"><select onchange="setAmSport(this.value)">${optS}</select><select onchange="setAmLevel(this.value)">${optL}</select></div>
  ${list.length?`<div class="am-list">${list.map(cardHTML).join("")}</div>`:`<div class="am-empty-note notice">No hay amistosos abiertos todavía. ¡Sé el primero en publicar uno!</div>`}`;
@@ -4329,7 +4368,7 @@ function renderInfo(){
      </div>
    </div>
  </div>
- <div class="gal-section"><h3>📸 Fotos de la liga</h3><div id="galBox"><div class="muted">Cargando fotos…</div></div></div>`;
+ <div class="gal-section"><h3>Fotos de la liga</h3><div id="galBox">${loaderHTML("Cargando fotos…")}</div></div>`;
  loadGallery();
 }
 let galItems=null;
@@ -4344,11 +4383,11 @@ let galPending=[];
 function drawGallery(){
  const box=document.getElementById("galBox"); if(!box) return;
  let up="";
- if(admin) up=`<div class="gal-admin"><label class="file-btn">📷 Subir foto<input type="file" accept="image/*" onchange="uploadPhoto(this)"></label><input id="gal_caption" class="user-search" style="max-width:320px;margin:0" placeholder="Pie de foto (opcional)"></div>`;
- else if(playerSession) up=`<div class="gal-admin"><label class="file-btn">📷 Subir mi foto<input type="file" accept="image/*" onchange="uploadPhoto(this)"></label><input id="gal_caption" class="user-search" style="max-width:320px;margin:0" placeholder="Pie de foto (opcional)"><div class="muted" style="flex-basis:100%;font-size:12px">La organizadora la revisará antes de que se publique.</div></div>`;
+ if(admin) up=`<div class="gal-admin"><label class="file-btn">${icon("camera","em")} Subir foto<input type="file" accept="image/*" onchange="uploadPhoto(this)"></label><input id="gal_caption" class="user-search" style="max-width:320px;margin:0" placeholder="Pie de foto (opcional)"></div>`;
+ else if(playerSession) up=`<div class="gal-admin"><label class="file-btn">${icon("camera","em")} Subir mi foto<input type="file" accept="image/*" onchange="uploadPhoto(this)"></label><input id="gal_caption" class="user-search" style="max-width:320px;margin:0" placeholder="Pie de foto (opcional)"><div class="muted" style="flex-basis:100%;font-size:12px">La organizadora la revisará antes de que se publique.</div></div>`;
  else up=`<div class="muted" style="margin-bottom:10px;font-size:12.5px">Inicia sesión en <b>Mis partidos</b> para subir tus fotos de la liga.</div>`;
- const pend=admin&&galPending.length?`<div class="gal-pending"><h4>📥 Fotos pendientes de aprobar (${galPending.length})</h4>${galPending.map((it,i)=>`<div class="gal-pcard"><img src="${esc(it.image)}" alt="" onclick="openPendingPhoto(${i})"><div class="gal-pinfo"><b>${esc(it.author||"")}</b><span>${esc(it.caption||"Sin pie de foto")}</span><div class="gal-pend-actions"><button onclick="reviewPhoto('${esc(it.id)}','approve')">✓ Aprobar</button><button class="danger" onclick="reviewPhoto('${esc(it.id)}','reject')">✕ Rechazar</button></div></div></div>`).join("")}</div>`:"";
- box.innerHTML=up+pend+((galItems||[]).length?`<div class="gal-grid">${galItems.map((it,i)=>`<button class="gal-item" onclick="openPhoto(${i})"><img loading="lazy" src="${esc(it.image)}" alt="${esc(it.caption||"Foto de la liga")}">${it.caption||it.author?`<span>${esc(it.caption||"")}${it.author?` <em>📷 ${esc(it.author)}</em>`:""}</span>`:""}</button>`).join("")}</div>`:`<div class="muted">Todavía no hay fotos. ¡Pronto subiremos las de las primeras jornadas!</div>`);
+ const pend=admin&&galPending.length?`<div class="gal-pending"><h4>${icon("inbox","em")} Fotos pendientes de aprobar (${galPending.length})</h4>${galPending.map((it,i)=>`<div class="gal-pcard"><img src="${esc(it.image)}" alt="" onclick="openPendingPhoto(${i})"><div class="gal-pinfo"><b>${esc(it.author||"")}</b><span>${esc(it.caption||"Sin pie de foto")}</span><div class="gal-pend-actions"><button onclick="reviewPhoto('${esc(it.id)}','approve')">✓ Aprobar</button><button class="danger" onclick="reviewPhoto('${esc(it.id)}','reject')">✕ Rechazar</button></div></div></div>`).join("")}</div>`:"";
+ box.innerHTML=up+pend+((galItems||[]).length?`<div class="gal-grid">${galItems.map((it,i)=>`<button class="gal-item" onclick="openPhoto(${i})"><img loading="lazy" src="${esc(it.image)}" alt="${esc(it.caption||"Foto de la liga")}">${it.caption||it.author?`<span>${esc(it.caption||"")}${it.author?` <em>${icon("camera","em")} ${esc(it.author)}</em>`:""}</span>`:""}</button>`).join("")}</div>`:`<div class="muted">Todavía no hay fotos. ¡Pronto subiremos las de las primeras jornadas!</div>`);
 }
 function openPendingPhoto(i){const it=galPending[i]; if(!it) return; openModal(`<img class="gal-big" src="${esc(it.image)}" alt=""><p style="margin:10px 0">${esc(it.author||"")}${it.caption?" · "+esc(it.caption):""}</p><div class="admin-round-actions"><button onclick="reviewPhoto('${esc(it.id)}','approve')">Aprobar</button><button class="danger" onclick="reviewPhoto('${esc(it.id)}','reject')">Rechazar</button><button class="secondary" onclick="closeModal()">Cerrar</button></div>`)}
 async function reviewPhoto(id,decision){
@@ -4356,7 +4395,7 @@ async function reviewPhoto(id,decision){
 }
 function openPhoto(i){
  const it=(galItems||[])[i]; if(!it) return;
- openModal(`<img class="gal-big" src="${esc(it.image)}" alt=""><p style="margin:10px 0">${esc(it.caption||"")}${it.author?` <span class="muted">· 📷 ${esc(it.author)}</span>`:""}</p><div class="admin-round-actions">${admin?`<button class="danger" onclick="deletePhoto('${esc(it.id)}')">Eliminar</button>`:""}<button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
+ openModal(`<img class="gal-big" src="${esc(it.image)}" alt=""><p style="margin:10px 0">${esc(it.caption||"")}${it.author?` <span class="muted">· ${icon("camera","em")} ${esc(it.author)}</span>`:""}</p><div class="admin-round-actions">${admin?`<button class="danger" onclick="deletePhoto('${esc(it.id)}')">Eliminar</button>`:""}<button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
 }
 // Lee una foto elegida en el móvil/ordenador y la devuelve lista para dibujar
 // en un canvas. Algunos móviles mandan el archivo sin tipo, o en HEIC: se
@@ -4509,7 +4548,7 @@ function renderProfile(){
    playerLoginPage();
    return;
  }
- c.innerHTML=`<p class="muted">Cargando tu perfil…</p>`;
+ c.innerHTML=loaderHTML("Cargando tu perfil…");
  playerDashboard();
 }
 function playerLoginPage(){
@@ -4604,7 +4643,7 @@ function mrDays(r){
   return list.length?list:(r.date?[r.date]:[]);
 }
 function mrRange(r){return r.from&&r.to?`${r.from} – ${r.to}`:(r.time||"")}
-function mrChips(r){return `<div class="mr-when">${mrDays(r).map(d=>`<span class="mr-chip y">${esc(mrDayLabel(d))}</span>`).join("")}${mrRange(r)?`<span class="mr-chip">🕐 ${esc(mrRange(r))}</span>`:""}</div>`}
+function mrChips(r){return `<div class="mr-when">${mrDays(r).map(d=>`<span class="mr-chip y">${esc(mrDayLabel(d))}</span>`).join("")}${mrRange(r)?`<span class="mr-chip">${icon("clock","em")} ${esc(mrRange(r))}</span>`:""}</div>`}
 function mrMembers(team){if(mrSolo())return "";const t=(db.leagues[playerSession.league]?.teams||[]).find(x=>x.team===team);return t?[t.p1,t.p2].filter(Boolean).map(n=>String(n).split(" ")[0]).join(" · "):""}
 function matchRequestsHTML(all){
   const me=playerSession.team, items=window._mrItems||[], solo=mrSolo();
@@ -4614,7 +4653,7 @@ function matchRequestsHTML(all){
   const closed=items.filter(r=>r.status==="closed"&&(r.team===me||r.acceptedTeam===me));
   const card=(r)=>`<div class="mr-card"><div class="mr-who"><span class="mr-av">${esc(initialsOf(r.team))}</span><div><b>${esc(r.team)} busca rival</b><small>${esc(mrMembers(r.team))}</small></div></div>${mrChips(r)}${r.message?`<div class="mr-msg">“${esc(r.message)}”</div>`:""}<button class="mr-yes" onclick="acceptMatchRequest('${esc(r.id)}')">${solo?"¡Me va bien!":"¡Nos va bien!"}</button></div>`;
   const mineCard=(r)=>`<div class="mr-card mr-mine"><div class="mr-who"><span class="mr-av">${esc(initialsOf(me))}</span><div><b>Tu solicitud</b><small>Esperando a que ${solo?"alguien":"alguna pareja"} acepte</small></div></div>${mrChips(r)}${r.message?`<div class="mr-msg">“${esc(r.message)}”</div>`:""}<button class="mr-no" onclick="cancelMatchRequest('${esc(r.id)}')">Retirar solicitud</button></div>`;
-  const closedCard=(r)=>{const rival=r.team===me?r.acceptedTeam:r.team;return `<div class="mr-card mr-done"><div class="mr-who"><span class="mr-av">${esc(initialsOf(rival))}</span><div><b>💬 En contacto con ${esc(rival)}</b><small>Cerrad día y hora y avisad a la admin</small></div></div>${mrChips(r)}<button class="mr-no" onclick="openMrContact('${esc(rival)}')">Ver contacto</button></div>`};
+  const closedCard=(r)=>{const rival=r.team===me?r.acceptedTeam:r.team;return `<div class="mr-card mr-done"><div class="mr-who"><span class="mr-av">${esc(initialsOf(rival))}</span><div><b>${icon("chat","em")} En contacto con ${esc(rival)}</b><small>Cerrad día y hora y avisad a la admin</small></div></div>${mrChips(r)}<button class="mr-no" onclick="openMrContact('${esc(rival)}')">Ver contacto</button></div>`};
   if(!others.length&&!mine.length&&!closed.length)
     return `<div class="mr-box mr-compact"><span><b>${icon("racket")}Buscar rival</b><small>Nadie busca rival ahora</small></span><button class="mr-mini" onclick="openMatchRequestForm()">+ Publicar</button></div>${mrFriendlyLink()}`;
   // Solo tengo mi propia solicitud abierta: una línea discreta, sin la caja grande
@@ -4623,7 +4662,7 @@ function matchRequestsHTML(all){
     return `<div class="mr-quiet"><span class="mr-pulse"></span><div><b>Buscando rival</b><small>${esc([mrDays(r).map(mrDayLabel).join(", "),mrRange(r)].filter(Boolean).join(" · "))}${mine.length>1?" · y otra más":""}</small></div><button onclick="cancelMatchRequest('${esc(r.id)}')">Retirar</button></div>`;
   }
   return `<div class="mr-box">
-   <div class="mr-h"><span>🎾 Buscan rival en la ${esc(db.leagues[playerSession.league]?.name||"liga")}</span>${others.length?`<em>${others.length}</em>`:""}</div>
+   <div class="mr-h"><span>${icon("ball","em")} Buscan rival en la ${esc(db.leagues[playerSession.league]?.name||"liga")}</span>${others.length?`<em>${others.length}</em>`:""}</div>
    <details class="mr-how"><summary>¿Cómo funciona?</summary><div class="mr-info">${solo?"Si el partido de esta jornada no te viene bien, puedes adelantar uno de otra jornada: publica qué días y horas te van bien y el primer jugador que acepte (de los que aún no has jugado) te escribirá para cerrarlo.":"Si el partido de esta jornada no os viene bien, podéis adelantar uno de otra jornada: publicad qué días y horas os van bien y la primera pareja que acepte (de las que aún no habéis jugado) os escribirá para cerrarlo."} Cuenta igual para la clasificación.</div></details>
    ${closed.map(closedCard).join("")}
    ${others.length?others.map(card).join(""):`<div class="mr-empty">Nadie busca rival ahora.</div>`}
@@ -4686,8 +4725,8 @@ async function openMrContact(team,r){
   const solo=mrSolo();
   openModal(`<h3>${solo?"¡Genial! Escríbele":"¡Genial! Escribidles"}</h3><p class="muted" style="font-size:13px">Cerrad por WhatsApp el día y la hora exactos${r?" dentro de su disponibilidad":""}.</p>
    ${r?mrChips(r):""}
-   <div id="mr_contact"><p class="muted">Buscando contacto de ${esc(team)}…</p></div>
-   <div class="mr-alert">⚠️ ¡Comunica el horario a la admin (${esc(MR_ADMIN)})!<span>Cuando cerréis día y hora, avisadla para que lo apunte en el calendario. Si no, el partido no contará.</span></div>
+   <div id="mr_contact">${loaderHTML("Buscando contacto de "+esc(team)+"…")}</div>
+   <div class="mr-alert">${icon("warn","em")} ¡Comunica el horario a la admin (${esc(MR_ADMIN)})!<span>Cuando cerréis día y hora, avisadla para que lo apunte en el calendario. Si no, el partido no contará.</span></div>
    <div class="admin-round-actions" style="margin-top:12px"><button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
   const box=document.getElementById("mr_contact");
   try{
@@ -4696,7 +4735,7 @@ async function openMrContact(team,r){
     const players=(c&&c.players||[]).filter(p=>waNumber(p.phone));
     const txt=encodeURIComponent(`¡Hola! Soy de ${playerSession.team} (${db.leagues[playerSession.league]?.name||"liga"}). He visto que buscáis rival${r?" ("+mrDays(r).map(mrDayLabel).join(", ")+(mrRange(r)?", "+mrRange(r):"")+")":""}. ¿Qué día y hora os va mejor?`);
     if(box) box.innerHTML=players.length
-      ?players.map(p=>`<a class="mr-wa" href="https://wa.me/${waNumber(p.phone)}?text=${txt}" target="_blank" rel="noopener">💬 WhatsApp a ${esc(String(p.name).split(" ")[0])}${solo?"":` (${esc(team)})`}</a>`).join("")
+      ?players.map(p=>`<a class="mr-wa" href="https://wa.me/${waNumber(p.phone)}?text=${txt}" target="_blank" rel="noopener">${icon("wa","em")} WhatsApp a ${esc(String(p.name).split(" ")[0])}${solo?"":` (${esc(team)})`}</a>`).join("")
       :`<div class="notice">No hay teléfonos disponibles para ${esc(team)}.</div>`;
   }catch(e){ if(box) box.innerHTML=`<div class="notice">No se pudo cargar el contacto: ${esc(e.message)}</div>`; }
 }
@@ -4776,10 +4815,10 @@ function avCombined(players){
 }
 const avFirst=n=>String(n||"").split(" ")[0];
 function avMissingHTML(missing){
-  return missing.length?`<div class="av-miss">⏳ Aún no han marcado su disponibilidad: <b>${missing.map(p=>esc(avFirst(p.name))).join(", ")}</b>. La tabla solo cuenta a quien ya la ha rellenado.</div>`:"";
+  return missing.length?`<div class="av-miss">${icon("clock","em")} Aún no han marcado su disponibilidad: <b>${missing.map(p=>esc(avFirst(p.name))).join(", ")}</b>. La tabla solo cuenta a quien ya la ha rellenado.</div>`:"";
 }
 async function openPairAvailability(){
-  openModal(`<h3>Disponibilidad de la pareja</h3><div id="av_pair"><p class="muted">Cargando…</p></div><div class="admin-round-actions" style="margin-top:12px"><button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
+  openModal(`<h3>Disponibilidad de la pareja</h3><div id="av_pair">${loaderHTML()}</div><div class="admin-round-actions" style="margin-top:12px"><button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
   const box=document.getElementById("av_pair");
   try{
     const data=await cloudWrite({action:"teamAvailability",...authPayload()});
@@ -4789,7 +4828,7 @@ async function openPairAvailability(){
 }
 async function openMatchAvailability(opponent){
   const solo=mrSolo();
-  openModal(`<h3>¿Cuándo podemos jugar?</h3><p class="muted" style="font-size:13px">${esc(playerSession.team)} vs ${esc(opponent)} · se cruza la disponibilidad de ${solo?"los dos":"los 4 jugadores"}.</p><div id="av_match"><p class="muted">Cargando…</p></div><div class="admin-round-actions" style="margin-top:12px"><button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
+  openModal(`<h3>¿Cuándo podemos jugar?</h3><p class="muted" style="font-size:13px">${esc(playerSession.team)} vs ${esc(opponent)} · se cruza la disponibilidad de ${solo?"los dos":"los 4 jugadores"}.</p><div id="av_match">${loaderHTML()}</div><div class="admin-round-actions" style="margin-top:12px"><button class="secondary" onclick="closeModal()">Cerrar</button></div>`);
   const box=document.getElementById("av_match");
   try{
     const [data,contacts]=await Promise.all([
@@ -4804,8 +4843,8 @@ async function openMatchAvailability(opponent){
     let foot;
     if(!meFilled) foot=`<div class="av-empty">Primero marca <b>tu</b> disponibilidad.</div><button class="av-cta" style="margin-top:8px" onclick="openAvailabilityEditor()">Marcar mi disponibilidad</button>`;
     else if(!rivalsFilled) foot=`<div class="av-empty">${solo?"Tu rival aún no ha":"Tus rivales aún no han"} marcado su disponibilidad. Escribidles para cuadrar la hora.</div>${avWaHTML(opponent,contacts,"")}`;
-    else if(!r.coin.length) foot=`<div class="av-empty">😕 No coincidís en ninguna hora. Escribid al rival para cuadrar otra${MR_LEAGUES.includes(playerSession.league)?" o probad con <b>Buscar rival</b>":""}.</div>${avWaHTML(opponent,contacts,"")}`;
-    else foot=`<p class="av-ok">✅ Coincidís en ${r.coin.length} hora${r.coin.length>1?"s":""} · elige una para proponerla</p>
+    else if(!r.coin.length) foot=`<div class="av-empty">No coincidís en ninguna hora. Escribid al rival para cuadrar otra${MR_LEAGUES.includes(playerSession.league)?" o probad con <b>Buscar rival</b>":""}.</div>${avWaHTML(opponent,contacts,"")}`;
+    else foot=`<p class="av-ok">${icon("check","em")} Coincidís en ${r.coin.length} hora${r.coin.length>1?"s":""} · elige una para proponerla</p>
       <div class="av-chips">${r.coin.map(([d,h],i)=>`<button class="av-chip" onclick="pickAvSlot(${i})">${AV_DAYS[d].slice(0,3)} ${AV_HOURS[h]}–${avEnd(AV_HOURS[h])}</button>`).join("")}</div><div id="av_pick"></div>`;
     if(box) box.innerHTML=`${r.grid}<div class="av-legend"><span><i class="y"></i>Podéis todos</span><span><i class="h1"></i>Solo algunos</span><span><i></i>Nadie</span></div>${avMissingHTML(r.missing)}${foot}`;
   }catch(e){ if(box) box.innerHTML=`<div class="notice">No se pudo cargar: ${esc(e.message)}</div>`; }
@@ -4817,7 +4856,7 @@ function avWaHTML(team,contacts,slotTxt){
   const txt=encodeURIComponent(slotTxt
     ?`¡Hola! Soy de ${playerSession.team}. Según la disponibilidad de la web coincidimos el ${slotTxt}. ¿Os va bien jugar nuestro partido entonces?`
     :`¡Hola! Soy de ${playerSession.team}. ¿Cuándo os va bien jugar nuestro partido?`);
-  return players.map(p=>`<a class="mr-wa" href="https://wa.me/${waNumber(p.phone)}?text=${txt}" target="_blank" rel="noopener">💬 ${slotTxt?"Proponer a":"WhatsApp a"} ${esc(avFirst(p.name))}${mrSolo()?"":` (${esc(team)})`}</a>`).join("");
+  return players.map(p=>`<a class="mr-wa" href="https://wa.me/${waNumber(p.phone)}?text=${txt}" target="_blank" rel="noopener">${icon("wa","em")} ${slotTxt?"Proponer a":"WhatsApp a"} ${esc(avFirst(p.name))}${mrSolo()?"":` (${esc(team)})`}</a>`).join("");
 }
 function pickAvSlot(i){
   const st=window._avMatch; if(!st) return;
@@ -4825,7 +4864,7 @@ function pickAvSlot(i){
   document.querySelectorAll(".av-chip").forEach((b,j)=>b.classList.toggle("on",j===i));
   const slotTxt=`${AV_DAYS[d].toLowerCase()} de ${AV_HOURS[h]} a ${avEnd(AV_HOURS[h])}`;
   const box=document.getElementById("av_pick");
-  if(box) box.innerHTML=`${avWaHTML(st.opponent,st.contacts,slotTxt)}<div class="mr-alert">⚠️ ¡Comunica el horario a la admin (${esc(MR_ADMIN)})!<span>Cuando cerréis día y hora, avisadla para que lo apunte en el calendario. Si no, el partido no contará.</span></div>`;
+  if(box) box.innerHTML=`${avWaHTML(st.opponent,st.contacts,slotTxt)}<div class="mr-alert">${icon("warn","em")} ¡Comunica el horario a la admin (${esc(MR_ADMIN)})!<span>Cuando cerréis día y hora, avisadla para que lo apunte en el calendario. Si no, el partido no contará.</span></div>`;
 }
 // ---------------------------------------------------------------------------
 // El tiempo en la ETSII (pistas al aire libre). Franja discreta arriba en
@@ -4838,32 +4877,32 @@ const WX_DAYN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const WX_COURT_H=[9,10,11,12,13,14,15,16,17,18,19,20];
 let wxData=null, wxAt=0, wxDay=0;
 function wxCode(code,day=1){
-  if(code===0) return day?["☀️","Despejado","sun"]:["🌙","Despejado","night"];
-  if(code<=2) return day?["🌤️","Poco nuboso","part"]:["☁️","Poco nuboso","night"];
-  if(code===3) return ["☁️","Nublado","cloud"];
-  if(code===45||code===48) return ["🌫️","Niebla","cloud"];
-  if(code>=51&&code<=57) return ["🌦️","Llovizna","rain"];
-  if(code>=61&&code<=67) return ["🌧️","Lluvia","rain"];
-  if(code>=71&&code<=77) return ["❄️","Nieve","cold"];
-  if(code>=80&&code<=82) return ["🌦️","Chubascos","rain"];
-  if(code>=95) return ["⛈️","Tormenta","storm"];
-  return ["⛅","Variable","part"];
+  if(code===0) return day?[icon("sun","wi"),"Despejado","sun"]:[icon("moon","wi"),"Despejado","night"];
+  if(code<=2) return day?[icon("w_part","wi"),"Poco nuboso","part"]:[icon("w_partn","wi"),"Poco nuboso","night"];
+  if(code===3) return [icon("w_cloud","wi"),"Nublado","cloud"];
+  if(code===45||code===48) return [icon("w_fog","wi"),"Niebla","cloud"];
+  if(code>=51&&code<=57) return [icon("w_drizzle","wi"),"Llovizna","rain"];
+  if(code>=61&&code<=67) return [icon("w_rain","wi"),"Lluvia","rain"];
+  if(code>=71&&code<=77) return [icon("w_snow","wi"),"Nieve","cold"];
+  if(code>=80&&code<=82) return [icon("w_rain","wi"),"Chubascos","rain"];
+  if(code>=95) return [icon("w_storm","wi"),"Tormenta","storm"];
+  return [icon("w_part","wi"),"Variable","part"];
 }
 const wxIsRain=c=>(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;
 function wxSky(code,day,t){const s=wxCode(code,day)[2];if(s==="sun"&&t>=32)return "hot";if((s==="sun"||s==="part")&&t<=7)return "cold";return s}
 function wxQuip(t,code,wind,rainLater,day=1){
-  if(code>=95) return "Tormenta: hoy ni globos ni bandejas ⛈️";
+  if(code>=95) return "Tormenta: hoy ni globos ni bandejas";
   if(wxIsRain(code)) return "Pista mojada = resbalones. Mejor aplazar";
   if(rainLater) return `Ojo: lluvia hacia las ${rainLater}. Revisad si suspendéis`;
   t=Math.round(t);
-  if(t>=32) return "Hidrátate, que hoy se suda 🥵";
-  if(t<=9) return "Calienta bien o te lesionas 🥶";
-  if(wind>=30) return "Viento: excusa perfecta si fallas el globo 💨";
-  if(!day) return code<=2?"Noche despejada: mañana, a la pista 🌙":"Noche nublada: a descansar para mañana 😴";
-  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos 🧣":"Fresco: calienta bien antes de empezar 🧣";
-  if(code===0&&t>=20) return "Crema solar, que no hay excusa 😎";
-  if(code<=2) return "Día perfecto para jugar 🎾";
-  return "Nublado pero jugable 👌";
+  if(t>=32) return "Hidrátate, que hoy se suda";
+  if(t<=9) return "Calienta bien o te lesionas";
+  if(wind>=30) return "Viento: excusa perfecta si fallas el globo";
+  if(!day) return code<=2?"Noche despejada: mañana, a la pista":"Noche nublada: a descansar para mañana";
+  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos":"Fresco: calienta bien antes de empezar";
+  if(code===0&&t>=20) return "Crema solar, que no hay excusa";
+  if(code<=2) return "Día perfecto para jugar";
+  return "Nublado pero jugable";
 }
 // Fondo animado según el tiempo: nubes que pasan, gotas de lluvia, sol con
 // rayos, estrellas, copos de nieve y relámpagos. Las posiciones salen de un
@@ -4937,7 +4976,7 @@ function wxNextHTML(){
   const hrs=wxData.hourly.filter(x=>x.tm.startsWith(d)&&+x.tm.slice(11,13)>=from&&+x.tm.slice(11,13)<=20).slice(0,7);
   if(!hrs.length) return "";
   return `<span class="wx-next"><span class="wx-next-l">${label}</span><span class="wx-next-row">${hrs.map(x=>{const H=+x.tm.slice(11,13);const [hi]=wxCode(x.code,x.day);
-    return `<span class="wx-nh"><span>${H===nowH&&d===wxISO(now)?"Ahora":H+":00"}</span><span class="wx-nhi">${hi}</span><b>${Math.round(x.t)}°</b><em>${x.p>=20?"💧"+x.p+"%":""}</em></span>`}).join("")}</span></span>`;
+    return `<span class="wx-nh"><span>${H===nowH&&d===wxISO(now)?"Ahora":H+":00"}</span><span class="wx-nhi">${hi}</span><b>${Math.round(x.t)}°</b><em>${x.p>=20?icon("drop","em")+x.p+"%":""}</em></span>`}).join("")}</span></span>`;
 }
 function openWeather(){
   if(!wxData) return;
@@ -4956,8 +4995,8 @@ function renderWeatherSheet(){
   if(m){
     const mh=m.hour===null?null:wxData.hourly.find(x=>x.tm===`${m.date}T${String(m.hour).padStart(2,"0")}:00`);
     if(mh){const [mi,mt]=wxCode(mh.code,1),bad=mh.p>=50||wxIsRain(mh.code);
-      mm=`<div class="wx-mine${bad?" bad":""}"><b>🎾 Tu partido · ${esc(m.label)}</b>${mi} ${mt} · ${Math.round(mh.t)}° · ${mh.p}% de lluvia${bad?" — puede suspenderse, hablad con el rival":""}</div>`;}
-    else mm=`<div class="wx-mine"><b>🎾 Tu partido · ${esc(m.label)}</b>Todavía no hay previsión para ese día.</div>`;
+      mm=`<div class="wx-mine${bad?" bad":""}"><b>${icon("ball","em")} Tu partido · ${esc(m.label)}</b>${mi} ${mt} · ${Math.round(mh.t)}° · ${mh.p}% de lluvia${bad?" — puede suspenderse, hablad con el rival":""}</div>`;}
+    else mm=`<div class="wx-mine"><b>${icon("ball","em")} Tu partido · ${esc(m.label)}</b>Todavía no hay previsión para ese día.</div>`;
   }
   const hrs=wxData.hourly.filter(x=>x.tm.startsWith(day.d)&&WX_COURT_H.includes(+x.tm.slice(11,13))&&(wxDay!==0||+x.tm.slice(11,13)>=nowH));
   body.innerHTML=`<div class="wx-top wx-sky-${wxSky(c.code,c.day,c.t)}">${wxFx(c.code,c.day,c.t)}<div class="wx-grab"></div>
@@ -4966,8 +5005,8 @@ function renderWeatherSheet(){
    ${mm}
    <div class="wx-days">${wxData.daily.map((d,i)=>{const dt=new Date(d.d+"T12:00");const [di]=wxCode(d.code,1);return `<button class="${i===wxDay?"on":""}" onclick="wxDay=${i};renderWeatherSheet()">${i===0?"Hoy":i===1?"Mañana":WX_DAYN[dt.getDay()]+" "+dt.getDate()}<small>${di} <b>${Math.round(d.max)}°</b> ${Math.round(d.min)}°</small></button>`}).join("")}</div>
    <div class="wx-hours">${hrs.length?"":`<div class="wx-closed">Por hoy ya han cerrado las pistas. Mira mañana.</div>`}${hrs.map(x=>{const H=+x.tm.slice(11,13);const [hi]=wxCode(x.code,x.day);const isM=m&&day.d===m.date&&H===m.hour;const past=wxDay===0&&H<nowH;
-     return `<div class="wx-h${isM?" match":""}${past?" past":""}"><div class="wx-hh">${isM?"🎾 ":""}${H}:00</div><div class="wx-hi">${hi}</div><div class="wx-ht">${Math.round(x.t)}°</div><div class="wx-hp">${x.p>=20?"💧"+x.p+"%":""}</div></div>`}).join("")}</div>
-   <div class="wx-legend">Horario de pistas (9:30–20:30) · 💧 probabilidad de lluvia${m?" · 🎾 tu partido":""} · Datos: Open-Meteo</div>`;
+     return `<div class="wx-h${isM?" match":""}${past?" past":""}"><div class="wx-hh">${isM?icon("ball","em")+" ":""}${H}:00</div><div class="wx-hi">${hi}</div><div class="wx-ht">${Math.round(x.t)}°</div><div class="wx-hp">${x.p>=20?icon("drop","em")+x.p+"%":""}</div></div>`}).join("")}</div>
+   <div class="wx-legend">Horario de pistas (9:30–20:30) · ${icon("drop","em")} probabilidad de lluvia${m?" · "+icon("ball","em")+" tu partido":""} · Datos: Open-Meteo</div>`;
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWeather()});
 renderWeatherStrip();
@@ -4976,6 +5015,35 @@ setInterval(()=>{ if(document.visibilityState==="visible") loadWeather(true).the
 // Iconos dibujados (trazo), en lugar de emoticonos.
 // ---------------------------------------------------------------------------
 const ICONS={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+ flame:'<path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7Z"/>',
+ medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ gem:'<path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ camera:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+ warn:'<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17.5v.5"/>',
+ share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ save:'<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v5h7M8 21v-7h8v7"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+ inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6Z"/>',
+ logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+ w_cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z"/>',
+ w_part:'<path d="M8 2.5V4M3 8H1.5M4.5 4.5l1 1M11.5 5.5A4 4 0 0 0 4.6 9.6"/><path d="M9 20h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 12a4 4 0 0 0 0 8Z"/>',
+ w_partn:'<path d="M10 3.5A4.5 4.5 0 0 0 4.2 9.8 4.5 4.5 0 0 0 10 3.5Z"/><path d="M9 20h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 12a4 4 0 0 0 0 8Z"/>',
+ w_fog:'<path d="M4 8h16M3 12h18M5 16h14M8 20h8"/>',
+ w_drizzle:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M9 18v1M13 18v1M17 18v1M11 21v.5M15 21v.5"/>',
+ w_rain:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M9 17l-1 4M13 17l-1 4M17 17l-1 4"/>',
+ w_snow:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M8 18h.01M12 18.5h.01M16 18h.01M10 21h.01M14 21h.01"/>',
+ w_storm:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M12.5 14 10 18h4l-2.5 4"/>',
  wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -5153,7 +5221,7 @@ async function openContact(){
     return;
   }
   openModal(`<div class="msg-modal"><div class="msg-head"><span class="msg-av">V</span><div><b>${MSG_ADMIN_NAME}</b><small>Organización de la liga · suele responder en el día</small></div><button class="msg-x" onclick="closeModal()" aria-label="Cerrar">✕</button></div>
-   <div class="msg-list" id="msgList"><div class="msg-empty"><p>Cargando…</p></div></div>
+   <div class="msg-list" id="msgList">${loaderHTML()}</div>
    <div class="msg-compose"><textarea id="msg_body" rows="1" maxlength="1000" placeholder="Escribe tu mensaje…" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea><button onclick="sendContact()" aria-label="Enviar">${icon("send")}</button></div></div>`);
   try{ const r=await cloudWrite({action:"myAdminThread",...authPayload()}); const l=document.getElementById("msgList"); if(l){ l.innerHTML=msgBubbles(r.items||[],false); msgScroll(); }
     window._msgUnread=0; paintMsgDots(); }
@@ -5191,7 +5259,7 @@ async function refreshAdminInbox(){
 }
 async function openAdminInbox(){
   if(!admin) return;
-  openModal(`<div class="msg-modal"><div class="msg-head"><span class="msg-av">${icon("mail")}</span><div><b>Mensajes</b><small>Lo que os escriben por la web</small></div><button class="msg-x" onclick="closeModal()" aria-label="Cerrar">✕</button></div><div class="msg-threads" id="msgThreads"><div class="msg-empty"><p>Cargando…</p></div></div></div>`);
+  openModal(`<div class="msg-modal"><div class="msg-head"><span class="msg-av">${icon("mail")}</span><div><b>Mensajes</b><small>Lo que os escriben por la web</small></div><button class="msg-x" onclick="closeModal()" aria-label="Cerrar">✕</button></div><div class="msg-threads" id="msgThreads">${loaderHTML()}</div></div>`);
   await refreshAdminInbox();
   const box=document.getElementById("msgThreads"); if(!box) return;
   const th=msgThreads();
@@ -5276,7 +5344,7 @@ async function playerDashboard(){
     return `<div class="pf-match-row ${rowCls}"><div class="pf-match-round">J${m.round}</div><div class="pf-match-body"><div class="pf-match-vs">${pfVsHTML(k,m)}</div><div class="pf-match-when">${when}</div></div><div class="pf-match-side">${side}</div></div>`;
   };
   const nextEyebrow=current&&current.when&&current.when.date
-    ?(matchLiveStatus(current.when.date,current.when.time)==="live"?"🔴 Tu partido · En juego":`Tu partido · ${relativeDayLabel(current.when.date)}`)
+    ?(matchLiveStatus(current.when.date,current.when.time)==="live"?"● Tu partido · En juego":`Tu partido · ${relativeDayLabel(current.when.date)}`)
     :"Tu próximo partido";
   const keyOf=(h,a)=>stableMatchKey(h,a);
   const waitingMine=new Set(mine.filter(x=>x.status==="pending").map(x=>keyOf(x.home,x.away)));
@@ -5306,7 +5374,7 @@ async function playerDashboard(){
     ].join("");
     return `<div class="pf4-row pf5-row"><div class="pf4-date">${dayBlock(m)}</div><div class="pf4-line"></div>
      <div class="pf4-card pf5"><span hidden>${teamLinkHTML(k,m.home)}${teamLinkHTML(k,m.away)}</span>
-      <div class="pf5-top"><span class="pf5-eb">J${m.round} · ${m.isHome?"Local":"Visitante"}${live?` · <em class="pf5-live">🔴 En juego</em>`:today?` · <em>Hoy</em>`:""}</span></div>
+      <div class="pf5-top"><span class="pf5-eb">J${m.round} · ${m.isHome?"Local":"Visitante"}${live?` · <em class="pf5-live">● En juego</em>`:today?` · <em>Hoy</em>`:""}</span></div>
       <div class="pf5-vs">vs <b>${esc(m.opponent)}</b></div>
       ${hasDate?`<div class="pf5-when">${whenTxt}</div>`:""}
       ${status}${btns?`<div class="pf5-act">${btns}</div>`:""}</div></div>`;
@@ -5367,12 +5435,12 @@ async function playerDashboard(){
     })():""}
     ${badgesHTML(computeBadges(past.map(m=>({m:{home:m.home,away:m.away},res:m.result})),playerSession.team))}
     <div class="pf4-menu">
-     <button onclick="openContact()"><span>✉️</span>Escribe a Velasco${(window._msgUnread||0)?' <em class="msg-dot"></em>':''}<i>›</i></button>
-     <button onclick="openEditProfile()"><span>✏️</span>Editar mi perfil<i>›</i></button>
-     <button onclick="currentView='info';render()"><span>📸</span>Subir foto a la galería<i>›</i></button>
-     <button onclick="openPlayersView()"><span>👥</span>Buscar jugadores<i>›</i></button>
-     ${hasLeague?`<button onclick="openContactFinder()"><span>📱</span>Contacto de otras parejas<i>›</i></button>`:""}
-     <button class="out" onclick="playerLogout()"><span>⎋</span>Cerrar sesión<i>›</i></button>
+     <button onclick="openContact()"><span>${icon("mail")}</span>Escribe a Velasco${(window._msgUnread||0)?' <em class="msg-dot"></em>':''}<i>›</i></button>
+     <button onclick="openEditProfile()"><span>${icon("pen")}</span>Editar mi perfil<i>›</i></button>
+     <button onclick="currentView='info';render()"><span>${icon("camera")}</span>Subir foto a la galería<i>›</i></button>
+     <button onclick="openPlayersView()"><span>${icon("users")}</span>Buscar jugadores<i>›</i></button>
+     ${hasLeague?`<button onclick="openContactFinder()"><span>${icon("phone")}</span>Contacto de otras parejas<i>›</i></button>`:""}
+     <button class="out" onclick="playerLogout()"><span>${icon("logout")}</span>Cerrar sesión<i>›</i></button>
     </div>
     <div id="contactFinderResult"></div>
     ${invitesSectionHTML()}
@@ -5432,7 +5500,7 @@ function openEditProfile(){
  const p=myProfile||{};
  openModal(`<h3>Editar perfil</h3>
   <div id="avStage"><div class="edit-av-row"><span id="editAvPreview">${avatarHTML({name:playerSession.name,avatar:p.avatar},84)}</span>
-   <div><label class="file-btn">📷 Subir foto<input type="file" accept="image/*" onchange="pickAvatar(this)"></label>
+   <div><label class="file-btn">${icon("camera","em")} Subir foto<input type="file" accept="image/*" onchange="pickAvatar(this)"></label>
    <button class="secondary" type="button" onclick="clearAvatar()">Quitar foto</button></div></div></div>
   <label>Sobre mí (opcional, máx. 200)<textarea id="ep_bio" maxlength="200" rows="3" placeholder="Nivel, horarios que te vienen bien, si buscas pareja…">${esc(p.bio||"")}</textarea></label>
   <label class="check-row"><input type="checkbox" id="ep_hidden" ${p.hidden?"checked":""}> Ocultarme del buscador de jugadores</label>
@@ -5494,7 +5562,7 @@ function exportCrop(){
 function clearAvatar(){
  pendingAvatar=""; crop=null;
  const st=document.getElementById("avStage");
- if(st) st.innerHTML=`<div class="edit-av-row"><span id="editAvPreview">${avatarHTML({name:playerSession.name,avatar:""},84)}</span><div><label class="file-btn">📷 Subir foto<input type="file" accept="image/*" onchange="pickAvatar(this)"></label></div></div>`;
+ if(st) st.innerHTML=`<div class="edit-av-row"><span id="editAvPreview">${avatarHTML({name:playerSession.name,avatar:""},84)}</span><div><label class="file-btn">${icon("camera","em")} Subir foto<input type="file" accept="image/*" onchange="pickAvatar(this)"></label></div></div>`;
 }
 async function saveProfile(){
  const payload={action:"updateProfile",...authPayload(),bio:v("ep_bio"),hidden:document.getElementById("ep_hidden").checked?"true":"false"};
@@ -5521,14 +5589,14 @@ function invitesSectionHTML(){
  const stLabel={pending:"Pendiente",accepted:"Aceptada",declined:"Rechazada"};
  const wa=(i)=>{
   const n=waNumber(i.phone);
-  return n?`<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent("¡Hola "+(i.otherName||"").split(" ")[0]+"! Te escribo por la invitación de la Liga Pádel ETSII 🎾")}">💬 Abrir WhatsApp</a>`:`<span class="muted" style="font-size:12px">Sin teléfono guardado</span>`;
+  return n?`<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent("¡Hola "+(i.otherName||"").split(" ")[0]+"! Te escribo por la invitación de la Liga Pádel ETSII 🎾")}">${icon("wa","em")} Abrir WhatsApp</a>`:`<span class="muted" style="font-size:12px">Sin teléfono guardado</span>`;
  };
  const row=(i)=>`<div class="inv-row ${i.status}">
    <div class="inv-head"><b>${i.direction==="received"?esc(i.otherName)+" te invita":"Invitaste a "+esc(i.otherName)}</b>${i.sport?` <span class="chip-mini">${esc(i.sport)}</span>`:""}<span class="inv-status ${i.status}">${stLabel[i.status]||i.status}</span></div>
    <div class="inv-msg">“${esc(i.message)}”</div>
    <div class="inv-actions">${i.direction==="received"&&i.status==="pending"?`<button class="primary" onclick="respondInvite('${esc(i.id)}','accept')">Aceptar</button><button class="secondary" onclick="respondInvite('${esc(i.id)}','decline')">Rechazar</button>`:""}${i.status==="accepted"?wa(i):""}</div></div>`;
  const body=invitesCache.length?`${recv.length?`<div class="inv-group">Recibidas</div>${recv.slice(0,8).map(row).join("")}`:""}${sent.length?`<div class="inv-group">Enviadas</div>${sent.slice(0,6).map(row).join("")}`:""}`:`<p class="muted">Aún no tienes invitaciones. Busca gente en <a href="#" onclick="openPlayersView();return false">Jugadores</a> y propón un partido.</p>`;
- return `<div class="profile-section"><h4>🎾 Invitaciones a jugar${pendingInviteCount?` <span class="new-badge">${pendingInviteCount} nueva${pendingInviteCount>1?"s":""}</span>`:""}</h4>${body}<div style="margin-top:10px"><button class="secondary" onclick="openPlayersView()">👥 Buscar jugadores</button></div></div>`;
+ return `<div class="profile-section"><h4>${icon("ball","em")} Invitaciones a jugar${pendingInviteCount?` <span class="new-badge">${pendingInviteCount} nueva${pendingInviteCount>1?"s":""}</span>`:""}</h4>${body}<div style="margin-top:10px"><button class="secondary" onclick="openPlayersView()">${icon("users","em")} Buscar jugadores</button></div></div>`;
 }
 async function respondInvite(id,decision){
  try{
@@ -5617,7 +5685,7 @@ function reminderHTML(m){
  const ts=matchTimestamp(m.when.date,m.when.time); if(!ts) return "";
  const ms=ts-Date.now(); if(ms<0||ms>36*3600000) return "";
  const sameDay=daysDiffFromToday(m.when.date)===0;
- return `<div class="pf-remind">⏰ <b>${sameDay?"Hoy juegas":"Mañana juegas"}</b> a las ${esc(m.when.time)}${m.when.court?" · "+esc(m.when.court):""} contra <b>${esc(m.opponent)}</b>. ${icsButton(m.league,m.home,m.away)}</div>`;
+ return `<div class="pf-remind">${icon("clock","em")} <b>${sameDay?"Hoy juegas":"Mañana juegas"}</b> a las ${esc(m.when.time)}${m.when.court?" · "+esc(m.when.court):""} contra <b>${esc(m.opponent)}</b>. ${icsButton(m.league,m.home,m.away)}</div>`;
 }
 function changesHTML(k,L){
  try{
@@ -5645,7 +5713,7 @@ function openContactFinder(){
 async function searchRivalContact(){
  const team=v("rivalTeamSelect");if(!team){alert("Selecciona una pareja.");return}
  const target=document.getElementById("rivalContactResult");if(!target)return;
- target.innerHTML=`<p class="muted">Buscando contacto de ${esc(team)}…</p>`;
+ target.innerHTML=loaderHTML("Buscando contacto de "+esc(team)+"…");
  try{
   /* Solo se pide al backend la primera vez; las siguientes búsquedas de la
      misma sesión reutilizan la respuesta (los teléfonos no cambian a mitad
@@ -5724,11 +5792,11 @@ async function renderAdminProposals(){
  const c=document.getElementById("content");
  document.getElementById("panelTitle").textContent="Resultados propuestos";
  document.getElementById("panelSub").textContent="Propuestas enviadas por los jugadores";
- c.innerHTML=`<p class="muted">Cargando propuestas…</p>`;
+ c.innerHTML=loaderHTML("Cargando propuestas…");
  try{
   const data=await cloudWrite({action:"adminProposals",password:adminPassword});
   const rows=data.proposals||[];
-  c.innerHTML=rows.length?`<div class="admin-list">${rows.map(p=>`<div class="proposal-card"><div class="proposal-admin-head"><div><span class="status-pill ${p.status==="confirmed"?"status-ok":p.status==="pending"?"status-wait":"status-none"}">${esc(p.status==="confirmed"?"Confirmado":p.status==="pending"?"Pendiente":"Rechazado")}</span><b>${esc(p.leagueName)}</b></div><small>${esc(p.created_at||"")}</small></div><h4>${esc(p.home)} vs ${esc(p.away)}</h4><div class="proposal-admin-score">${esc(p.score||"Sin marcador")}</div><div class="muted">Propuesto por <b>@${esc(p.proposer_username||"")}</b> · ${esc(p.proposer_team||"")}${p.confirmed_by?` · confirmado por @${esc(p.confirmed_by)}`:""}</div><div class="actions">${p.status==="pending"?`<button onclick="adminResolveProposal('${esc(p.id)}','confirm')">✓ Confirmar</button>`:""}<button class="danger" onclick="adminResolveProposal('${esc(p.id)}','delete')">🗑 Eliminar</button></div></div>`).join("")}</div>`:`<div class="notice">Todavía no hay resultados propuestos.</div>`;
+  c.innerHTML=rows.length?`<div class="admin-list">${rows.map(p=>`<div class="proposal-card"><div class="proposal-admin-head"><div><span class="status-pill ${p.status==="confirmed"?"status-ok":p.status==="pending"?"status-wait":"status-none"}">${esc(p.status==="confirmed"?"Confirmado":p.status==="pending"?"Pendiente":"Rechazado")}</span><b>${esc(p.leagueName)}</b></div><small>${esc(p.created_at||"")}</small></div><h4>${esc(p.home)} vs ${esc(p.away)}</h4><div class="proposal-admin-score">${esc(p.score||"Sin marcador")}</div><div class="muted">Propuesto por <b>@${esc(p.proposer_username||"")}</b> · ${esc(p.proposer_team||"")}${p.confirmed_by?` · confirmado por @${esc(p.confirmed_by)}`:""}</div><div class="actions">${p.status==="pending"?`<button onclick="adminResolveProposal('${esc(p.id)}','confirm')">✓ Confirmar</button>`:""}<button class="danger" onclick="adminResolveProposal('${esc(p.id)}','delete')">${icon("trash","em")} Eliminar</button></div></div>`).join("")}</div>`:`<div class="notice">Todavía no hay resultados propuestos.</div>`;
  }catch(e){c.innerHTML=`<div class="notice">${esc(e.message)}</div>`}
 }
 async function adminResolveProposal(id,decision){
@@ -5759,7 +5827,7 @@ async function renderUsersPage(force){
  document.getElementById("panelTitle").textContent="Usuarios";
  document.getElementById("panelSub").textContent="Cuentas de jugadores y solicitudes pendientes";
  if(!usersPageData||force){
-  c.innerHTML=`<p class="muted">Cargando usuarios…</p>`;
+  c.innerHTML=loaderHTML("Cargando usuarios…");
   try{
    usersPageData=await cloudWrite({action:"adminUsers",password:adminPassword,roster:PLAYER_ROSTER});
   }catch(e){c.innerHTML=`<div class="notice">${esc(e.message)}</div>`;return}
@@ -5777,7 +5845,7 @@ function recentFeedHTML(data){
  const rec=(data.recent||[]).slice(0,8);
  if(!rec.length) return "";
  const nNew=(data.recent||[]).filter(r=>isNewUser(r.createdAt)).length;
- return `<div class="recent-feed"><h4>🆕 Últimos perfiles creados${nNew?` <span class="new-badge">${nNew} desde tu última visita</span>`:""}</h4>${rec.map(r=>`<div class="recent-row"><span class="recent-when">${fmtCreated(r.createdAt)}</span><span><b>${esc(r.name)}</b>${isNewUser(r.createdAt)?` <span class="new-badge">NUEVO</span>`:""} <span class="muted">· ${esc(r.team||"—")} · ${esc(r.leagueName||r.league)} · @${esc(r.username||"")}</span></span></div>`).join("")}</div>`;
+ return `<div class="recent-feed"><h4>Últimos perfiles creados${nNew?` <span class="new-badge">${nNew} desde tu última visita</span>`:""}</h4>${rec.map(r=>`<div class="recent-row"><span class="recent-when">${fmtCreated(r.createdAt)}</span><span><b>${esc(r.name)}</b>${isNewUser(r.createdAt)?` <span class="new-badge">NUEVO</span>`:""} <span class="muted">· ${esc(r.team||"—")} · ${esc(r.leagueName||r.league)} · @${esc(r.username||"")}</span></span></div>`).join("")}</div>`;
 }
 function renderUsersTable(){
  const c=document.getElementById("content");
@@ -5820,7 +5888,7 @@ function renderUsersTable(){
 }
 
 async function showUserAdmin(){
- if(!admin){alert("Entra primero en modo administrador.");return}openModal(`<h3>Usuarios</h3><p class="muted">Cargando…</p>`);
+ if(!admin){alert("Entra primero en modo administrador.");return}openModal(`<h3>Usuarios</h3>${loaderHTML()}`);
  try{const data=await cloudWrite({action:"adminUsers",password:adminPassword,roster:PLAYER_ROSTER});const s=data.summary||{},rows=data.players||[];openModal(`<h3>Usuarios de la liga</h3><div class="user-summary"><div><b>${s.verified||0}</b>Verificados</div><div><b>${s.pending||0}</b>Pendientes</div><div><b>${s.missing||0}</b>Sin registrar</div><div><b>${s.coveredTeams||0}/${s.totalTeams||0}</b>Parejas cubiertas</div></div>${(data.requests||[]).length?`<h4>Solicitudes pendientes</h4>${data.requests.map(r=>`<div class="proposal-card"><b>${esc(r.name)}</b><br><span class="muted">${esc(r.team)} · ${esc(r.leagueName||r.league)} · @${esc(r.username)}</span><div class="actions"><button onclick="adminVerifyUser('${esc(r.id)}','verify')">✓ Verificar</button><button class="danger" onclick="adminVerifyUser('${esc(r.id)}','reject')">✕ Rechazar</button></div></div>`).join("")}`:"<p class='muted'>No hay solicitudes pendientes.</p>"}<h4>Seguimiento de jugadores</h4><div class="table-scroll"><table class="user-table"><thead><tr><th>Jugador</th><th>Pareja</th><th>Liga</th><th>Estado</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.team)}</td><td>${esc(r.leagueName)}</td><td><span class="status-pill ${r.status==="Verificado"?"status-ok":r.status==="Pendiente"?"status-wait":"status-none"}">${esc(r.status)}</span></td></tr>`).join("")}</tbody></table></div>`)}catch(e){openModal(`<h3>Usuarios</h3><div class="notice">${esc(e.message)}</div>`)}
 }
 async function adminVerifyUser(id,decision){try{await cloudWrite({action:"verifyUser",password:adminPassword,id,decision});if(currentView==="users")renderUsersPage(true);else showUserAdmin()}catch(e){alert(e.message)}}
@@ -5889,7 +5957,7 @@ function trackEvent(eventName){
 }
 async function showAnalytics(period="total"){
  if(!admin){alert("Entra primero en modo administrador.");return}
- openModal(`<h3>Estadísticas</h3><p class="muted">Cargando…</p>`);
+ openModal(`<h3>Estadísticas</h3>${loaderHTML()}`);
  try{
    const data=await cloudWrite({action:"analytics",password:adminPassword,period});
    const a=data.analytics||{};
@@ -6187,7 +6255,7 @@ function nextHeroHTML(live,todayRest,upcoming){
   const isLive=live.includes(pick);
   const kick=(isLive?"En juego":(daysDiffFromToday(pick.date)===0?"Hoy":"Próximo partido"))+" · "+esc(pick.leagueName);
   const where=[relativeDayLabel(pick.date),pick.court?("Pista "+String(pick.court).replace(/^P/i,"")):""].filter(Boolean).join(" · ");
-  const clock=isLive?`<div class="clk live"><b>EN JUEGO</b></div>`:`<div class="clk"><b>${esc(pick.time||"--:--")}</b>${ts&&ts>Date.now()?`<small data-cd="${ts}">⏳</small>`:""}</div>`;
+  const clock=isLive?`<div class="clk live"><b>EN JUEGO</b></div>`:`<div class="clk"><b>${esc(pick.time||"--:--")}</b>${ts&&ts>Date.now()?`<small data-cd="${ts}"></small>`:""}</div>`;
   return `<div class="next-hero"><div class="nh"><span class="k">${kick}</span><span class="wh">${esc(where)}</span></div><div class="sbx"><div class="tms"><div>${teamLinkHTML(pick.league,pick.home)}</div><div>${teamLinkHTML(pick.league,pick.away)}</div></div>${clock}</div><div class="nf">${icsButton(pick.league,pick.home,pick.away)}</div></div>`;
 }
 setInterval(()=>{
@@ -6196,7 +6264,7 @@ setInterval(()=>{
     const ts=+el.dataset.cd, ms=ts-Date.now();
     if(ms<=0){expired=true;return}
     if(el.classList.contains("cd")) el.innerHTML=cdCells(ms);
-    else{ const t=Math.floor(ms/60000),d=Math.floor(t/1440),h=Math.floor(t%1440/60),m=t%60; el.textContent=el.closest(".clk")?("en "+(d?d+" d ":"")+(h?h+" h ":"")+m+" min"):("⏳ "+(d?d+"d ":"")+h+"h "+m+"m"); }
+    else{ const t=Math.floor(ms/60000),d=Math.floor(t/1440),h=Math.floor(t%1440/60),m=t%60; el.textContent=el.closest(".clk")?("en "+(d?d+" d ":"")+(h?h+" h ":"")+m+" min"):("Faltan "+(d?d+"d ":"")+h+"h "+m+"m"); }
   });
   if(expired) renderLiveNow();
 },1000);
@@ -6219,7 +6287,7 @@ function bracketSVG(top,k,L){
   s.push(`<path class="ln" d="M375 ${c(2)} H400 V${yb} H424 M375 ${c(3)} H400"/>`);
   [0,1,2,3].forEach(i=>s.push(`<g class="tm"><rect class="box" rx="9" x="215" y="${c(i)-15}" width="160" height="30"/><text class="tbd" x="225" y="${c(i)+5}">Ganador cuartos ${i+1}</text></g>`));
   s.push(`<g class="tm"><rect class="box" rx="9" x="424" y="${ya-15}" width="160" height="30"/><text class="tbd" x="434" y="${ya+5}">Finalista 1</text><rect class="box" rx="9" x="424" y="${yb-15}" width="160" height="30"/><text class="tbd" x="434" y="${yb+5}">Finalista 2</text></g>`);
-  s.push(`<g class="tm"><text x="215" y="326" style="font-size:15px">🏆 ${k==="fem"?"Campeonas":k==="tenis"?"Campeón":"Campeones"}: por definir</text></g>`);
+  s.push(`<g class="tm"><text x="215" y="326" style="font-size:15px">${k==="fem"?"Campeonas":k==="tenis"?"Campeón":"Campeones"}: por definir</text></g>`);
   return `<svg class="br-svg" viewBox="0 0 590 340" role="img" aria-label="Cuadro de la Copa">${s.join("")}</svg>`;
 }
 function animateBracket(){
@@ -6234,7 +6302,7 @@ function animateBracket(){
 function addShareButton(c){
   if(c.querySelector(".share-btn")) return;
   const tbl=c.querySelector(".table-scroll")||c.querySelector("table"); if(!tbl) return;
-  tbl.insertAdjacentHTML("beforebegin",`<button class="share-btn" onclick="shareStandings()">📤 Compartir clasificación</button>`);
+  tbl.insertAdjacentHTML("beforebegin",`<button class="share-btn" onclick="shareStandings()">${icon("share","em")} Compartir clasificación</button>`);
 }
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 const SHARE_THEMES={
@@ -6668,7 +6736,7 @@ function contactTipHTML(){
 async function openRivalContact(team,round){
   const solo=(db.leagues[playerSession.league]?.sport==="Tenis");
   openModal(`<div class="msg-modal"><div class="msg-head"><span class="msg-av">${icon("wa")}</span><div><b>Escribir a ${esc(team)}</b><small>${round?"Jornada "+esc(round)+" · ":""}cerrad día y hora por WhatsApp</small></div><button class="msg-x" onclick="closeModal()" aria-label="Cerrar">✕</button></div>
-   <div id="rcBox" class="rc-box"><p class="muted">Buscando sus teléfonos…</p></div>
+   <div id="rcBox" class="rc-box">${loaderHTML("Buscando sus teléfonos…")}</div>
    <p class="muted rc-note">Cuando tengáis día y hora, avisad a la organización (Escribe a Velasco) para que lo apunte en el calendario.</p></div>`);
   const box=document.getElementById("rcBox");
   try{
@@ -6884,9 +6952,10 @@ function renderMyNext(){
   box.innerHTML=`<section class="my-next" aria-label="Tu próximo partido">
     <div class="mn-top"><span>Tu próximo partido</span><span>Jornada ${m.round}</span></div>
     <div class="mn-vs"><b>${esc(playerSession.team)}</b><i>contra</i><b>${esc(m.opponent)}</b></div>
-    <div class="mn-when${hasDate?"":" no"}">${esc(when)}</div>
+    ${hasDate?flapHTML(m.when):`<div class="mn-when no">${esc(when)}</div>`}
     <div class="mn-acts"><button class="mn-a go" onclick="openRivalContact(window._myNext.opponent,window._myNext.round)">${icon("wa")}Escribir${solo?"le":"les"}</button><button class="mn-a" onclick="openPlayerProposal(window._myNext.key)">${icon("pen")}Poner resultado</button></div>
   </section>`;
+  if(hasDate) flapRun(box);
 }
 /* ===== C · Sin repeticiones en «Qué se juega» ===== */
 function dedupeLiveNow(){
@@ -6944,6 +7013,46 @@ function addForm(){
 setTimeout(()=>{ try{ addForm(); }catch(_){} },1400);
 (function(){ const c=document.getElementById("content"); if(!c||!("MutationObserver" in window)) return; let t=0;
   new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>{ try{ addForm(); fxPrepare(); }catch(_){} },30); }).observe(c,{childList:true,subtree:false}); })();
+
+/* ===== M · Marcador de paletas en «Tu próximo partido» ===== */
+function flapHTML(w){
+  const d=new Date(w.date+"T12:00"), rel=typeof relativeDayLabel==="function"?relativeDayLabel(w.date):"";
+  const DW=["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"], MO=["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+  const day=/^hoy$/i.test(rel)?"HOY":/^mañana$/i.test(rel)?"MAÑANA":DW[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()];
+  const txt=day+(w.time?" "+w.time:""), tStart=w.time?txt.length-w.time.length:99;
+  const cells=[...txt].map((c,i)=>c===" "?'<span class="gap"></span>':`<span data-c="${esc(c)}" class="${i>=tStart?"hl":""}">${esc(c)}</span>`).join("");
+  const label=[day.toLowerCase(),w.time].filter(Boolean).join(" a las ");
+  return `<div class="flap" role="img" aria-label="${esc(label)}">${cells}</div>${w.court?`<div class="flap-sub">${esc(w.court)}</div>`:""}`;
+}
+function flapRun(root){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const POOL="ABCDEFGHIJKLMNOPRSTUVXYZ0123456789";
+  root.querySelectorAll(".flap span[data-c]").forEach((el,i)=>{
+    const fin=el.dataset.c, n=5+i*2+Math.floor(Math.random()*3); let k=0;
+    const tick=()=>{ el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+      if(k++>=n){ el.textContent=fin; return; }
+      el.textContent=/\d/.test(fin)?String(Math.floor(Math.random()*10)):POOL[Math.floor(Math.random()*24)];
+      setTimeout(tick,55); };
+    setTimeout(tick,120);
+  });
+}
+/* ===== J · Foco que sigue al ratón (solo ordenador) ===== */
+(function(){
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const SEL="#homeSide .hs-st,#homeSide .rr,.my-next,#homeXmas .xm-wr,.st-a,.next-hero,.livenow-match";
+  let cur=null;
+  document.addEventListener("pointermove",e=>{
+    const t=e.target.closest&&e.target.closest(SEL);
+    if(cur&&cur!==t){ cur.classList.remove("spot-on"); cur=null; }
+    if(!t) return;
+    if(!t.querySelector(":scope>.spot-l")){ if(getComputedStyle(t).position==="static") t.style.position="relative"; t.insertAdjacentHTML("beforeend",'<i class="spot-l" aria-hidden="true"></i>'); }
+    const r=t.getBoundingClientRect(); t.style.setProperty("--mx",(e.clientX-r.left)+"px"); t.style.setProperty("--my",(e.clientY-r.top)+"px");
+    t.classList.add("spot-on"); cur=t;
+  },{passive:true});
+  document.addEventListener("pointerleave",()=>{ if(cur){cur.classList.remove("spot-on");cur=null;} });
+})();
+/* ===== N · Pelota que bota mientras carga ===== */
+function loaderHTML(t){return `<div class="bload" role="status"><span class="bl-k" aria-hidden="true"><i class="bl-b"></i><i class="bl-s"></i></span><span>${t||"Cargando…"}</span></div>`}
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
