@@ -3110,6 +3110,10 @@ html[data-cat="tenis"] .tl-r.q .p{background:none;color:#D9693A}
 
 /* V · raya de las últimas 5 corta en ordenador */
 @media(min-width:760px){html[data-cat] body .st-a .fbar{right:auto!important;width:200px}}
+
+/* Z · «Qué se juega» oculto si no hay partidos con fecha */
+#liveNow:empty{display:none!important}
+#prShLive:has(+ #liveNow:empty){display:none!important}
 </style>
 </head>
 <body>
@@ -3671,10 +3675,7 @@ function renderLiveNow(){
   upcoming.sort((a,b)=>a.date===b.date?byTime(a,b):a.date.localeCompare(b.date));
 
   if(!live.length && !todayRest.length && !upcoming.length){
-    box.innerHTML=`<div class="livenow-panel">
-      <div class="livenow-kicker">¿Qué se juega en la ETSII?</div>
-      <div class="livenow-empty">Todavía no hay partidos programados. Consulta la Clasificación para ver las tablas.</div>
-    </div>`;
+    box.innerHTML=""; // Z · sin partidos con fecha: la sección se oculta
     return;
   }
 
