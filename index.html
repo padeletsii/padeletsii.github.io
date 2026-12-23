@@ -4877,32 +4877,32 @@ const WX_DAYN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const WX_COURT_H=[9,10,11,12,13,14,15,16,17,18,19,20];
 let wxData=null, wxAt=0, wxDay=0;
 function wxCode(code,day=1){
-  if(code===0) return day?[icon("sun","wi"),"Despejado","sun"]:[icon("moon","wi"),"Despejado","night"];
-  if(code<=2) return day?[icon("w_part","wi"),"Poco nuboso","part"]:[icon("w_partn","wi"),"Poco nuboso","night"];
-  if(code===3) return [icon("w_cloud","wi"),"Nublado","cloud"];
-  if(code===45||code===48) return [icon("w_fog","wi"),"Niebla","cloud"];
-  if(code>=51&&code<=57) return [icon("w_drizzle","wi"),"Llovizna","rain"];
-  if(code>=61&&code<=67) return [icon("w_rain","wi"),"Lluvia","rain"];
-  if(code>=71&&code<=77) return [icon("w_snow","wi"),"Nieve","cold"];
-  if(code>=80&&code<=82) return [icon("w_rain","wi"),"Chubascos","rain"];
-  if(code>=95) return [icon("w_storm","wi"),"Tormenta","storm"];
-  return [icon("w_part","wi"),"Variable","part"];
+  if(code===0) return day?["☀️","Despejado","sun"]:["🌙","Despejado","night"];
+  if(code<=2) return day?["🌤️","Poco nuboso","part"]:["☁️","Poco nuboso","night"];
+  if(code===3) return ["☁️","Nublado","cloud"];
+  if(code===45||code===48) return ["🌫️","Niebla","cloud"];
+  if(code>=51&&code<=57) return ["🌦️","Llovizna","rain"];
+  if(code>=61&&code<=67) return ["🌧️","Lluvia","rain"];
+  if(code>=71&&code<=77) return ["❄️","Nieve","cold"];
+  if(code>=80&&code<=82) return ["🌦️","Chubascos","rain"];
+  if(code>=95) return ["⛈️","Tormenta","storm"];
+  return ["⛅","Variable","part"];
 }
 const wxIsRain=c=>(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;
 function wxSky(code,day,t){const s=wxCode(code,day)[2];if(s==="sun"&&t>=32)return "hot";if((s==="sun"||s==="part")&&t<=7)return "cold";return s}
 function wxQuip(t,code,wind,rainLater,day=1){
-  if(code>=95) return "Tormenta: hoy ni globos ni bandejas";
+  if(code>=95) return "Tormenta: hoy ni globos ni bandejas ⛈️";
   if(wxIsRain(code)) return "Pista mojada = resbalones. Mejor aplazar";
   if(rainLater) return `Ojo: lluvia hacia las ${rainLater}. Revisad si suspendéis`;
   t=Math.round(t);
-  if(t>=32) return "Hidrátate, que hoy se suda";
-  if(t<=9) return "Calienta bien o te lesionas";
-  if(wind>=30) return "Viento: excusa perfecta si fallas el globo";
-  if(!day) return code<=2?"Noche despejada: mañana, a la pista":"Noche nublada: a descansar para mañana";
-  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos":"Fresco: calienta bien antes de empezar";
-  if(code===0&&t>=20) return "Crema solar, que no hay excusa";
-  if(code<=2) return "Día perfecto para jugar";
-  return "Nublado pero jugable";
+  if(t>=32) return "Hidrátate, que hoy se suda 🥵";
+  if(t<=9) return "Calienta bien o te lesionas 🥶";
+  if(wind>=30) return "Viento: excusa perfecta si fallas el globo 💨";
+  if(!day) return code<=2?"Noche despejada: mañana, a la pista 🌙":"Noche nublada: a descansar para mañana 😴";
+  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos 🧣":"Fresco: calienta bien antes de empezar 🧣";
+  if(code===0&&t>=20) return "Crema solar, que no hay excusa 😎";
+  if(code<=2) return "Día perfecto para jugar 🎾";
+  return "Nublado pero jugable 👌";
 }
 // Fondo animado según el tiempo: nubes que pasan, gotas de lluvia, sol con
 // rayos, estrellas, copos de nieve y relámpagos. Las posiciones salen de un
@@ -4976,7 +4976,7 @@ function wxNextHTML(){
   const hrs=wxData.hourly.filter(x=>x.tm.startsWith(d)&&+x.tm.slice(11,13)>=from&&+x.tm.slice(11,13)<=20).slice(0,7);
   if(!hrs.length) return "";
   return `<span class="wx-next"><span class="wx-next-l">${label}</span><span class="wx-next-row">${hrs.map(x=>{const H=+x.tm.slice(11,13);const [hi]=wxCode(x.code,x.day);
-    return `<span class="wx-nh"><span>${H===nowH&&d===wxISO(now)?"Ahora":H+":00"}</span><span class="wx-nhi">${hi}</span><b>${Math.round(x.t)}°</b><em>${x.p>=20?icon("drop","em")+x.p+"%":""}</em></span>`}).join("")}</span></span>`;
+    return `<span class="wx-nh"><span>${H===nowH&&d===wxISO(now)?"Ahora":H+":00"}</span><span class="wx-nhi">${hi}</span><b>${Math.round(x.t)}°</b><em>${x.p>=20?"💧"+x.p+"%":""}</em></span>`}).join("")}</span></span>`;
 }
 function openWeather(){
   if(!wxData) return;
@@ -4995,8 +4995,8 @@ function renderWeatherSheet(){
   if(m){
     const mh=m.hour===null?null:wxData.hourly.find(x=>x.tm===`${m.date}T${String(m.hour).padStart(2,"0")}:00`);
     if(mh){const [mi,mt]=wxCode(mh.code,1),bad=mh.p>=50||wxIsRain(mh.code);
-      mm=`<div class="wx-mine${bad?" bad":""}"><b>${icon("ball","em")} Tu partido · ${esc(m.label)}</b>${mi} ${mt} · ${Math.round(mh.t)}° · ${mh.p}% de lluvia${bad?" — puede suspenderse, hablad con el rival":""}</div>`;}
-    else mm=`<div class="wx-mine"><b>${icon("ball","em")} Tu partido · ${esc(m.label)}</b>Todavía no hay previsión para ese día.</div>`;
+      mm=`<div class="wx-mine${bad?" bad":""}"><b>🎾 Tu partido · ${esc(m.label)}</b>${mi} ${mt} · ${Math.round(mh.t)}° · ${mh.p}% de lluvia${bad?" — puede suspenderse, hablad con el rival":""}</div>`;}
+    else mm=`<div class="wx-mine"><b>🎾 Tu partido · ${esc(m.label)}</b>Todavía no hay previsión para ese día.</div>`;
   }
   const hrs=wxData.hourly.filter(x=>x.tm.startsWith(day.d)&&WX_COURT_H.includes(+x.tm.slice(11,13))&&(wxDay!==0||+x.tm.slice(11,13)>=nowH));
   body.innerHTML=`<div class="wx-top wx-sky-${wxSky(c.code,c.day,c.t)}">${wxFx(c.code,c.day,c.t)}<div class="wx-grab"></div>
@@ -5005,8 +5005,8 @@ function renderWeatherSheet(){
    ${mm}
    <div class="wx-days">${wxData.daily.map((d,i)=>{const dt=new Date(d.d+"T12:00");const [di]=wxCode(d.code,1);return `<button class="${i===wxDay?"on":""}" onclick="wxDay=${i};renderWeatherSheet()">${i===0?"Hoy":i===1?"Mañana":WX_DAYN[dt.getDay()]+" "+dt.getDate()}<small>${di} <b>${Math.round(d.max)}°</b> ${Math.round(d.min)}°</small></button>`}).join("")}</div>
    <div class="wx-hours">${hrs.length?"":`<div class="wx-closed">Por hoy ya han cerrado las pistas. Mira mañana.</div>`}${hrs.map(x=>{const H=+x.tm.slice(11,13);const [hi]=wxCode(x.code,x.day);const isM=m&&day.d===m.date&&H===m.hour;const past=wxDay===0&&H<nowH;
-     return `<div class="wx-h${isM?" match":""}${past?" past":""}"><div class="wx-hh">${isM?icon("ball","em")+" ":""}${H}:00</div><div class="wx-hi">${hi}</div><div class="wx-ht">${Math.round(x.t)}°</div><div class="wx-hp">${x.p>=20?icon("drop","em")+x.p+"%":""}</div></div>`}).join("")}</div>
-   <div class="wx-legend">Horario de pistas (9:30–20:30) · ${icon("drop","em")} probabilidad de lluvia${m?" · "+icon("ball","em")+" tu partido":""} · Datos: Open-Meteo</div>`;
+     return `<div class="wx-h${isM?" match":""}${past?" past":""}"><div class="wx-hh">${isM?"🎾 ":""}${H}:00</div><div class="wx-hi">${hi}</div><div class="wx-ht">${Math.round(x.t)}°</div><div class="wx-hp">${x.p>=20?"💧"+x.p+"%":""}</div></div>`}).join("")}</div>
+   <div class="wx-legend">Horario de pistas (9:30–20:30) · 💧 probabilidad de lluvia${m?" · 🎾 tu partido":""} · Datos: Open-Meteo</div>`;
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWeather()});
 renderWeatherStrip();
