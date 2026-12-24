@@ -3500,6 +3500,8 @@ html[data-cat] .id-emblem .xm-hat{left:-12%!important;top:-30%!important;width:7
 .sw-ghost :is(h2,h3){white-space:nowrap!important}
 .sw-ghost.g-tn .st-r::before,.sw-ghost.g-tn .st-r.in::before{background:#C4572A!important}
 .sw-ghost.g-pd .st-r::before,.sw-ghost.g-pd .st-r.in::before{background:#CCFF00!important}
+
+html:not(.dark) .xm-cd b{color:#4F6B00}
 </style>
 </head>
 <body>
@@ -7752,7 +7754,7 @@ async function shareAwards(){
   function freeze(src,dst){ const a=[src,...src.querySelectorAll("*")], b=[dst,...dst.querySelectorAll("*")];
     for(let i=0;i<a.length&&i<b.length;i++){ const cs=getComputedStyle(a[i]); let t=""; for(let j=0;j<cs.length;j++){ const n=cs[j]; if(n.startsWith("transition")||n.startsWith("animation")) continue; t+=n+":"+cs.getPropertyValue(n)+";"; } b[i].style.cssText=t+"transition:none;animation:none"; } }
   const sportOf=k=>(db.leagues[k]||{}).sport==="Tenis";
-  function mkGhost(nk){ const r=card.getBoundingClientRect(); ghost=card.cloneNode(true); if(nk&&sportOf(nk)!==sportOf(currentLeague)){ freeze(card,ghost); ghost.classList.add(sportOf(currentLeague)?"g-tn":"g-pd"); } ghost.removeAttribute("id"); ghost.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  function mkGhost(nk){ const pn=card.parentNode; if(getComputedStyle(pn).position==="static"){ pn.style.position="relative"; pn.dataset.swp="1"; } pn.style.overflowX="hidden"; pn.style.overflowX="clip"; const r=card.getBoundingClientRect(); ghost=card.cloneNode(true); if(nk&&sportOf(nk)!==sportOf(currentLeague)){ freeze(card,ghost); ghost.classList.add(sportOf(currentLeague)?"g-tn":"g-pd"); } ghost.removeAttribute("id");
     ghost.classList.add("sw-ghost"); ghost.setAttribute("aria-hidden","true");
     ghost.style.cssText+=`;position:absolute;top:${card.offsetTop}px;left:${card.offsetLeft}px;width:${r.width}px;height:${r.height}px;margin:0;overflow:hidden;pointer-events:none;z-index:4;transform:none`;
     card.parentNode.insertBefore(ghost,card.nextSibling); }
@@ -7761,7 +7763,7 @@ async function shareAwards(){
     if(!ghost) mkGhost(keyFrom(orig,1)===nk||keyFrom(orig,-1)===nk?nk:null); showLeague(nk||orig); card.style.visibility=nk?"":"hidden"; }
   function tabsCenter(){ const tb=document.querySelector("#leagueTabs button.active"), tbs=document.getElementById("leagueTabs"); if(tb&&tbs) tbs.scrollTo({left:tb.offsetLeft-(tbs.clientWidth-tb.offsetWidth)/2,behavior:"smooth"}); }
   function end(ok,ms){ setTimeout(()=>{ if(!ok) showLeague(orig);
-      requestAnimationFrame(()=>{ if(ghost){ ghost.remove(); ghost=null; } card.style.transition=""; card.style.transform=""; card.style.visibility=""; card.classList.remove("sw-drag");
+      requestAnimationFrame(()=>{ if(ghost){ ghost.remove(); ghost=null; } card.style.transition=""; card.style.transform=""; card.style.visibility=""; card.classList.remove("sw-drag"); { const pn=card.parentNode; pn.style.overflowX=""; if(pn.dataset.swp){ pn.style.position=""; delete pn.dataset.swp; } }
         if(ok){ const top=card.getBoundingClientRect().top+scrollY-90; if(scrollY>top) window.scrollTo(0,Math.max(0,top)); tabsCenter(); }
         gdir=0; orig=null; busy=false; }); },ms); }
   function go(dir,from,ms){ const w=W(); card.style.transition=ghost.style.transition=`transform ${ms}ms ${E}`;
