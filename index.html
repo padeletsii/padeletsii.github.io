@@ -3489,6 +3489,13 @@ html:not(.dark) .xm-cd small{color:rgba(0,0,0,.55)}
 /* G · Luces que parpadean al ganar */
 .xm-lights.xm-burst circle{animation:xmBurst .16s steps(2) 10!important}
 @keyframes xmBurst{0%{opacity:.15}100%{opacity:1;r:5.5}}
+
+.xm-pile{display:none!important}
+.id-emblem .xm-hat{opacity:1;transition:opacity .35s ease .55s}
+.id-emblem.scatter .xm-hat,.id-emblem.exit .xm-hat{opacity:0;transition:none}
+header .brand-left>.xm-hat{display:none!important}
+
+html[data-cat] .id-emblem .xm-hat{left:-12%!important;top:-30%!important;width:72%!important;transform:rotate(-20deg)!important}
 </style>
 </head>
 <body>
@@ -7432,7 +7439,7 @@ function applyXmas(){
       e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(8+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s;opacity:${(.35+Math.random()*.5).toFixed(2)}`; sn.appendChild(e); }
     document.body.appendChild(sn); }
   // gorro en el escudo
-  const em=document.getElementById("idEmblem")||document.querySelector("header .brand-left");
+  const em=document.getElementById("idEmblem"); if(!em) setTimeout(()=>{ try{applyXmas()}catch(_){} },400);
   if(em&&!em.querySelector(".xm-hat")){ em.querySelectorAll(".xm-hat").forEach(x=>x.remove()); document.querySelectorAll("header .brand-left > .xm-hat").forEach(x=>x.remove());
     em.insertAdjacentHTML("beforeend",'<svg class="xm-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40 C9 22 22 8 40 7 C50 6 56 12 58 20 C52 16 46 17 43 24 C40 31 40 36 40 40Z" fill="#D9232D"/><path d="M14 38 C16 26 24 15 36 12" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="36" width="42" height="11" rx="5.5" fill="#F4F4F4"/><circle cx="58" cy="22" r="6" fill="#F4F4F4"/></svg>'); }
   // guirnalda colgando de la cabecera
@@ -7869,8 +7876,7 @@ function xmCountdown(){ const hd=document.querySelector("header"); if(!hd) retur
   function init(){ if(!xmasOn()) return; if(!pile){ pile=document.createElement("div"); pile.className="xm-pile off"; pile.setAttribute("aria-hidden","true");
       pile.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${shape()}" fill="#F4F7FB"/></svg>`; document.body.appendChild(pile); }
     clearInterval(tick); tick=setInterval(loop,400); place(); }
-  addEventListener("scroll",()=>place(),{passive:true}); addEventListener("resize",place); setTimeout(init,800);
-})();
+  })();
 /* G · Las luces parpadean al abrir un partido ganado */
 (function(){ if(typeof openCompare2!=="function") return; const _o=openCompare2;
   openCompare2=function(k,a,b){ const out=_o.apply(this,arguments);
