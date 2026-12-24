@@ -3350,6 +3350,18 @@ html[data-cat] body .bdg i i.ico5{width:22px!important;height:22px!important}
 footer i.ico5.fi,.wa-mini i.ico5.fi,.admin-btn i.ico5.fi{width:19px;height:19px;vertical-align:-4px;margin-right:6px}
 .ft-theme i.ico5.fi{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
 .ft-theme button.on i.ico5.fi{color:#0B0B0D}.ft-theme button.on i.ico5.fi::after{background:#0B0B0D}
+
+/* Clasificación de Inicio: ligas en carrusel tipo galería */
+#homeSide .hs-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;align-items:flex-start;transition:height .35s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+#homeSide .hs-car::-webkit-scrollbar{display:none}
+#homeSide .hs-sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+#homeSide .hs-sl.tn{--hl:#C4572A;--hl-line:#C4572A;--hl-cut:rgba(196,87,42,.7)}
+#homeSide .hs-sl.tn .hs-r .n{color:#D9693A!important}
+#homeSide .hs-sl.tn .hs-r.q::before{background:#C4572A!important}
+#homeSide .hs-sl.tn .hs-r.q{border-left-color:#C4572A!important}
+#homeSide .hs-sl.tn .hs-r.cut{border-top-color:rgba(196,87,42,.75)!important}
+#homeSide .hs-sl.tn .hs-ft i,#homeSide .hs-sl.tn .fbar i.w{background:#C4572A!important}
+#homeSide .hs-sl.tn .pr-bar{background:linear-gradient(90deg,rgba(196,87,42,0),rgba(196,87,42,.6))!important}
 </style>
 </head>
 <body>
@@ -6541,7 +6553,9 @@ function animateStandings(c,snap,fresh){
   store[lg]=Object.fromEntries(cur.map(r=>[r.name,r.pos]));
   try{localStorage.setItem("liga_stand_pos",JSON.stringify(store))}catch(_){}
   if(REDUCED) return;
+  if(window._stEnterDone&&(!snap||snap.league!==currentLeague)) return;
   if(fresh||!snap||snap.league!==currentLeague){
+    window._stEnterDone=1;
     cur.forEach((r,i)=>{
       r.tr.classList.add("st-enter"); r.tr.style.animationDelay=Math.min(i,16)*45+"ms";
       if(r.pts>0&&r.ptsEl) countUp(r.ptsEl,0,r.pts,700+Math.min(i,8)*30);
@@ -6925,13 +6939,32 @@ function renderHomeSide(){
   const myI=st.findIndex(x=>x.team===me);
   let rows=st.slice(0,9); if(myI>8) rows=st.slice(0,8).concat([st[myI]]);
   box.innerHTML=`<div class="hs-h"><b>Clasificación</b><a onclick="currentLeague='${k}';currentView='standings';render();window.scrollTo({top:0})">Ver toda ›</a></div>
-   <div class="hs-st"><div class="hs-tabs">${keys.map(x=>`<button class="${x===k?"on":""}" onclick="window._hsL='${x}';renderHomeSide()">${NM[x]||x}</button>`).join("")}</div>
-   <div class="hs-r hd"><span>#</span><span>${L.sport==="Tenis"?"JUGADOR":"PAREJA"}</span><span>PJ</span><span>G</span><span>P</span><span>PTS</span></div>
-   ${rows.map(x=>{const i=st.indexOf(x);return `<div class="hs-r${i<8?" q":""}${i===8?" cut":""}${x.team===me?" me":""}"><span class="n">${i+1}</span><b onclick="showTeam('${k}',this.textContent)">${esc(x.team)}</b><span>${x.pj}</span><span>${x.pg}</span><span>${x.pp}</span><span>${x.pts}</span></div>`}).join("")}
-   <div class="hs-ft"><i></i>Pasan a la Copa<a onclick="currentLeague='${k}';currentView='standings';render();window.scrollTo({top:0})">Ver ${st.length} ›</a></div></div>
+   <div class="hs-st"><div class="hs-tabs">${keys.map(x=>`<button class="${x===k?"on":""}" data-k="${x}" onclick="hsGo('${x}')">${NM[x]||x}</button>`).join("")}</div>
+   <div class="hs-car">${keys.map(kk=>hsSlide(kk)).join("")}</div></div>
    <button class="hs-vel" onclick="openContact()">${icon("mail")}Escribe a Velasco (organizadora)</button>
    <div class="hs-more">${recentResultsHTML("",6)}</div>`;
 }
+
+function hsSlide(k){ const L=db.leagues[k], st=calcStandings(L), me=playerSession&&playerSession.league===k?playerSession.team:"";
+  const myI=st.findIndex(x=>x.team===me); let rows=st.slice(0,9); if(myI>8) rows=st.slice(0,8).concat([st[myI]]);
+  return `<div class="hs-sl${L.sport==="Tenis"?" tn":""}" data-k="${k}"><div class="hs-r hd"><span>#</span><span>${L.sport==="Tenis"?"JUGADOR":"PAREJA"}</span><span>PJ</span><span>G</span><span>P</span><span>PTS</span></div>
+   ${rows.map(x=>{const i=st.indexOf(x);return `<div class="hs-r${i<8?" q":""}${i===8?" cut":""}${x.team===me?" me":""}"><span class="n">${i+1}</span><b onclick="showTeam('${k}',this.textContent)">${esc(x.team)}</b><span>${x.pj}</span><span>${x.pg}</span><span>${x.pp}</span><span>${x.pts}</span></div>`}).join("")}
+   <div class="hs-ft"><i></i>Pasan a la Copa<a onclick="currentLeague='${k}';currentView='standings';render();window.scrollTo({top:0})">Ver ${st.length} ›</a></div></div>`; }
+function hsSync(k){ const hs=document.getElementById("homeSide"); if(!hs) return; window._hsL=k;
+  hs.querySelectorAll(".hs-tabs button").forEach(b=>{ const on=b.dataset.k===k; b.classList.toggle("on",on); if(on){ const t=b.parentElement; t.scrollTo({left:b.offsetLeft-(t.clientWidth-b.offsetWidth)/2,behavior:"smooth"}); } });
+  hs.classList.toggle("hs-tenis",k==="tenis");
+  const a=hs.querySelector(".hs-h a"); if(a) a.setAttribute("onclick",`currentLeague='${k}';currentView='standings';render();window.scrollTo({top:0})`);
+  const car=hs.querySelector(".hs-car"), sl=car&&car.querySelector(`.hs-sl[data-k="${k}"]`); if(car&&sl) car.style.height=sl.offsetHeight+"px"; }
+function hsGo(k){ const car=document.querySelector("#homeSide .hs-car"), sl=car&&car.querySelector(`.hs-sl[data-k="${k}"]`); if(!sl) return;
+  car.scrollTo({left:sl.offsetLeft,behavior:"smooth"}); hsSync(k); }
+function hsInit(){ const car=document.querySelector("#homeSide .hs-car"); if(!car||car.dataset.on) return; car.dataset.on=1;
+  const start=window._hsL||(playerSession&&db.leagues[playerSession.league]?playerSession.league:"pro");
+  const sl=car.querySelector(`.hs-sl[data-k="${start}"]`)||car.firstElementChild; if(sl){ car.scrollLeft=sl.offsetLeft; hsSync(sl.dataset.k); }
+  let t=0; car.addEventListener("scroll",()=>{ clearTimeout(t); const i=Math.round(car.scrollLeft/car.clientWidth), s=car.children[i];
+    if(s&&s.dataset.k!==window._hsL){ hsSync(s.dataset.k); if(navigator.vibrate) try{navigator.vibrate(6)}catch(_){} }
+    t=setTimeout(()=>{ const s2=car.children[Math.round(car.scrollLeft/car.clientWidth)]; if(s2) hsSync(s2.dataset.k); },120); },{passive:true});
+  addEventListener("resize",()=>{ const s=car.querySelector(`.hs-sl[data-k="${window._hsL}"]`); if(s){ car.scrollLeft=s.offsetLeft; hsSync(window._hsL); } }); }
+(function(){ const _h=renderHomeSide; renderHomeSide=function(){ const o=_h.apply(this,arguments); try{ hsInit(); setTimeout(()=>hsSync(window._hsL||"pro"),80); }catch(_){} return o; }; })();
 // Clasificación en ordenador: tabla a la izquierda y, al lado, últimos resultados y récords de esa liga
 function renderStandingsSide(){
   const c=document.getElementById("content"); if(!c||currentView!=="standings"||window.innerWidth<1000) return;
@@ -7070,7 +7103,7 @@ document.body.classList.add("pr");
     const rows=[...st.querySelectorAll(".hs-r:not(.hd)")]; const pts=r=>+(r.children[5]&&r.children[5].textContent)||0;
     const max=Math.max(1,...rows.map(pts));
     rows.forEach((r,i)=>{ r.style.setProperty("--i",i); if(!r.querySelector(".pr-bar")){ const w=100*pts(r)/max, b=document.createElement("i"); b.className="pr-bar"; r.appendChild(b); requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.setProperty("--w",w+"%"))); } });
-    if(!reduce){ st.classList.remove("pr-cas"); void st.offsetWidth; st.classList.add("pr-cas"); }
+    if(!reduce&&!window._casDone){ window._casDone=1; st.classList.remove("pr-cas"); void st.offsetWidth; st.classList.add("pr-cas"); }
     st.dataset.cas=st.innerHTML.length+""; }
   function run(){ document.querySelectorAll(".pr-sh h3,#homeSide .hs-h b").forEach(split); cascade(); }
   const _r=render; render=function(){ const o=_r.apply(this,arguments); setTimeout(run,30); return o; };
@@ -7338,7 +7371,7 @@ function dedupeLiveNow(){
 /* ===== F · Tenis en tierra batida (también fuera de la liga de tenis) ===== */
 function clayMarks(){
   document.querySelectorAll(".rr-l").forEach(e=>e.classList.toggle("is-tenis",e.textContent.trim()==="TENIS"));
-  const hs=document.getElementById("homeSide"); if(hs){ const on=hs.querySelector(".hs-tabs button.on"); hs.classList.toggle("hs-tenis",!!on&&on.textContent.trim()==="TENIS"); }
+  
   const ft=document.querySelector("footer"); if(ft) ft.querySelectorAll("div").forEach(d=>{ if(/^Liga interna ETSII · (Pádel|Tenis)$/.test(d.textContent.trim())) d.textContent="Liga interna ETSII · "+(document.documentElement.getAttribute("data-cat")==="tenis"?"Tenis":"Pádel"); });
 }
 /* ===== G · Efectos de entrada: resultados y clasificación ===== */
@@ -7350,7 +7383,9 @@ function fxPrepare(){
     if(el.dataset.fxk) return;
     const rows=el.querySelectorAll(".rr-r, .st-r:not(.st-hd), .hs-r:not(.hd)"); if(!rows.length) return;
     const key=(el.className.split(" ")[0])+"|"+el.textContent.replace(/\s+/g," ").slice(0,400); el.dataset.fxk=key;
-    if(_fxSeen.has(key)){ el.classList.add("fx-in","fx-done"); return; }
+    const typ=el.className.split(" ")[0]+(el.closest("#homeSide")?"@h":"");
+    if(_fxSeen.has(key)||_fxSeen.has("T:"+typ)){ el.classList.add("fx-in","fx-done"); return; }
+    _fxSeen.add("T:"+typ);
     rows.forEach((r,i)=>{ r.style.setProperty("--fi",Math.min(i,14)); r.querySelectorAll(".rr-s i").forEach((x,j)=>x.style.setProperty("--fj",j)); });
     el.classList.add("fx"); _fxIO.observe(el);
   });
@@ -7373,10 +7408,9 @@ function addForm(){
     sa.querySelectorAll(".st-r:not(.st-hd)").forEach(r=>{ if(r.querySelector(".fbar")) return; const nm=r.querySelector(".nm"); if(!nm) return; r.insertAdjacentHTML("beforeend",formBarHTML(f[nm.textContent.trim()])); });
     const note=sa.querySelector(".st-note"); if(note&&!sa.querySelector(".fbar-leg")) note.insertAdjacentHTML("afterend",`<p class="fbar-leg">${FBAR_LEG}</p>`); }
   const hs=document.querySelector("#homeSide .hs-st");
-  if(hs){ const on=hs.querySelector(".hs-tabs button.on"); const NMR={PRO:"pro",MEDIA:"media",FEM:"fem",MIXTA:"mixta",TENIS:"tenis"}; const k=on&&NMR[on.textContent.trim()];
-    if(k&&db.leagues[k]){ const f=formOf(k);
-      hs.querySelectorAll(".hs-r:not(.hd)").forEach(r=>{ if(r.querySelector(".fbar")) return; const b=r.querySelector("b"); if(!b) return; r.insertAdjacentHTML("beforeend",formBarHTML(f[b.textContent.trim()])); });
-      const ft=hs.querySelector(".hs-ft"); if(ft&&!hs.querySelector(".fbar-leg")) ft.insertAdjacentHTML("afterend",`<p class="fbar-leg hs">${FBAR_LEG}</p>`); } }
+  if(hs){ hs.querySelectorAll(".hs-sl").forEach(sl=>{ const k=sl.dataset.k; if(!db.leagues[k]) return; const f=formOf(k);
+      sl.querySelectorAll(".hs-r:not(.hd)").forEach(r=>{ if(r.querySelector(".fbar")) return; const b=r.querySelector("b"); if(!b) return; r.insertAdjacentHTML("beforeend",formBarHTML(f[b.textContent.trim()])); }); });
+    if(!hs.querySelector(".fbar-leg")) hs.insertAdjacentHTML("beforeend",`<p class="fbar-leg hs">${FBAR_LEG}</p>`); }
 }
 (function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ addForm(); setTimeout(addForm,60); }catch(_){} return o; }; })();
 (function(){ if(typeof renderHomeSide!=="function") return; const _h=renderHomeSide; renderHomeSide=function(){ const o=_h.apply(this,arguments); try{ addForm(); setTimeout(addForm,60); }catch(_){} return o; }; })();
