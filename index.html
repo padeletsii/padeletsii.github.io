@@ -3227,6 +3227,58 @@ html:not(.dark) body .mn-ic{color:#4F6B00}
 .c2.is-tenis .c2s em.w,.c2.is-tenis .c2-when b{color:#D9693A!important}.c2.is-tenis .c2b i.w,.c2.is-tenis .c2f i.g{background:#D9693A}.c2.is-tenis .c2-line{background:rgba(217,105,58,.14)}
 html[data-cat="tenis"] body .tm-r .p,html[data-cat="tenis"] body .tm-h small,html[data-cat="tenis"] body .aw-h small,html[data-cat="tenis"] body .aw-c small{color:#D9693A!important}
 html[data-cat="tenis"] body .tm-play{background:#D9693A!important}html[data-cat="tenis"] body .tm-s{background:linear-gradient(90deg,#D9693A var(--p,100%),var(--line) var(--p,100%))}html[data-cat="tenis"] body .aw-c{border-top-color:#D9693A}
+
+/* deslizar ligas: cartas */
+#panelSection{touch-action:pan-y;transform-origin:50% 120%;will-change:auto}
+#panelSection.sw-drag{will-change:transform;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+#panelSection.sw-drag{position:relative;z-index:3;background:#131317!important}
+html:not(.dark) #panelSection.sw-drag{background:#fff!important}
+.sw-under{position:absolute;z-index:1;border-radius:18px;background:#16161B;border:1px solid var(--line);transform:scale(calc(.92 + var(--p,0)*.08)) translateY(calc((1 - var(--p,0))*16px));transform-origin:50% 0;opacity:calc(.5 + var(--p,0)*.5);pointer-events:none;overflow:hidden;--a:var(--hl,#CCFF00)}
+.sw-under.is-tenis{--a:#D9693A}
+.sw-under::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--a)}
+.sw-u-in{padding:28px 22px}.sw-u-in small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.sw-u-in b{display:block;font:800 30px/1 Inter,sans-serif;letter-spacing:-.04em;color:var(--text)}.sw-u-in span{display:inline-block;margin-top:12px;padding:4px 9px;border-radius:6px;background:var(--a);color:#0B0B0D;font:800 11px Inter,sans-serif;letter-spacing:.1em}
+.sw-under.none .sw-u-in small{color:var(--muted)}
+html:not(.dark) .sw-under{background:#fff}
+
+/* ===== iconos con identidad: trazo recto y la bola como firma ===== */
+.ico .a{fill:var(--hl,#CCFF00);stroke:none}
+html[data-cat="tenis"] .ico .a{fill:#D9693A}
+html:not(.dark) .ico .a{fill:#9DC000}
+.ico.gl{width:1em;height:1em;vertical-align:-.14em;stroke-width:2.6}
+button .ico.gl:not(:only-child){margin-right:5px}
+.bn-icon-wrap svg .bn-ball{fill:var(--hl,#CCFF00);stroke:none}
+html[data-cat="tenis"] .bn-icon-wrap svg .bn-ball{fill:#D9693A}
+html[data-cat] body.pr .bottom-nav button.active .bn-icon-wrap svg .bn-ball{fill:#0B0B0D!important}
+html:not(.dark) .bn-icon-wrap svg .bn-ball{fill:#9DC000}
+.wxi{width:1.25em;height:1.25em;vertical-align:-.28em;display:inline-block;overflow:visible}
+.wxi.sm{width:1.05em;height:1.05em;vertical-align:-.2em;margin-right:2px}
+.wx-ic .wxi{width:40px;height:40px}.wx-nhi .wxi,.wx-hi .wxi{width:26px;height:26px}.wx-days .wxi{width:22px;height:22px}
+.wx-ci .wxi{width:24px;height:24px;vertical-align:-6px}
+
+/* premios de la jornada: formato editorial con marcador apilado */
+.aw2{margin:0 0 26px;padding:4px 2px 0}
+.aw2-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.aw2-h small{display:block;font:700 12px Inter,sans-serif;color:var(--muted);margin-bottom:6px}
+.aw2-h h3{margin:0;font:800 24px/1.05 Inter,sans-serif;letter-spacing:-.035em;color:var(--text)}
+.aw-sh .ico{width:15px;height:15px}
+.aw2-r{display:grid;grid-template-columns:1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.aw2-k{display:flex;align-items:center;gap:8px;font:700 12.5px Inter,sans-serif;color:var(--muted)}
+.aw2-k .ico{width:17px;height:17px;color:var(--text)}
+.aw2-sb{display:grid;gap:3px}
+.aw2-l{display:grid;grid-template-columns:1fr repeat(3,22px);align-items:center;gap:4px}
+.aw2-n{font:600 15.5px/1.25 Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw2-l.w .aw2-n{font-weight:800;color:var(--text)}
+.aw2-l em{font:700 16px Inter,sans-serif;font-style:normal;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.aw2-l em.g{color:var(--text);font-weight:800}
+.aw2-x{margin:0;font:500 12.5px Inter,sans-serif;color:var(--muted)}
+@media(min-width:760px){.aw2{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}.aw2-h{grid-column:1/-1}.aw2-r{border-bottom:0}}
+
+/* el trazo va en el color del texto para que la bola destaque */
+.mini-note .mn-ic,.bdg i,.aw2-k{color:var(--text)!important}
+html:not(.dark) body .mn-ic{color:var(--text)!important}
+
+.bdg .ico{color:var(--text)!important;stroke:currentColor}
 </style>
 </head>
 <body>
@@ -3274,9 +3326,9 @@ html[data-cat="tenis"] body .tm-play{background:#D9693A!important}html[data-cat=
 <button class="admin-btn" onclick="admin?openAdminMenu():toggleAdmin()" aria-label="Modo admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6Z"/></svg><span class="ab-on">Admin</span><span class="ab-off">Admin</span><em class="ab-n" id="adminBtnCount"></em></button>
 
 <nav id="bottomNav" class="bottom-nav">
- <button data-view="inicio" class="active"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="bn-stroke" d="M3 11.5 12 4l9 7.5"/><path class="bn-stroke" d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/><path class="bn-accent" d="M10 20v-5h4v5"/></svg></span><span class="bn-label">Inicio</span></button>
- <button data-view="standings"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="bn-stroke" d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path class="bn-stroke" d="M7 5H4a1 1 0 0 0-1 1v1a4 4 0 0 0 4 4M17 5h3a1 1 0 0 1 1 1v1a4 4 0 0 1-4 4"/><path class="bn-accent" d="M8 21h8M12 17v4"/></svg></span><span class="bn-label">Liga</span></button>
- <button data-view="profile"><span class="bn-icon-wrap" id="bnProfileIcon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="bn-stroke" cx="12" cy="8" r="4"/><path class="bn-accent" d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/></svg></span><span class="bn-label" id="bnProfileLbl">Perfil</span></button>
+ <button data-view="inicio" class="active"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-stroke" d="M2.5 11 12 3.5l9.5 7.5"/><path class="bn-stroke" d="M5 9.5V21h14V9.5"/><circle class="bn-ball" cx="12" cy="15.5" r="2.8"/></svg></span><span class="bn-label">Inicio</span></button>
+ <button data-view="standings"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-stroke" d="M7 3h10v6a5 5 0 0 1-10 0Z"/><path class="bn-stroke" d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M7 21h10"/><circle class="bn-ball" cx="12" cy="7.6" r="2"/></svg></span><span class="bn-label">Liga</span></button>
+ <button data-view="profile"><span class="bn-icon-wrap" id="bnProfileIcon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-stroke" d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle class="bn-ball" cx="12" cy="7.5" r="3.6"/></svg></span><span class="bn-label" id="bnProfileLbl">Perfil</span></button>
 </nav>
 
 <div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalCard"></div></div>
@@ -5102,33 +5154,49 @@ const WX_LAT=40.4405, WX_LON=-3.6894, WX_TTL=15*60*1000;
 const WX_DAYN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 const WX_COURT_H=[9,10,11,12,13,14,15,16,17,18,19,20];
 let wxData=null, wxAt=0, wxDay=0;
+
+const WXI={
+ sun:'<circle cx="16" cy="16" r="6.5" fill="#FFC53D"/><g stroke="#FFC53D" stroke-width="2.4" stroke-linecap="round"><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5 9 9M23 23l2.5 2.5M6.5 25.5 9 23M23 9l2.5-2.5"/></g>',
+ night:'<path d="M23 20.5A10 10 0 1 1 12 7a8 8 0 0 0 11 13.5Z" fill="#F4E3A1"/><circle cx="23" cy="8" r="1.3" fill="#F4E3A1"/><circle cx="27" cy="13" r=".9" fill="#F4E3A1"/>',
+ part:'<circle cx="12" cy="11" r="5.5" fill="#FFC53D"/><g stroke="#FFC53D" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v2M3 11h2M5.6 4.6 7 6M18.4 4.6 17 6"/></g><path d="M10 27h14a5 5 0 0 0 .6-10A7 7 0 0 0 11.3 18.6 4.3 4.3 0 0 0 10 27Z" fill="#E9ECF2"/>',
+ partn:'<path d="M17 12A7 7 0 1 1 8 3.5a5.5 5.5 0 0 0 9 8.5Z" fill="#F4E3A1"/><path d="M10 27h14a5 5 0 0 0 .6-10A7 7 0 0 0 11.3 18.6 4.3 4.3 0 0 0 10 27Z" fill="#C9CFDA"/>',
+ cloud:'<path d="M8 25h16a5.5 5.5 0 0 0 .7-11A8 8 0 0 0 9.5 15.5 4.8 4.8 0 0 0 8 25Z" fill="#D5DAE3"/><path d="M14 13.5a8 8 0 0 1 10.7.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>',
+ fog:'<path d="M8 17h16a5 5 0 0 0 .6-10A7.5 7.5 0 0 0 9.4 8.6 4.3 4.3 0 0 0 8 17Z" fill="#C9CFDA"/><g stroke="#9AA3B2" stroke-width="2.2" stroke-linecap="round"><path d="M5 21h22M8 25h16M11 29h10"/></g>',
+ drizzle:'<path d="M8 18h16a5 5 0 0 0 .6-10A7.5 7.5 0 0 0 9.4 9.6 4.3 4.3 0 0 0 8 18Z" fill="#C9CFDA"/><g fill="#4DA3FF"><circle cx="11" cy="23" r="1.5"/><circle cx="17" cy="25" r="1.5"/><circle cx="23" cy="23" r="1.5"/><circle cx="14" cy="28.5" r="1.3"/><circle cx="20" cy="28.5" r="1.3"/></g>',
+ rain:'<path d="M8 18h16a5 5 0 0 0 .6-10A7.5 7.5 0 0 0 9.4 9.6 4.3 4.3 0 0 0 8 18Z" fill="#AEB6C4"/><g stroke="#4DA3FF" stroke-width="2.4" stroke-linecap="round"><path d="M11 22l-1.5 5M17 22l-1.5 5M23 22l-1.5 5"/></g>',
+ snow:'<path d="M8 18h16a5 5 0 0 0 .6-10A7.5 7.5 0 0 0 9.4 9.6 4.3 4.3 0 0 0 8 18Z" fill="#D5DAE3"/><g stroke="#9FD3FF" stroke-width="1.8" stroke-linecap="round"><path d="M11 21v6M8.4 22.5l5.2 3M8.4 25.5l5.2-3M21 21v6M18.4 22.5l5.2 3M18.4 25.5l5.2-3"/></g>',
+ storm:'<path d="M8 17h16a5 5 0 0 0 .6-10A7.5 7.5 0 0 0 9.4 8.6 4.3 4.3 0 0 0 8 17Z" fill="#8A93A3"/><path d="M17.5 17 12.5 24h4.5l-2 6.5L21.5 22H17l2-5Z" fill="#FFC53D"/>',
+ drop:'<path d="M16 4s8 9 8 14.5a8 8 0 0 1-16 0C8 13 16 4 16 4Z" fill="#4DA3FF"/>',
+ tennis:'<circle cx="16" cy="16" r="12" fill="var(--hl,#CCFF00)"/><path d="M7.5 7.5a12 12 0 0 1 0 17M24.5 7.5a12 12 0 0 0 0 17" stroke="#0B0B0D" stroke-width="2" fill="none"/>'
+};
+const wxI=(k,cls)=>`<svg class="wxi${cls?" "+cls:""}" viewBox="0 0 32 32" aria-hidden="true">${WXI[k]||""}</svg>`;
 function wxCode(code,day=1){
-  if(code===0) return day?["☀️","Despejado","sun"]:["🌙","Despejado","night"];
-  if(code<=2) return day?["🌤️","Poco nuboso","part"]:["☁️","Poco nuboso","night"];
-  if(code===3) return ["☁️","Nublado","cloud"];
-  if(code===45||code===48) return ["🌫️","Niebla","cloud"];
-  if(code>=51&&code<=57) return ["🌦️","Llovizna","rain"];
-  if(code>=61&&code<=67) return ["🌧️","Lluvia","rain"];
-  if(code>=71&&code<=77) return ["❄️","Nieve","cold"];
-  if(code>=80&&code<=82) return ["🌦️","Chubascos","rain"];
-  if(code>=95) return ["⛈️","Tormenta","storm"];
-  return ["⛅","Variable","part"];
+  if(code===0) return day?[wxI("sun"),"Despejado","sun"]:[wxI("night"),"Despejado","night"];
+  if(code<=2) return day?[wxI("part"),"Poco nuboso","part"]:[wxI("partn"),"Poco nuboso","night"];
+  if(code===3) return [wxI("cloud"),"Nublado","cloud"];
+  if(code===45||code===48) return [wxI("fog"),"Niebla","cloud"];
+  if(code>=51&&code<=57) return [wxI("drizzle"),"Llovizna","rain"];
+  if(code>=61&&code<=67) return [wxI("rain"),"Lluvia","rain"];
+  if(code>=71&&code<=77) return [wxI("snow"),"Nieve","cold"];
+  if(code>=80&&code<=82) return [wxI("drizzle"),"Chubascos","rain"];
+  if(code>=95) return [wxI("storm"),"Tormenta","storm"];
+  return [wxI("part"),"Variable","part"];
 }
 const wxIsRain=c=>(c>=51&&c<=67)||(c>=80&&c<=82)||c>=95;
 function wxSky(code,day,t){const s=wxCode(code,day)[2];if(s==="sun"&&t>=32)return "hot";if((s==="sun"||s==="part")&&t<=7)return "cold";return s}
 function wxQuip(t,code,wind,rainLater,day=1){
-  if(code>=95) return "Tormenta: hoy ni globos ni bandejas ⛈️";
+  if(code>=95) return "Tormenta: hoy ni globos ni bandejas";
   if(wxIsRain(code)) return "Pista mojada = resbalones. Mejor aplazar";
   if(rainLater) return `Ojo: lluvia hacia las ${rainLater}. Revisad si suspendéis`;
   t=Math.round(t);
-  if(t>=32) return "Hidrátate, que hoy se suda 🥵";
-  if(t<=9) return "Calienta bien o te lesionas 🥶";
-  if(wind>=30) return "Viento: excusa perfecta si fallas el globo 💨";
-  if(!day) return code<=2?"Noche despejada: mañana, a la pista 🌙":"Noche nublada: a descansar para mañana 😴";
-  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos 🧣":"Fresco: calienta bien antes de empezar 🧣";
-  if(code===0&&t>=20) return "Crema solar, que no hay excusa 😎";
-  if(code<=2) return "Día perfecto para jugar 🎾";
-  return "Nublado pero jugable 👌";
+  if(t>=32) return "Hidrátate, que hoy se suda";
+  if(t<=9) return "Calienta bien o te lesionas";
+  if(wind>=30) return "Viento: excusa perfecta si fallas el globo";
+  if(!day) return code<=2?"Noche despejada: mañana, a la pista":"Noche nublada: a descansar para mañana";
+  if(t<=14) return code<=2?"Sol pero fresquito: abrígate entre puntos":"Fresco: calienta bien antes de empezar";
+  if(code===0&&t>=20) return "Crema solar, que no hay excusa";
+  if(code<=2) return "Día perfecto para jugar";
+  return "Nublado pero jugable";
 }
 // Fondo animado según el tiempo: nubes que pasan, gotas de lluvia, sol con
 // rayos, estrellas, copos de nieve y relámpagos. Las posiciones salen de un
@@ -5202,7 +5270,7 @@ function wxNextHTML(){
   const hrs=wxData.hourly.filter(x=>x.tm.startsWith(d)&&+x.tm.slice(11,13)>=from&&+x.tm.slice(11,13)<=20).slice(0,7);
   if(!hrs.length) return "";
   return `<span class="wx-next"><span class="wx-next-l">${label}</span><span class="wx-next-row">${hrs.map(x=>{const H=+x.tm.slice(11,13);const [hi]=wxCode(x.code,x.day);
-    return `<span class="wx-nh"><span>${H===nowH&&d===wxISO(now)?"Ahora":H+":00"}</span><span class="wx-nhi">${hi}</span><b>${Math.round(x.t)}°</b><em>${x.p>=20?"💧"+x.p+"%":""}</em></span>`}).join("")}</span></span>`;
+    return `<span class="wx-nh"><span>${H===nowH&&d===wxISO(now)?"Ahora":H+":00"}</span><span class="wx-nhi">${hi}</span><b>${Math.round(x.t)}°</b><em>${x.p>=20?wxI("drop","sm")+x.p+"%":""}</em></span>`}).join("")}</span></span>`;
 }
 function openWeather(){
   if(!wxData) return;
@@ -5221,18 +5289,18 @@ function renderWeatherSheet(){
   if(m){
     const mh=m.hour===null?null:wxData.hourly.find(x=>x.tm===`${m.date}T${String(m.hour).padStart(2,"0")}:00`);
     if(mh){const [mi,mt]=wxCode(mh.code,1),bad=mh.p>=50||wxIsRain(mh.code);
-      mm=`<div class="wx-mine${bad?" bad":""}"><b>🎾 Tu partido · ${esc(m.label)}</b>${mi} ${mt} · ${Math.round(mh.t)}° · ${mh.p}% de lluvia${bad?" — puede suspenderse, hablad con el rival":""}</div>`;}
-    else mm=`<div class="wx-mine"><b>🎾 Tu partido · ${esc(m.label)}</b>Todavía no hay previsión para ese día.</div>`;
+      mm=`<div class="wx-mine${bad?" bad":""}"><b>${wxI("tennis","sm")} Tu partido · ${esc(m.label)}</b>${mi.replace('class="wxi"','class="wxi sm"')} ${mt} · ${Math.round(mh.t)}° · ${mh.p}% de lluvia${bad?" — puede suspenderse, hablad con el rival":""}</div>`;}
+    else mm=`<div class="wx-mine"><b>${wxI("tennis","sm")} Tu partido · ${esc(m.label)}</b>Todavía no hay previsión para ese día.</div>`;
   }
   const hrs=wxData.hourly.filter(x=>x.tm.startsWith(day.d)&&WX_COURT_H.includes(+x.tm.slice(11,13))&&(wxDay!==0||+x.tm.slice(11,13)>=nowH));
   body.innerHTML=`<div class="wx-top wx-sky-${wxSky(c.code,c.day,c.t)}">${wxFx(c.code,c.day,c.t)}<div class="wx-grab"></div>
-    <div class="wx-row"><div><div class="wx-cond">ETSII · ahora</div><div class="wx-big">${Math.round(c.t)}°</div><div class="wx-cond">${ic} ${txt}</div><div class="wx-hl">Máx ${Math.round(today.max)}° · Mín ${Math.round(today.min)}°</div></div><button class="wx-x" onclick="closeWeather()" aria-label="Cerrar">✕</button></div>
+    <div class="wx-row"><div><div class="wx-cond">ETSII · ahora</div><div class="wx-big">${Math.round(c.t)}°</div><div class="wx-cond wx-ci">${ic} ${txt}</div><div class="wx-hl">Máx ${Math.round(today.max)}° · Mín ${Math.round(today.min)}°</div></div><button class="wx-x" onclick="closeWeather()" aria-label="Cerrar">✕</button></div>
     <div class="wx-msg">${wxQuip(c.t,c.code,c.wind,rl,c.day)}</div></div>
    ${mm}
    <div class="wx-days">${wxData.daily.map((d,i)=>{const dt=new Date(d.d+"T12:00");const [di]=wxCode(d.code,1);return `<button class="${i===wxDay?"on":""}" onclick="wxDay=${i};renderWeatherSheet()">${i===0?"Hoy":i===1?"Mañana":WX_DAYN[dt.getDay()]+" "+dt.getDate()}<small>${di} <b>${Math.round(d.max)}°</b> ${Math.round(d.min)}°</small></button>`}).join("")}</div>
    <div class="wx-hours">${hrs.length?"":`<div class="wx-closed">Por hoy ya han cerrado las pistas. Mira mañana.</div>`}${hrs.map(x=>{const H=+x.tm.slice(11,13);const [hi]=wxCode(x.code,x.day);const isM=m&&day.d===m.date&&H===m.hour;const past=wxDay===0&&H<nowH;
-     return `<div class="wx-h${isM?" match":""}${past?" past":""}"><div class="wx-hh">${isM?"🎾 ":""}${H}:00</div><div class="wx-hi">${hi}</div><div class="wx-ht">${Math.round(x.t)}°</div><div class="wx-hp">${x.p>=20?"💧"+x.p+"%":""}</div></div>`}).join("")}</div>
-   <div class="wx-legend">Horario de pistas (9:30–20:30) · 💧 probabilidad de lluvia${m?" · 🎾 tu partido":""} · Datos: Open-Meteo</div>`;
+     return `<div class="wx-h${isM?" match":""}${past?" past":""}"><div class="wx-hh">${isM?wxI("tennis","sm")+" ":""}${H}:00</div><div class="wx-hi">${hi}</div><div class="wx-ht">${Math.round(x.t)}°</div><div class="wx-hp">${x.p>=20?wxI("drop","sm")+x.p+"%":""}</div></div>`}).join("")}</div>
+   <div class="wx-legend">Horario de pistas (9:30–20:30) · ${wxI("drop","sm")} probabilidad de lluvia${m?" · "+wxI("tennis","sm")+" tu partido":""} · Datos: Open-Meteo</div>`;
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWeather()});
 renderWeatherStrip();
@@ -5241,27 +5309,27 @@ setInterval(()=>{ if(document.visibilityState==="visible") loadWeather(true).the
 // Iconos dibujados (trazo), en lugar de emoticonos.
 // ---------------------------------------------------------------------------
 const ICONS={
- sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
- moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',
- user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
- trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
- flame:'<path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7Z"/>',
- medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 2h4l2 5 2-5h4l-2.5 8"/>',
- spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
- gem:'<path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/>',
- trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
- camera:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/>',
- ball:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"/>',
- drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
- warn:'<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17.5v.5"/>',
- share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
- trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
- globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
- save:'<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v5h7M8 21v-7h8v7"/>',
- image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
- inbox:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6Z"/>',
- logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
- chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+ sun:'<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle class="a" cx="12" cy="12" r="4.2"/>',
+ moon:'<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.2 6.2 0 0 0 10 10Z"/><circle class="a" cx="17" cy="6" r="1.8"/>',
+ user:'<path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle class="a" cx="12" cy="7.5" r="3.6"/>',
+ trophy:'<path d="M7 3h10v6a5 5 0 0 1-10 0Z"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M7 21h10"/><circle class="a" cx="12" cy="7.6" r="2"/>',
+ flame:'<path d="M12 22c-4 0-7-2.8-7-6.8C5 10 9 8 10 2c3 2.5 4.5 5 4.5 7.5 1-.8 1.6-2 1.8-3.3C18 8 19 11 19 15.2 19 19.2 16 22 12 22Z"/><circle class="a" cx="12" cy="17.2" r="2.4"/>',
+ medal:'<path d="M7 2h3.5l2 5M17 2h-3.5L12 5.5"/><circle cx="12" cy="15" r="6.5"/><circle class="a" cx="12" cy="15" r="3"/>',
+ spark:'<path class="a" d="M12 2.5 14 10l7.5 2-7.5 2-2 7.5-2-7.5-7.5-2L10 10Z"/>',
+ gem:'<path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/><path class="a" d="M8.5 9 12 3l3.5 6Z"/>',
+ trend:'<path d="M3 18l6-6 4 4 6-6"/><circle class="a" cx="19.5" cy="6.5" r="2.6"/>',
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle class="a" cx="12" cy="13.3" r="3.4"/>',
+ ball:'<circle class="a" cx="12" cy="12" r="9.5"/><path d="M5.5 5.2a9.5 9.5 0 0 1 0 13.6M18.5 5.2a9.5 9.5 0 0 0 0 13.6" stroke="#0B0B0D" stroke-width="1.7"/>',
+ drop:'<path d="M12 2.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5Z"/><circle class="a" cx="12" cy="15" r="2.4"/>',
+ warn:'<path d="M12 3 2 21h20Z"/><path d="M12 9.5v5"/><circle class="a" cx="12" cy="17.8" r="1.5"/>',
+ share:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 12v9h14v-9"/>',
+ trash:'<path d="M3 6h18M9 6V3h6v3M5.5 6l1 15h11l1-15M10 10.5v6M14 10.5v6"/>',
+ globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/>',
+ save:'<path d="M4 3h12l4 4v14H4Z"/><path d="M8 3v5h7"/><circle class="a" cx="12" cy="15" r="2.8"/>',
+ image:'<path d="M3 4h18v16H3Z"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle class="a" cx="15.5" cy="8.5" r="2"/>',
+ inbox:'<path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 4h13L21 13v8H3v-8Z"/>',
+ logout:'<path d="M14 3h6v18h-6M10 8l-4 4 4 4M6 12h10"/>',
+ chat:'<path d="M21 11.5A8.5 8.5 0 0 1 8.6 19L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><circle class="a" cx="12.5" cy="11.5" r="2.2"/>',
  w_cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z"/>',
  w_part:'<path d="M8 2.5V4M3 8H1.5M4.5 4.5l1 1M11.5 5.5A4 4 0 0 0 4.6 9.6"/><path d="M9 20h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 12a4 4 0 0 0 0 8Z"/>',
  w_partn:'<path d="M10 3.5A4.5 4.5 0 0 0 4.2 9.8 4.5 4.5 0 0 0 10 3.5Z"/><path d="M9 20h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 12a4 4 0 0 0 0 8Z"/>',
@@ -5270,28 +5338,30 @@ const ICONS={
  w_rain:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M9 17l-1 4M13 17l-1 4M17 17l-1 4"/>',
  w_snow:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M8 18h.01M12 18.5h.01M16 18h.01M10 21h.01M14 21h.01"/>',
  w_storm:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M12.5 14 10 18h4l-2.5 4"/>',
- wa:'<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/>',
- mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
- pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
- calplus:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v5M9.5 16.5h5"/>',
- racket:'<ellipse cx="10" cy="9" rx="6" ry="6.5"/><path d="m14.3 13.6 6.2 6.9"/><path d="M8 7h.01M12 7h.01M10 10h.01M8 12h.01M12 11h.01"/>',
- bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- check:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
- users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
- megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
- calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
- contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>',
- eyeoff:'<path d="M9.9 9.9a3 3 0 1 0 4.2 4.2"/><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="m2 2 20 20"/>',
- info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
- shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
- send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
- phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
- gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ wa:'<path d="M21 11.5A8.5 8.5 0 0 1 8.6 19L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><circle class="a" cx="12.5" cy="11.5" r="2.2"/>',
+ mail:'<path d="M3 5h18v14H3Z"/><path d="m3 6 9 7 9-7"/>',
+ pen:'<path d="M14.5 4.5l5 5L8 21H3v-5Z"/><path d="M12 7l5 5"/><circle class="a" cx="19.5" cy="19.5" r="1.8"/>',
+ calplus:'<path d="M3 5h18v16H3ZM3 10h18M8 2.5v5M16 2.5v5"/><path class="a" d="M10.5 12.5h3v2h2v3h-2v2h-3v-2h-2v-3h2Z"/>',
+ racket:'<path d="M10 2.5a6.5 6.5 0 0 1 6.5 6.5c0 3.6-2.9 6.5-6.5 6.5A6.5 6.5 0 0 1 3.5 9 6.5 6.5 0 0 1 10 2.5Z"/><path d="m14.6 13.6 5.2 5.9"/><circle class="a" cx="19.5" cy="5" r="2.2"/>',
+ bell:'<path d="M5.5 17V10a6.5 6.5 0 0 1 13 0v7l2 2h-17Z"/><circle class="a" cx="12" cy="21" r="1.9"/>',
+ clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/><circle class="a" cx="12" cy="12" r="1.9"/>',
+ check:'<path d="M5 4h14v17H5Z"/><path d="M9 2.5h6v3H9Z"/><path d="m8.5 13 2.5 2.5 4.5-4.5"/>',
+ users:'<path d="M2.5 21v-1A5 5 0 0 1 7.5 15h3a5 5 0 0 1 5 5v1"/><circle cx="9" cy="8" r="3.6"/><path d="M17.5 14.5A4.5 4.5 0 0 1 21.5 19v2"/><circle class="a" cx="17" cy="7.5" r="2.6"/>',
+ megaphone:'<path d="M3 10v4l13 5V5Z"/><path d="M7 15.5 8.5 21h3l-1.2-4.2"/><circle class="a" cx="20" cy="12" r="1.9"/>',
+ calendar:'<path d="M3 5h18v16H3ZM3 10h18M8 2.5v5M16 2.5v5"/><circle class="a" cx="15.5" cy="15.5" r="2.3"/>',
+ contrast:'<circle cx="12" cy="12" r="9.5"/><path class="a" d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/>',
+ eyeoff:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><path d="M4 20 20 4"/><circle class="a" cx="12" cy="12" r="2.6"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle class="a" cx="12" cy="7.6" r="1.6"/>',
+ shield:'<path d="M12 2.5 20 5.5v6c0 5.5-3.6 8.8-8 10.5-4.4-1.7-8-5-8-10.5v-6Z"/><circle class="a" cx="12" cy="11.5" r="2.8"/>',
+ send:'<path d="M21.5 2.5 2.5 10l7.5 3.5 3.5 7.5Z"/><path d="m21.5 2.5-11.5 11"/>',
+ phone:'<path d="M6 2h12v20H6Z"/><circle class="a" cx="12" cy="18" r="1.6"/>',
+ gear:'<path d="M10 2h4l.6 2.8 2.4 1.4 2.7-.9 2 3.4-2.1 1.9v2.8l2.1 1.9-2 3.4-2.7-.9-2.4 1.4L14 22h-4l-.6-2.8-2.4-1.4-2.7.9-2-3.4 2.1-1.9v-2.8L2.3 8.7l2-3.4 2.7.9 2.4-1.4Z"/><circle class="a" cx="12" cy="12" r="2.8"/>',
  back:'<path d="m15 18-6-6 6-6"/>',
- chev:'<path d="m9 18 6-6-6-6"/>'
+ chev:'<path d="m9 18 6-6-6-6"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ tick:'<path d="m4.5 12.5 5 5 10-11"/>'
 };
-function icon(n,cls){return `<svg class="ico${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`}
+function icon(n,cls){return `<svg class="ico${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true">${ICONS[n]||""}</svg>`}
 
 // ---------------------------------------------------------------------------
 // Notificaciones push. En iPhone solo existen con la web añadida a la pantalla
@@ -5815,7 +5885,7 @@ function invitesSectionHTML(){
  const stLabel={pending:"Pendiente",accepted:"Aceptada",declined:"Rechazada"};
  const wa=(i)=>{
   const n=waNumber(i.phone);
-  return n?`<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent("¡Hola "+(i.otherName||"").split(" ")[0]+"! Te escribo por la invitación de la Liga Pádel ETSII 🎾")}">${icon("wa","em")} Abrir WhatsApp</a>`:`<span class="muted" style="font-size:12px">Sin teléfono guardado</span>`;
+  return n?`<a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent("¡Hola "+(i.otherName||"").split(" ")[0]+"! Te escribo por la invitación de la Liga Pádel ETSII")}">${icon("wa","em")} Abrir WhatsApp</a>`:`<span class="muted" style="font-size:12px">Sin teléfono guardado</span>`;
  };
  const row=(i)=>`<div class="inv-row ${i.status}">
    <div class="inv-head"><b>${i.direction==="received"?esc(i.otherName)+" te invita":"Invitaste a "+esc(i.otherName)}</b>${i.sport?` <span class="chip-mini">${esc(i.sport)}</span>`:""}<span class="inv-status ${i.status}">${stLabel[i.status]||i.status}</span></div>
@@ -7401,9 +7471,11 @@ function roundAwards(L){
 }
 function awardsHTML(L){
   const a=roundAwards(L); if(!a) return "";
-  const cell=(lbl,o,txt)=>o?`<div class="aw-c"><small>${lbl}</small><b>${esc(o.win)}</b><span>${txt}</span></div>`:"";
-  return `<section class="aw" data-r="${a.r}"><div class="aw-h"><div><small>Premios · Jornada ${a.r+1}${a.partial?" (aún sin terminar)":""}</small><h3>Lo mejor de la jornada.</h3></div><button class="aw-sh" onclick="shareAwards()" aria-label="Compartir como imagen"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Compartir</button></div>
-   <div class="aw-g">${cell("Pareja de la jornada",a.best,`${a.best.score} vs ${esc(a.best.lose)}`)}${cell("Remontada",a.cb,a.cb?`perdió el primer set y ganó ${a.cb.score}`:"")}${cell("Más igualado",a.tight,a.tight?`${a.tight.score} vs ${esc(a.tight.lose)}`:"")}</div></section>`;
+  const row=(ic,lbl,o,note)=>{ if(!o) return ""; const ws=o.ws, sets=o.ss;
+    const line=(name,side,win)=>`<div class="aw2-l${win?" w":""}"><span class="aw2-n">${esc(name)}</span>${sets.map(s=>`<em class="${s[side]>s[1-side]?"g":""}">${s[side]}</em>`).join("")}</div>`;
+    return `<div class="aw2-r"><div class="aw2-k">${icon(ic)}<span>${lbl}</span></div><div class="aw2-sb">${line(o.win,ws,1)}${line(o.lose,1-ws,0)}</div>${note?`<p class="aw2-x">${note}</p>`:""}</div>`; };
+  return `<section class="aw2" data-r="${a.r}"><div class="aw2-h"><div><small>Jornada ${a.r+1}${a.partial?" · aún sin terminar":""}</small><h3>Lo mejor de la jornada.</h3></div><button class="aw-sh" onclick="shareAwards()" aria-label="Compartir como imagen">${icon("share")}Compartir</button></div>
+   ${row("trophy","Pareja de la jornada",a.best,a.best.diff>=8?`Ganó por ${a.best.diff} juegos de diferencia.`:"")}${row("trend","Remontada",a.cb,a.cb?"Perdió el primer set y le dio la vuelta.":"")}${row("flame","Más igualado",a.tight,a.tight&&a.tight.three?"Se decidió en el tercer set.":"")}</section>`;
 }
 async function shareAwards(){
   const L=db.leagues[currentLeague], a=roundAwards(L); if(!a) return;
@@ -7424,19 +7496,35 @@ async function shareAwards(){
   const u=URL.createObjectURL(blob), l=document.createElement("a"); l.href=u; l.download=file.name; l.click(); setTimeout(()=>URL.revokeObjectURL(u),3000);
 }
 
-/* ===== 5 · Deslizar entre ligas ===== */
-(function(){ let sx=0,sy=0,ok=false;
-  document.addEventListener("touchstart",e=>{ ok=false; if(!LIGA_VIEWS.includes(currentView)||document.querySelector(".modal.open,.modal[style*='flex']")) return;
-    const t=e.target; if(!t.closest("#content,#panelSection")||t.closest("input,textarea,select,.table-scroll,.league-tabs,.liga-sub,.tl-s,.bracket-wrap,svg")) return;
-    let el=t; while(el&&el!==document.body){ if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)) return; el=el.parentElement; }
-    sx=e.touches[0].clientX; sy=e.touches[0].clientY; ok=true; },{passive:true});
-  document.addEventListener("touchend",e=>{ if(!ok) return; ok=false; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6) return;
-    const ks=Object.keys(db.leagues), i=ks.indexOf(currentLeague), n=i+(dx<0?1:-1); if(n<0||n>=ks.length) return;
-    currentLeague=ks[n]; render(); const c=document.getElementById("content"); if(c){ c.classList.remove("sw-l","sw-r"); void c.offsetWidth; c.classList.add(dx<0?"sw-l":"sw-r"); }
-    const tb=document.querySelector("#leagueTabs button.active"); if(tb) tb.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); },{passive:true});
+/* ===== 5 · Deslizar entre ligas: como pasar cartas ===== */
+(function(){ let sx=0,sy=0,dx=0,st=0,card=null,under=null,busy=false; const LBL={pro:"PRO",media:"MEDIA",fem:"FEM",mixta:"MIXTA",tenis:"TENIS"};
+  const ks=()=>Object.keys(db.leagues||{});
+  const nextKey=dir=>{ const k=ks(), i=k.indexOf(currentLeague), n=i+dir; return n>=0&&n<k.length?k[n]:null; };
+  function mkUnder(dir){ const nk=nextKey(dir); if(!under){ under=document.createElement("div"); under.className="sw-under"; under.setAttribute("aria-hidden","true"); card.parentNode.insertBefore(under,card); }
+    const r=card.getBoundingClientRect(), pr=card.parentNode.getBoundingClientRect();
+    under.style.cssText=`top:${card.offsetTop}px;left:${card.offsetLeft}px;width:${r.width}px;height:${Math.min(r.height,innerHeight-r.top+40)}px`;
+    const L=nk&&db.leagues[nk]; under.classList.toggle("is-tenis",!!L&&L.sport==="Tenis"); under.classList.toggle("none",!nk);
+    under.innerHTML=nk?`<div class="sw-u-in"><small>${dir>0?"Siguiente":"Anterior"}</small><b>${esc(L.name)}</b><span>${LBL[nk]||""}</span></div>`:`<div class="sw-u-in"><small>No hay más ligas</small></div>`; }
+  function clean(){ if(under){ under.remove(); under=null; } if(card){ card.style.transformOrigin=""; card.style.transition=""; card.style.transform=""; card.style.opacity=""; card.classList.remove("sw-drag"); } st=0; }
+  document.addEventListener("touchstart",e=>{ st=0; if(busy||!LIGA_VIEWS.includes(currentView)||document.querySelector(".modal.open,.modal[style*='flex']")) return;
+    const t=e.target; card=document.getElementById("panelSection"); if(!card||!card.contains(t)||t.closest("input,textarea,select,.table-scroll,.league-tabs,.liga-sub,.tl-s,.bracket-wrap,.tm,.wx-strip")) return;
+    let el=t; while(el&&el!==card){ if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)) return; el=el.parentElement; }
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; st=1; },{passive:true});
+  document.addEventListener("touchmove",e=>{ if(!st) return; const x=e.touches[0].clientX-sx, y=e.touches[0].clientY-sy;
+    if(st===1){ if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){ st=0; return; } if(Math.abs(x)<12) return; st=2; card.classList.add("sw-drag"); const r0=card.getBoundingClientRect(); card.style.transformOrigin=`50% ${Math.round(innerHeight-r0.top+120)}px`; }
+    dx=x; const dir=dx<0?1:-1; mkUnder(dir); const has=!!nextKey(dir), d=has?dx:dx*.25, p=Math.min(1,Math.abs(d)/260);
+    card.style.transform=`translateX(${d}px) rotate(${d/34}deg)`; if(under) under.style.setProperty("--p",p); },{passive:true});
+  document.addEventListener("touchend",()=>{ if(st!==2){ st=0; return; } const dir=dx<0?1:-1, nk=nextKey(dir);
+    if(!nk||Math.abs(dx)<90){ card.style.transition="transform .35s cubic-bezier(.2,.9,.3,1.2)"; card.style.transform=""; if(under) under.style.setProperty("--p",0); setTimeout(clean,360); st=0; return; }
+    busy=true; st=0; const w=innerWidth*1.15*(dx<0?-1:1);
+    card.style.transition="transform .28s cubic-bezier(.4,0,.8,.6), opacity .28s"; card.style.transform=`translateX(${w}px) rotate(${w/30}deg)`; card.style.opacity="0";
+    if(under){ under.style.transition="transform .28s ease"; under.style.setProperty("--p",1); }
+    setTimeout(()=>{ currentLeague=nk; card.style.transition="none"; card.style.transform="scale(.94) translateY(18px)"; card.style.opacity="1"; render(); if(under){ under.remove(); under=null; }
+      void card.offsetWidth; card.style.transition="transform .38s cubic-bezier(.2,.9,.3,1)"; card.style.transform="";
+      setTimeout(()=>{ card.style.transition=""; card.style.transformOrigin=""; card.classList.remove("sw-drag"); busy=false; },400);
+      const tb=document.querySelector("#leagueTabs button.active"); if(tb) tb.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); },280); },{passive:true});
+  document.addEventListener("touchcancel",()=>{ if(st===2) clean(); st=0; },{passive:true});
 })();
-
 /* ===== 6 · Números que cuentan ===== */
 const cuIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; cuIO.unobserve(en.target); cuRun(en.target); }),{threshold:.4}):null;
 function cuRun(el){ const m=el.textContent.match(/^(\D*)(\d[\d.]*)(.*)$/s); if(!m) return; const end=parseInt(m[2].replace(/\./g,""),10); if(!(end>3)) return;
@@ -7466,12 +7554,19 @@ function renderHallRow(){ const low=document.getElementById("homeLow"); if(!low|
 (function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments);
   try{ const L=db.leagues[currentLeague];
     if(currentView==="standings"){ renderTimeline(L); [250,700,1500].forEach(t=>setTimeout(()=>{ if(currentView==="standings") renderTimeline(db.leagues[currentLeague]); },t)); }
-    if(currentView==="matches"){ const aw=()=>{ const c=document.getElementById("content"); if(currentView==="matches"&&c&&!c.querySelector(".aw")){ const h=awardsHTML(db.leagues[currentLeague]); if(h) c.insertAdjacentHTML("afterbegin",h); } }; aw(); [250,700,1500].forEach(t=>setTimeout(aw,t)); }
+    if(currentView==="matches"){ const aw=()=>{ const c=document.getElementById("content"); if(currentView==="matches"&&c&&!c.querySelector(".aw2")){ const h=awardsHTML(db.leagues[currentLeague]); if(h) c.insertAdjacentHTML("afterbegin",h); } }; aw(); [250,700,1500].forEach(t=>setTimeout(aw,t)); }
     if(currentView==="inicio") renderHallRow();
     setTimeout(cuScan,60);
   }catch(err){ console.error(err); } return o; }; })();
 setTimeout(()=>{ try{ cuScan(); renderHallRow(); }catch(_){} },1500);
 
+
+/* ✕ y ✓ dibujados con el juego de iconos */
+function glyphIcons(root){ (root||document.body).querySelectorAll("button").forEach(b=>{ if(b.dataset.gi) return; const t=b.textContent;
+  if(!/[✕✓]/.test(t)) return; b.dataset.gi="1";
+  b.childNodes.forEach(n=>{ if(n.nodeType===3&&/[✕✓]/.test(n.nodeValue)){ const sp=document.createElement("span"); sp.innerHTML=n.nodeValue.replace(/✕/g,icon("x","gl")).replace(/✓/g,icon("tick","gl")); n.replaceWith(...sp.childNodes); } }); }); }
+new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1&&/[✕✓]/.test(n.textContent)){ glyphIcons(n.parentNode||n); } }).observe(document.body,{childList:true,subtree:true});
+glyphIcons();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
