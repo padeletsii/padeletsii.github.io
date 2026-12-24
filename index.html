@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,700..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
@@ -3239,7 +3240,7 @@ html:not(.dark) #panelSection.sw-drag{background:#fff!important}
 .sw-u-in{padding:28px 22px}.sw-u-in small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
 .sw-u-in b{display:block;font:800 30px/1 Inter,sans-serif;letter-spacing:-.04em;color:var(--text)}.sw-u-in span{display:inline-block;margin-top:12px;padding:4px 9px;border-radius:6px;background:var(--a);color:#0B0B0D;font:800 11px Inter,sans-serif;letter-spacing:.1em}
 .sw-under.none .sw-u-in small{color:var(--muted)}
-html:not(.dark) .sw-under{background:#fff}
+html:not(.dark) .sw-under{background:#fff!important}
 
 /* ===== iconos con identidad: trazo recto y la bola como firma ===== */
 .ico .a{fill:var(--hl,#CCFF00);stroke:none}
@@ -3362,6 +3363,38 @@ footer i.ico5.fi,.wa-mini i.ico5.fi,.admin-btn i.ico5.fi{width:19px;height:19px;
 #homeSide .hs-sl.tn .hs-r.cut{border-top-color:rgba(196,87,42,.75)!important}
 #homeSide .hs-sl.tn .hs-ft i,#homeSide .hs-sl.tn .fbar i.w{background:#C4572A!important}
 #homeSide .hs-sl.tn .pr-bar{background:linear-gradient(90deg,rgba(196,87,42,0),rgba(196,87,42,.6))!important}
+
+.tm-cut{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:color-mix(in srgb,var(--hl,#CCFF00) 70%,transparent);z-index:2;pointer-events:none}
+.tm-list{position:relative}
+.sw-under{opacity:1!important;background:#131317;transform:none;transition:none;overflow:hidden;border-radius:18px!important;box-shadow:none}
+.sw-under::before{display:none!important}
+.sw-u-in{padding:22px 18px!important}
+.sw-u-in small{color:var(--muted)!important}
+.sw-u-t{margin:18px -18px 0}
+.sw-u-t .hs-ft{display:none}
+#panelSection.sw-drag{box-shadow:none!important}
+html,body{overflow-x:clip}
+
+.sw-u-t b{font:800 15px/1.2 Inter,sans-serif!important;letter-spacing:0!important;display:block}
+.sw-u-t .hs-r{font-size:15px}
+.sw-u-t .hs-r.q::before{display:none}
+.sw-u-t .hs-r .n{color:var(--hl,#CCFF00)}
+.sw-under.is-tenis .sw-u-t .hs-r .n{color:#D9693A}
+/* Jornada a jornada y pie: cursiva y negrita */
+footer .ft-btn,footer .ft-theme button,footer .wa-mini a{font-family:Archivo,Inter,sans-serif!important;font-style:italic!important;font-weight:800!important}
+
+.sw-u-t span{display:block!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important;color:var(--muted)!important;font:inherit!important}
+.sw-u-t .hs-r .n{color:var(--hl,#CCFF00)!important;font-weight:900!important}
+.sw-u-t .hs-r>span:last-child{color:var(--text)!important;font-weight:900!important;text-align:right}
+.sw-u-t .hs-r>span:nth-child(n+3){text-align:center}
+.sw-u-t .hs-r.hd{font:800 10.5px Inter,sans-serif;letter-spacing:.12em}
+.sw-under.is-tenis .sw-u-t .hs-r .n{color:#D9693A!important}
+
+/* Pie: lema grande, condensado y tumbado */
+footer .ft-big{font-family:Archivo,Impact,sans-serif!important;font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:900!important;font-style:italic!important;font-size:clamp(40px,12.5vw,76px)!important;line-height:.9!important;letter-spacing:.005em;text-transform:uppercase;transform:skewX(-6deg);margin:18px auto 4px;max-width:92%;text-align:center;
+ background:linear-gradient(100deg,rgba(245,245,245,.16) 20%,rgba(204,255,0,.42) 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;user-select:none}
+html:not(.dark) footer .ft-big{background:linear-gradient(100deg,rgba(11,11,13,.14) 20%,rgba(120,160,0,.5) 100%);-webkit-background-clip:text;background-clip:text}
+html[data-cat="tenis"] footer .ft-big{background:linear-gradient(100deg,rgba(245,245,245,.16) 20%,rgba(217,105,58,.5) 100%);-webkit-background-clip:text;background-clip:text}
 </style>
 </head>
 <body>
@@ -3403,7 +3436,7 @@ footer i.ico5.fi,.wa-mini i.ico5.fi,.admin-btn i.ico5.fi{width:19px;height:19px;
   <button class="ft-btn ft-cfg" onclick="openConfig()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Configuración</button>
   <div class="ft-theme" role="group" aria-label="Apariencia"><button data-theme="auto" onclick="setThemeMode('auto')">Automático</button><button data-theme="light" onclick="setThemeMode('light')"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Claro</button><button data-theme="dark" onclick="setThemeMode('dark')"><svg class="ico em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg> Oscuro</button></div>
  </div>
- <div>Liga interna ETSII · Pádel</div>
+ <div class="ft-big">Liga interna ETSII · Pádel</div>
 </footer>
 <div id="syncStatus" class="sync-status bad">Sin conectar</div>
 <button class="admin-btn" onclick="admin?openAdminMenu():toggleAdmin()" aria-label="Modo admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6Z"/></svg><span class="ab-on">Admin</span><span class="ab-off">Admin</span><em class="ab-n" id="adminBtnCount"></em></button>
@@ -7492,14 +7525,14 @@ function tmPlayedRounds(L){ let R=0; (L.schedule||[]).forEach((rd,r)=>rd.forEach
 function tmStand(L,r){ return calcStandings({...L,schedule:(L.schedule||[]).slice(0,r)}); }
 function tmDraw(box,L,r){
   const st=tmStand(L,r), prev=r>1?tmStand(L,r-1):null, pp={}; if(prev) prev.forEach((x,i)=>pp[x.team]=i);
-  const list=box.querySelector(".tm-list"), H=38; list.style.height=(st.length*H)+"px";
+  const list=box.querySelector(".tm-list"), H=38; list.style.height=(st.length*H)+"px"; if(L.complete&&st.length>8){ let ln=list.querySelector(".tm-cut"); if(!ln){ ln=document.createElement("i"); ln.className="tm-cut"; list.appendChild(ln); } ln.style.top=(8*H-3)+"px"; }
   st.forEach((x,i)=>{ let row=list.querySelector(`[data-t="${CSS.escape(x.team)}"]`);
     if(!row){ row=document.createElement("div"); row.className="tm-r"; row.dataset.t=x.team; row.innerHTML='<span class="p"></span><span class="n"></span><span class="d"></span><span class="pt"></span>'; row.style.transform=`translateY(${i*H}px)`; list.appendChild(row); }
     const mv=prev&&pp[x.team]!=null?pp[x.team]-i:0;
     row.querySelector(".p").textContent=i+1; row.querySelector(".n").textContent=x.team;
     const d=row.querySelector(".d"); d.className="d"+(mv>0?" up":mv<0?" dn":""); d.textContent=mv>0?"▲ "+mv:mv<0?"▼ "+(-mv):"";
     row.querySelector(".pt").textContent=x.pts+(x.pts===1?" pt":" pts");
-    row.classList.toggle("cut",i===7); row.style.transform=`translateY(${i*H}px)`; });
+    row.classList.remove("cut"); row.style.transform=`translateY(${i*H}px)`; });
   box.querySelector(".tm-j b").textContent="Jornada "+r; box.querySelector(".tm-j span").textContent="de "+tmPlayedRounds(L);
 }
 function renderTimeline(L){
@@ -7608,31 +7641,33 @@ async function shareAwards(){
 (function(){ let sx=0,sy=0,dx=0,st=0,card=null,under=null,busy=false,t0=0; const LBL={pro:"PRO",media:"MEDIA",fem:"FEM",mixta:"MIXTA",tenis:"TENIS"};
   const ks=()=>Object.keys(db.leagues||{});
   const nextKey=dir=>{ const k=ks(), i=k.indexOf(currentLeague), n=i+dir; return n>=0&&n<k.length?k[n]:null; };
-  function mkUnder(dir){ const nk=nextKey(dir); if(!under){ under=document.createElement("div"); under.className="sw-under"; under.setAttribute("aria-hidden","true"); card.parentNode.insertBefore(under,card); }
-    const r=card.getBoundingClientRect(), pr=card.parentNode.getBoundingClientRect();
-    const vt=Math.max(0,90-r.top); under.style.cssText=`top:${card.offsetTop+vt}px;left:${card.offsetLeft}px;width:${r.width}px;height:${Math.max(160,Math.min(r.height-vt,innerHeight-Math.max(r.top,90)-80))}px`;
-    const L=nk&&db.leagues[nk]; under.classList.toggle("is-tenis",!!L&&L.sport==="Tenis"); under.classList.toggle("none",!nk);
-    under.innerHTML=nk?`<div class="sw-u-in"><small>${dir>0?"Siguiente":"Anterior"}</small><b>${esc(L.name)}</b><span>${LBL[nk]||""}</span></div>`:`<div class="sw-u-in"><small>No hay más ligas</small></div>`; }
+  function mkUnder(dir){ const nk=nextKey(dir), r=card.getBoundingClientRect();
+    if(!under||under.dataset.dir!=dir){ if(!under){ under=document.createElement("div"); under.className="sw-under"; under.setAttribute("aria-hidden","true"); card.parentNode.insertBefore(under,card); }
+      under.dataset.dir=dir; const L=nk&&db.leagues[nk]; under.classList.toggle("is-tenis",!!L&&L.sport==="Tenis"); under.classList.toggle("none",!nk);
+      const vt=Math.max(0,90-r.top);
+      under.style.top=card.offsetTop+"px"; under.style.left=card.offsetLeft+"px"; under.style.width=r.width+"px"; under.style.height=Math.min(r.height,vt+innerHeight)+"px";
+      under.innerHTML=nk?`<div class="sw-u-in" style="padding-top:${vt+22}px"><small>${esc(LBL[nk]||"")}</small><b>${esc(L.name)}</b>${currentView==="standings"&&typeof hsSlide==="function"?`<div class="sw-u-t">${hsSlide(nk)}</div>`:""}</div>`:""; }
+    return r.width+14; }
   function clean(){ if(under){ under.remove(); under=null; } if(card){ card.style.transformOrigin=""; card.style.transition=""; card.style.transform=""; card.style.opacity=""; card.classList.remove("sw-drag"); } st=0; }
   document.addEventListener("touchstart",e=>{ st=0; if(busy||!LIGA_VIEWS.includes(currentView)||document.querySelector(".modal.open,.modal[style*='flex']")) return;
     const t=e.target; card=document.getElementById("panelSection"); if(!card||!card.contains(t)||t.closest("input,textarea,select,.league-tabs,.liga-sub,.tl-s,.bracket-wrap")) return;
     let el=t; while(el&&el!==card){ if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)) return; el=el.parentElement; }
     sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; st=1; t0=performance.now(); },{passive:true});
   document.addEventListener("touchmove",e=>{ if(!st) return; const x=e.touches[0].clientX-sx, y=e.touches[0].clientY-sy;
-    if(st===1){ if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){ st=0; return; } if(Math.abs(x)<12) return; st=2; card.classList.add("sw-drag"); const r0=card.getBoundingClientRect(); card.style.transformOrigin=`50% ${Math.round(innerHeight-r0.top+120)}px`; }
-    dx=x; const dir=dx<0?1:-1; mkUnder(dir); const has=!!nextKey(dir), d=has?dx:dx*.25, p=Math.min(1,Math.abs(d)/260);
-    card.style.transform=`translateX(${d}px) rotate(${d/34}deg)`; if(under) under.style.setProperty("--p",p); },{passive:true});
+    if(st===1){ if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){ st=0; return; } if(Math.abs(x)<12) return; st=2; card.classList.add("sw-drag"); }
+    dx=x; const dir=dx<0?1:-1, gap=mkUnder(dir), has=!!nextKey(dir), d=has?dx:dx*.3;
+    card.style.transform=`translateX(${d}px)`; if(under) under.style.transform=`translateX(${d+dir*gap}px)`; },{passive:true});
   document.addEventListener("touchend",()=>{ if(st!==2){ st=0; return; } const dir=dx<0?1:-1, nk=nextKey(dir);
     const vel=Math.abs(dx)/Math.max(1,performance.now()-t0);
-    if(!nk||(Math.abs(dx)<90&&!(Math.abs(dx)>45&&vel>.45))){ card.style.transition="transform .35s cubic-bezier(.2,.9,.3,1.2)"; card.style.transform=""; if(under) under.style.setProperty("--p",0); setTimeout(clean,360); st=0; return; }
-    busy=true; st=0; const w=innerWidth*1.15*(dx<0?-1:1);
-    card.style.transition="transform .28s cubic-bezier(.4,0,.8,.6), opacity .28s"; card.style.transform=`translateX(${w}px) rotate(${w/30}deg)`; card.style.opacity="0";
-    if(under){ under.style.transition="transform .28s ease"; under.style.setProperty("--p",1); }
-    setTimeout(()=>{ const keepY=scrollY; currentLeague=nk; card.style.transition="none"; card.style.transform="scale(.94) translateY(18px)"; card.style.opacity="1"; render(); if(under){ under.remove(); under=null; }
+    const gap=card.getBoundingClientRect().width+14, E="cubic-bezier(.22,.8,.25,1)";
+    if(!nk||(Math.abs(dx)<70&&!(Math.abs(dx)>30&&vel>.35))){ card.style.transition=`transform .3s ${E}`; card.style.transform=""; if(under){ under.style.transition=`transform .3s ${E}`; under.style.transform=`translateX(${dir*gap}px)`; } setTimeout(clean,310); st=0; return; }
+    busy=true; st=0; const ms=Math.max(180,Math.min(320,(gap-Math.abs(dx))/Math.max(vel,1.2)));
+    card.style.transition=`transform ${ms}ms ${E}`; card.style.transform=`translateX(${-dir*gap}px)`;
+    if(under){ under.style.transition=`transform ${ms}ms ${E}`; under.style.transform="translateX(0)"; }
+    setTimeout(()=>{ const keepY=scrollY; currentLeague=nk; card.style.transition="none"; card.style.transform=""; render(); if(under){ under.remove(); under=null; }
       { const top=card.getBoundingClientRect().top+scrollY-90; window.scrollTo(0,Math.min(keepY,Math.max(0,top))); }
-      void card.offsetWidth; card.style.transition="transform .38s cubic-bezier(.2,.9,.3,1)"; card.style.transform="";
-      setTimeout(()=>{ card.style.transition=""; card.style.transformOrigin=""; card.classList.remove("sw-drag"); busy=false; },400);
-      const tb=document.querySelector("#leagueTabs button.active"), tbs=document.getElementById("leagueTabs"); if(tb&&tbs) tbs.scrollTo({left:tb.offsetLeft-(tbs.clientWidth-tb.offsetWidth)/2,behavior:"smooth"}); },280); },{passive:true});
+      card.classList.remove("sw-drag"); busy=false;
+      const tb=document.querySelector("#leagueTabs button.active"), tbs=document.getElementById("leagueTabs"); if(tb&&tbs) tbs.scrollTo({left:tb.offsetLeft-(tbs.clientWidth-tb.offsetWidth)/2,behavior:"smooth"}); },ms+10); },{passive:true});
   document.addEventListener("touchcancel",()=>{ if(st===2) clean(); st=0; },{passive:true});
 })();
 /* ===== 6 · Números que cuentan ===== */
