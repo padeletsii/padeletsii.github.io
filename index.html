@@ -3346,6 +3346,10 @@ html[data-cat] body .bottom-nav button.active .bn-icon-wrap i.ico5::after{backgr
 .bn-icon-wrap i.ico5.bn-ico{width:26px;height:26px;color:var(--muted,#8a8a93);vertical-align:0}
 .mini-note .mn-ic i.ico5{width:20px;height:20px}
 html[data-cat] body .bdg i i.ico5{width:22px!important;height:22px!important}
+
+footer i.ico5.fi,.wa-mini i.ico5.fi,.admin-btn i.ico5.fi{width:19px;height:19px;vertical-align:-4px;margin-right:6px}
+.ft-theme i.ico5.fi{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
+.ft-theme button.on i.ico5.fi{color:#0B0B0D}.ft-theme button.on i.ico5.fi::after{background:#0B0B0D}
 </style>
 </head>
 <body>
@@ -7643,6 +7647,17 @@ glyphIcons();
   document.querySelectorAll("#bottomNav button").forEach(b=>{ const k=m[b.dataset.view], w=b.querySelector(".bn-icon-wrap"); if(!k||!w) return;
     const sv=w.querySelector("svg"); if(!sv) return; const t=document.createElement("span"); t.innerHTML=icon(k,"bn-ico"); sv.replaceWith(t.firstChild);
     if(w.id==="bnProfileIcon") w.dataset.svg=w.innerHTML; }); })();
+
+/* iconos del pie con el mismo estilo */
+function footIcons(){ const sw=(el,k)=>{ if(!el||el.dataset.fi) return; el.dataset.fi="1"; const sv=el.querySelector("svg"); const t=document.createElement("span"); t.innerHTML=icon(k,"fi"); if(sv) sv.replaceWith(t.firstChild); else el.insertBefore(t.firstChild,el.firstChild); };
+  const ft=document.querySelector("footer"); if(!ft) return;
+  ft.querySelectorAll(".ft-btn").forEach(b=>{ const t=b.textContent;
+    if(/Información/.test(t)){ if(!b.dataset.fi){ b.childNodes.forEach(n=>{ if(n.nodeType===3) n.nodeValue=n.nodeValue.replace("ⓘ","").replace(/^\s+/," "); }); } sw(b,"info"); }
+    else if(/Escribe/.test(t)) sw(b,"mail"); else if(/Configuración/.test(t)) sw(b,"gear"); });
+  sw(ft.querySelector('.ft-theme [data-theme="light"]'),"sun"); sw(ft.querySelector('.ft-theme [data-theme="dark"]'),"moon");
+  sw(document.querySelector(".wa-mini a"),"wa"); sw(document.querySelector(".admin-btn"),"shield"); }
+footIcons();
+(function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ footIcons(); }catch(_){} return o; }; })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
