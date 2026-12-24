@@ -3137,6 +3137,13 @@ html[data-cat="tenis"] .tp-rv .f i.w{background:#D9693A}
 
 /* nombres alineados en «Últimos resultados»: etiqueta de categoría con ancho fijo */
 body.pr .rr-r.rr-stk .rr-l{flex:0 0 58px;width:58px;box-sizing:border-box;text-align:center;padding-left:0;padding-right:0}
+
+/* Web añadida a la pantalla de inicio (iPhone): más aire arriba y cabecera sin transición */
+@media (display-mode: standalone){
+ html[data-cat] body.pr header{padding-top:calc(env(safe-area-inset-top) + 16px)!important;view-transition-name:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0B0B0D!important}
+ html[data-cat]:not(.dark) body.pr header{background:var(--paper,#fff)!important}
+ html[data-cat] body.pr header *{filter:none!important}
+}
 </style>
 </head>
 <body>
