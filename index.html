@@ -3496,6 +3496,10 @@ html:not(.dark) .xm-cd small{color:rgba(0,0,0,.55)}
 header .brand-left>.xm-hat{display:none!important}
 
 html[data-cat] .id-emblem .xm-hat{left:-12%!important;top:-30%!important;width:72%!important;transform:rotate(-20deg)!important}
+
+.sw-ghost :is(h2,h3){white-space:nowrap!important}
+.sw-ghost.g-tn .st-r::before,.sw-ghost.g-tn .st-r.in::before{background:#C4572A!important}
+.sw-ghost.g-pd .st-r::before,.sw-ghost.g-pd .st-r.in::before{background:#CCFF00!important}
 </style>
 </head>
 <body>
@@ -7744,13 +7748,17 @@ async function shareAwards(){
   const ks=()=>Object.keys(db.leagues||{});
   const keyFrom=(base,dir)=>{ const k=ks(), n=k.indexOf(base)+dir; return n>=0&&n<k.length?k[n]:null; };
   const E="cubic-bezier(.22,.8,.25,1)", GAP=16, W=()=>card.getBoundingClientRect().width+GAP;
-  function mkGhost(){ const r=card.getBoundingClientRect(); ghost=card.cloneNode(true); ghost.removeAttribute("id"); ghost.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  // Copia los estilos calculados para que la copia no cambie de aspecto si se pasa de tenis a pádel (o al revés)
+  function freeze(src,dst){ const a=[src,...src.querySelectorAll("*")], b=[dst,...dst.querySelectorAll("*")];
+    for(let i=0;i<a.length&&i<b.length;i++){ const cs=getComputedStyle(a[i]); let t=""; for(let j=0;j<cs.length;j++){ const n=cs[j]; if(n.startsWith("transition")||n.startsWith("animation")) continue; t+=n+":"+cs.getPropertyValue(n)+";"; } b[i].style.cssText=t+"transition:none;animation:none"; } }
+  const sportOf=k=>(db.leagues[k]||{}).sport==="Tenis";
+  function mkGhost(nk){ const r=card.getBoundingClientRect(); ghost=card.cloneNode(true); if(nk&&sportOf(nk)!==sportOf(currentLeague)){ freeze(card,ghost); ghost.classList.add(sportOf(currentLeague)?"g-tn":"g-pd"); } ghost.removeAttribute("id"); ghost.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
     ghost.classList.add("sw-ghost"); ghost.setAttribute("aria-hidden","true");
-    ghost.style.cssText=`position:absolute;top:${card.offsetTop}px;left:${card.offsetLeft}px;width:${r.width}px;height:${r.height}px;margin:0;overflow:hidden;pointer-events:none;z-index:4`;
+    ghost.style.cssText+=`;position:absolute;top:${card.offsetTop}px;left:${card.offsetLeft}px;width:${r.width}px;height:${r.height}px;margin:0;overflow:hidden;pointer-events:none;z-index:4;transform:none`;
     card.parentNode.insertBefore(ghost,card.nextSibling); }
   function showLeague(k){ const y=scrollY; currentLeague=k; render(); if(scrollY!==y) window.scrollTo(0,y); }
   function setDir(dir){ if(gdir===dir) return; const nk=keyFrom(orig,dir); gdir=dir;
-    if(!ghost) mkGhost(); showLeague(nk||orig); card.style.visibility=nk?"":"hidden"; }
+    if(!ghost) mkGhost(keyFrom(orig,1)===nk||keyFrom(orig,-1)===nk?nk:null); showLeague(nk||orig); card.style.visibility=nk?"":"hidden"; }
   function tabsCenter(){ const tb=document.querySelector("#leagueTabs button.active"), tbs=document.getElementById("leagueTabs"); if(tb&&tbs) tbs.scrollTo({left:tb.offsetLeft-(tbs.clientWidth-tb.offsetWidth)/2,behavior:"smooth"}); }
   function end(ok,ms){ setTimeout(()=>{ if(!ok) showLeague(orig);
       requestAnimationFrame(()=>{ if(ghost){ ghost.remove(); ghost=null; } card.style.transition=""; card.style.transform=""; card.style.visibility=""; card.classList.remove("sw-drag");
@@ -7760,7 +7768,7 @@ async function shareAwards(){
     ghost.style.transform=`translateX(${-dir*w}px)`; card.style.transform="translateX(0)"; end(true,ms+20); }
   // Tocar una pestaña: misma animación
   window.slideToLeague=function(nk){ card=document.getElementById("panelSection"); if(busy||nk===currentLeague||!card||!card.offsetHeight||!LIGA_VIEWS.includes(currentView)) return false;
-    const k=ks(), dir=k.indexOf(nk)>k.indexOf(currentLeague)?1:-1; busy=true; orig=currentLeague; card.classList.add("sw-drag"); mkGhost(); showLeague(nk); gdir=dir;
+    const k=ks(), dir=k.indexOf(nk)>k.indexOf(currentLeague)?1:-1; busy=true; orig=currentLeague; card.classList.add("sw-drag"); mkGhost(nk); showLeague(nk); gdir=dir;
     const w=W(); card.style.transition="none"; card.style.transform=`translateX(${dir*w}px)`; void card.offsetWidth; go(dir,0,340); return true; };
   document.addEventListener("click",e=>{ const b=e.target.closest("#leagueTabs button"); if(!b) return; const nk=ks()[[...b.parentNode.children].indexOf(b)]; if(!nk||nk===currentLeague) return;
     if(window.slideToLeague(nk)){ e.stopPropagation(); e.preventDefault(); } },true);
