@@ -3475,6 +3475,20 @@ html[data-cat="tenis"] footer .ft-big .fw{background-image:linear-gradient(180de
 
 /* Sin botón de compartir en cada resultado */
 .match-actions,.match-share{display:none!important}
+
+/* E · Cuenta atrás a Reyes */
+.xm-cd{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:2px;pointer-events:none;font-family:Archivo,Inter,sans-serif;font-style:italic;text-transform:uppercase;line-height:1}
+.xm-cd b{font-weight:900;font-size:22px;letter-spacing:-.02em;color:var(--hl,#CCFF00)}
+.xm-cd small{font-weight:800;font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+html:not(.dark) .xm-cd small{color:rgba(0,0,0,.55)}
+@media (max-width:340px){.xm-cd{display:none}}
+/* F · Nieve que se amontona sobre el menú */
+.xm-pile{position:fixed;left:0;right:0;z-index:15;pointer-events:none;height:var(--ph,0px);transition:height .5s ease,opacity .3s ease,transform .3s ease}
+.xm-pile svg{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block;filter:drop-shadow(0 -1px 2px rgba(0,0,0,.25))}
+.xm-pile.off{opacity:0;transform:translateY(20px)}
+/* G · Luces que parpadean al ganar */
+.xm-lights.xm-burst circle{animation:xmBurst .16s steps(2) 10!important}
+@keyframes xmBurst{0%{opacity:.15}100%{opacity:1;r:5.5}}
 </style>
 </head>
 <body>
@@ -7836,6 +7850,39 @@ function fitBottom(){ const nav=document.querySelector(".bottom-nav"); if(!nav) 
   document.body.style.setProperty("padding-bottom",h+"px","important"); const m=document.querySelector("main"); }
 addEventListener("resize",fitBottom); setTimeout(fitBottom,300); setTimeout(fitBottom,1500);
 (function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ fitBottom(); }catch(_){} return o; }; })();
+
+/* E · Cuenta atrás a Reyes en la cabecera */
+function xmCountdown(){ const hd=document.querySelector("header"); if(!hd) return; let el=hd.querySelector(".xm-cd");
+  const now=new Date(), y=now.getMonth()===0?now.getFullYear():now.getFullYear()+1, reyes=new Date(y,0,6), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((reyes-today)/864e5);
+  if(!xmasOn()||days<0||days>40){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement("div"); el.className="xm-cd"; el.setAttribute("aria-live","off"); hd.appendChild(el); if(getComputedStyle(hd).position==="static") hd.style.position="relative"; }
+  el.innerHTML=days===0?`<b>¡Reyes!</b><small>Feliz día</small>`:days===1?`<b>Mañana</b><small>vienen los Reyes</small>`:`<b>${days} días</b><small>para Reyes</small>`; }
+/* F · Nieve que se va amontonando sobre el menú al llegar al final */
+(function(){ let pile=null, h=+(sessionStorage.getItem("xm_pile")||0), tick=0;
+  const MAX=18;
+  function shape(){ let d="M0 100 L0 70"; const n=14; for(let i=0;i<n;i++){ const x0=i*100/n, x1=(i+1)*100/n, top=12+((i*37)%5)*9; d+=` Q ${(x0+x1)/2} ${top} ${x1} ${62+((i*13)%3)*6}`; } return d+" L100 100 Z"; }
+  function place(){ const nav=document.querySelector(".bottom-nav"); if(!pile||!nav) return; const vis=getComputedStyle(nav).display!=="none";
+    pile.style.bottom=(nav.offsetHeight-2)+"px"; pile.classList.toggle("off",!vis||nav.classList.contains("bn-hide")||h<1); pile.style.setProperty("--ph",h+"px"); }
+  function loop(){ const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-40;
+    if(atEnd&&h<MAX){ h=Math.min(MAX,h+0.6); sessionStorage.setItem("xm_pile",h.toFixed(1)); } place(); }
+  function init(){ if(!xmasOn()) return; if(!pile){ pile=document.createElement("div"); pile.className="xm-pile off"; pile.setAttribute("aria-hidden","true");
+      pile.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${shape()}" fill="#F4F7FB"/></svg>`; document.body.appendChild(pile); }
+    clearInterval(tick); tick=setInterval(loop,400); place(); }
+  addEventListener("scroll",()=>place(),{passive:true}); addEventListener("resize",place); setTimeout(init,800);
+})();
+/* G · Las luces parpadean al abrir un partido ganado */
+(function(){ if(typeof openCompare2!=="function") return; const _o=openCompare2;
+  openCompare2=function(k,a,b){ const out=_o.apply(this,arguments);
+    try{ if(!xmasOn()) return out; const L=db.leagues[k]; let f=null; (L.schedule||[]).forEach((rd,r)=>rd.forEach((m,i)=>{ if((m.home===a&&m.away===b)||(m.home===b&&m.away===a)) f={r,i,m}; }));
+      const res=f&&getResult(L,f.r,f.i); if(!res||!res.winner) return out;
+      const win=res.winner==="home"?f.m.home:res.winner==="away"?f.m.away:res.winner;
+      const mine=playerSession&&playerSession.league===k?playerSession.team:""; if(mine&&mine!==f.m.home&&mine!==f.m.away) { /* partido ajeno: celebra igual */ } else if(mine&&win!==mine) return out;
+      const li=document.querySelector(".xm-lights"); if(li){ const r=li.getBoundingClientRect(), cp=li.cloneNode(true); cp.classList.add("xm-burst");
+        cp.style.cssText=`position:fixed;top:${r.top}px;left:${r.left}px;width:${r.width}px;height:${r.height}px;z-index:100;pointer-events:none`; document.body.appendChild(cp); setTimeout(()=>cp.remove(),1800); }
+    }catch(_){} return out; }; })();
+(function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ xmCountdown(); }catch(_){} return o; }; })();
+setTimeout(()=>{ try{xmCountdown()}catch(_){} },500);
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
