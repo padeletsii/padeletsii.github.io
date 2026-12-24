@@ -7571,32 +7571,34 @@ async function shareAwards(){
 }
 
 /* ===== 5 · Deslizar entre ligas: como pasar cartas ===== */
-(function(){ let sx=0,sy=0,dx=0,st=0,card=null,under=null,busy=false; const LBL={pro:"PRO",media:"MEDIA",fem:"FEM",mixta:"MIXTA",tenis:"TENIS"};
+(function(){ let sx=0,sy=0,dx=0,st=0,card=null,under=null,busy=false,t0=0; const LBL={pro:"PRO",media:"MEDIA",fem:"FEM",mixta:"MIXTA",tenis:"TENIS"};
   const ks=()=>Object.keys(db.leagues||{});
   const nextKey=dir=>{ const k=ks(), i=k.indexOf(currentLeague), n=i+dir; return n>=0&&n<k.length?k[n]:null; };
   function mkUnder(dir){ const nk=nextKey(dir); if(!under){ under=document.createElement("div"); under.className="sw-under"; under.setAttribute("aria-hidden","true"); card.parentNode.insertBefore(under,card); }
     const r=card.getBoundingClientRect(), pr=card.parentNode.getBoundingClientRect();
-    under.style.cssText=`top:${card.offsetTop}px;left:${card.offsetLeft}px;width:${r.width}px;height:${Math.min(r.height,innerHeight-r.top+40)}px`;
+    const vt=Math.max(0,90-r.top); under.style.cssText=`top:${card.offsetTop+vt}px;left:${card.offsetLeft}px;width:${r.width}px;height:${Math.max(160,Math.min(r.height-vt,innerHeight-Math.max(r.top,90)-80))}px`;
     const L=nk&&db.leagues[nk]; under.classList.toggle("is-tenis",!!L&&L.sport==="Tenis"); under.classList.toggle("none",!nk);
     under.innerHTML=nk?`<div class="sw-u-in"><small>${dir>0?"Siguiente":"Anterior"}</small><b>${esc(L.name)}</b><span>${LBL[nk]||""}</span></div>`:`<div class="sw-u-in"><small>No hay más ligas</small></div>`; }
   function clean(){ if(under){ under.remove(); under=null; } if(card){ card.style.transformOrigin=""; card.style.transition=""; card.style.transform=""; card.style.opacity=""; card.classList.remove("sw-drag"); } st=0; }
   document.addEventListener("touchstart",e=>{ st=0; if(busy||!LIGA_VIEWS.includes(currentView)||document.querySelector(".modal.open,.modal[style*='flex']")) return;
-    const t=e.target; card=document.getElementById("panelSection"); if(!card||!card.contains(t)||t.closest("input,textarea,select,.table-scroll,.league-tabs,.liga-sub,.tl-s,.bracket-wrap,.tm,.wx-strip")) return;
+    const t=e.target; card=document.getElementById("panelSection"); if(!card||!card.contains(t)||t.closest("input,textarea,select,.league-tabs,.liga-sub,.tl-s,.bracket-wrap")) return;
     let el=t; while(el&&el!==card){ if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)) return; el=el.parentElement; }
-    sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; st=1; },{passive:true});
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; st=1; t0=performance.now(); },{passive:true});
   document.addEventListener("touchmove",e=>{ if(!st) return; const x=e.touches[0].clientX-sx, y=e.touches[0].clientY-sy;
     if(st===1){ if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){ st=0; return; } if(Math.abs(x)<12) return; st=2; card.classList.add("sw-drag"); const r0=card.getBoundingClientRect(); card.style.transformOrigin=`50% ${Math.round(innerHeight-r0.top+120)}px`; }
     dx=x; const dir=dx<0?1:-1; mkUnder(dir); const has=!!nextKey(dir), d=has?dx:dx*.25, p=Math.min(1,Math.abs(d)/260);
     card.style.transform=`translateX(${d}px) rotate(${d/34}deg)`; if(under) under.style.setProperty("--p",p); },{passive:true});
   document.addEventListener("touchend",()=>{ if(st!==2){ st=0; return; } const dir=dx<0?1:-1, nk=nextKey(dir);
-    if(!nk||Math.abs(dx)<90){ card.style.transition="transform .35s cubic-bezier(.2,.9,.3,1.2)"; card.style.transform=""; if(under) under.style.setProperty("--p",0); setTimeout(clean,360); st=0; return; }
+    const vel=Math.abs(dx)/Math.max(1,performance.now()-t0);
+    if(!nk||(Math.abs(dx)<90&&!(Math.abs(dx)>45&&vel>.45))){ card.style.transition="transform .35s cubic-bezier(.2,.9,.3,1.2)"; card.style.transform=""; if(under) under.style.setProperty("--p",0); setTimeout(clean,360); st=0; return; }
     busy=true; st=0; const w=innerWidth*1.15*(dx<0?-1:1);
     card.style.transition="transform .28s cubic-bezier(.4,0,.8,.6), opacity .28s"; card.style.transform=`translateX(${w}px) rotate(${w/30}deg)`; card.style.opacity="0";
     if(under){ under.style.transition="transform .28s ease"; under.style.setProperty("--p",1); }
-    setTimeout(()=>{ currentLeague=nk; card.style.transition="none"; card.style.transform="scale(.94) translateY(18px)"; card.style.opacity="1"; render(); if(under){ under.remove(); under=null; }
+    setTimeout(()=>{ const keepY=scrollY; currentLeague=nk; card.style.transition="none"; card.style.transform="scale(.94) translateY(18px)"; card.style.opacity="1"; render(); if(under){ under.remove(); under=null; }
+      { const top=card.getBoundingClientRect().top+scrollY-90; window.scrollTo(0,Math.min(keepY,Math.max(0,top))); }
       void card.offsetWidth; card.style.transition="transform .38s cubic-bezier(.2,.9,.3,1)"; card.style.transform="";
       setTimeout(()=>{ card.style.transition=""; card.style.transformOrigin=""; card.classList.remove("sw-drag"); busy=false; },400);
-      const tb=document.querySelector("#leagueTabs button.active"); if(tb) tb.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); },280); },{passive:true});
+      const tb=document.querySelector("#leagueTabs button.active"), tbs=document.getElementById("leagueTabs"); if(tb&&tbs) tbs.scrollTo({left:tb.offsetLeft-(tbs.clientWidth-tb.offsetWidth)/2,behavior:"smooth"}); },280); },{passive:true});
   document.addEventListener("touchcancel",()=>{ if(st===2) clean(); st=0; },{passive:true});
 })();
 /* ===== 6 · Números que cuentan ===== */
