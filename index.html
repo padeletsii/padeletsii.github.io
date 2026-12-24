@@ -3279,6 +3279,18 @@ html:not(.dark) .bn-icon-wrap svg .bn-ball{fill:#9DC000}
 html:not(.dark) body .mn-ic{color:var(--text)!important}
 
 .bdg .ico{color:var(--text)!important;stroke:currentColor}
+
+/* logros: cuadrícula de dos columnas con líneas finas, sin pastillas */
+html[data-cat] body .badge-row{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;margin:18px 0 8px!important;border-top:1px solid var(--line)}
+html[data-cat] body .bdg{display:flex!important;align-items:center;gap:10px;min-width:0;padding:13px 10px 13px 0!important;margin:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;font:700 13.5px/1.25 Inter,sans-serif!important;color:var(--text)!important}
+html[data-cat] body .bdg:nth-child(even){padding-left:14px!important;border-left:1px solid var(--line)!important}
+html[data-cat] body .bdg i{flex:0 0 22px;width:22px;height:22px;display:grid;place-items:center;font-size:0!important}
+html[data-cat] body .bdg i .ico{width:20px!important;height:20px!important;vertical-align:0}
+html[data-cat] body .badge-row .bdg:last-child:nth-child(odd){grid-column:1/-1}
+
+html[data-cat] body .bdg-sec{margin-top:26px}
+html[data-cat] body .bdg-sec+.badge-row{margin-top:10px!important}
+html[data-cat] body .bdg{font-size:13px!important;min-height:52px}
 </style>
 </head>
 <body>
@@ -4418,7 +4430,7 @@ function computeBadges(list,name){
  if(list.length>=5) out.push(["trophy",list.length+" partidos jugados"]);
  return out;
 }
-function badgesHTML(b){return b.length?`<div class="badge-row">${b.map(x=>`<span class="bdg" title="${esc(x[1])}"><i>${ICONS[x[0]]?icon(x[0],"em"):x[0]}</i>${esc(x[1])}</span>`).join("")}</div>`:""}
+function badgesHTML(b){return b.length?`<div class="tp-sec bdg-sec"><span>Logros</span><span>${b.length}</span></div><div class="badge-row">${b.map(x=>`<span class="bdg" title="${esc(x[1])}"><i>${ICONS[x[0]]?icon(x[0],"em"):x[0]}</i>${esc(x[1])}</span>`).join("")}</div>`:""}
 function showTeam(k,name){
  const L=db.leagues[k],t=L.teams.find(x=>x.team===name); if(!t)return;
  const standings=calcStandings(L);
