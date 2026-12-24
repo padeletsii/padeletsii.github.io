@@ -3291,6 +3291,26 @@ html[data-cat] body .badge-row .bdg:last-child:nth-child(odd){grid-column:1/-1}
 html[data-cat] body .bdg-sec{margin-top:26px}
 html[data-cat] body .bdg-sec+.badge-row{margin-top:10px!important}
 html[data-cat] body .bdg{font-size:13px!important;min-height:52px}
+
+/* ===== iconos macizos ===== */
+svg.ico2{fill:currentColor!important;stroke:none!important}
+svg.ico2 .s{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:square;stroke-linejoin:miter}
+svg.ico2 .s.k{stroke:#0B0B0D;stroke-width:1.8}
+svg.ico2 .a{fill:var(--hl,#CCFF00)}
+html[data-cat="tenis"] svg.ico2 .a{fill:#D9693A}
+html:not(.dark) svg.ico2 .a{fill:#9DC000}
+.bn-icon-wrap svg .bn-solid{fill:var(--muted,#8a8a93);stroke:none}
+html[data-cat] body .bottom-nav button.active .bn-icon-wrap svg .bn-solid{fill:#0B0B0D!important}
+html[data-cat] body.pr .bottom-nav button.active .bn-icon-wrap svg .bn-ball{fill:var(--hl,#CCFF00)!important}
+html[data-cat="tenis"] body.pr .bottom-nav button.active .bn-icon-wrap svg .bn-ball{fill:#D9693A!important}
+
+/* iconos macizos: esquinas redondeadas y planos */
+svg.ico2{stroke:currentColor!important;stroke-width:1.1!important;stroke-linejoin:round!important;stroke-linecap:round!important;paint-order:stroke}
+svg.ico2 .a{stroke:var(--hl,#CCFF00);stroke-width:0}
+svg.ico2 .s{stroke-linecap:round!important;stroke-linejoin:round!important}
+svg.ico2 .s.k{stroke-linecap:round}
+.bn-icon-wrap svg .bn-solid{stroke:var(--muted,#8a8a93);stroke-width:1.6;stroke-linejoin:round}
+html[data-cat] body .bottom-nav button.active .bn-icon-wrap svg .bn-solid{stroke:#0B0B0D!important}
 </style>
 </head>
 <body>
@@ -3338,9 +3358,9 @@ html[data-cat] body .bdg{font-size:13px!important;min-height:52px}
 <button class="admin-btn" onclick="admin?openAdminMenu():toggleAdmin()" aria-label="Modo admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6Z"/></svg><span class="ab-on">Admin</span><span class="ab-off">Admin</span><em class="ab-n" id="adminBtnCount"></em></button>
 
 <nav id="bottomNav" class="bottom-nav">
- <button data-view="inicio" class="active"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-stroke" d="M2.5 11 12 3.5l9.5 7.5"/><path class="bn-stroke" d="M5 9.5V21h14V9.5"/><circle class="bn-ball" cx="12" cy="15.5" r="2.8"/></svg></span><span class="bn-label">Inicio</span></button>
- <button data-view="standings"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-stroke" d="M7 3h10v6a5 5 0 0 1-10 0Z"/><path class="bn-stroke" d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M7 21h10"/><circle class="bn-ball" cx="12" cy="7.6" r="2"/></svg></span><span class="bn-label">Liga</span></button>
- <button data-view="profile"><span class="bn-icon-wrap" id="bnProfileIcon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-stroke" d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle class="bn-ball" cx="12" cy="7.5" r="3.6"/></svg></span><span class="bn-label" id="bnProfileLbl">Perfil</span></button>
+ <button data-view="inicio" class="active"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-solid" fill-rule="evenodd" d="M12 1.5 23 10.3l-2 2.4-1-.8V22H4V11.9l-1 .8-2-2.4Zm0 10.8a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/><circle class="bn-ball" cx="12" cy="15.7" r="2.2"/></svg></span><span class="bn-label">Inicio</span></button>
+ <button data-view="standings"><span class="bn-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-solid" fill-rule="evenodd" d="M5 2.5h14V8a7 7 0 0 1-14 0Zm7 2.3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/><path class="bn-solid" d="M1.5 4h3.2v5.8A4 4 0 0 1 1.5 6Zm21 0h-3.2v5.8A4 4 0 0 0 22.5 6ZM10 14.6h4V18h-4Zm-4.5 3.4h13v3.5h-13Z"/><circle class="bn-ball" cx="12" cy="8.2" r="2.1"/></svg></span><span class="bn-label">Liga</span></button>
+ <button data-view="profile"><span class="bn-icon-wrap" id="bnProfileIcon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path class="bn-solid" d="M3 22.5v-2A7 7 0 0 1 10 13.5h4a7 7 0 0 1 7 7v2Z"/><circle class="bn-ball" cx="12" cy="6.8" r="4.8"/></svg></span><span class="bn-label" id="bnProfileLbl">Perfil</span></button>
 </nav>
 
 <div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalCard"></div></div>
@@ -5321,27 +5341,27 @@ setInterval(()=>{ if(document.visibilityState==="visible") loadWeather(true).the
 // Iconos dibujados (trazo), en lugar de emoticonos.
 // ---------------------------------------------------------------------------
 const ICONS={
- sun:'<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle class="a" cx="12" cy="12" r="4.2"/>',
- moon:'<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.2 6.2 0 0 0 10 10Z"/><circle class="a" cx="17" cy="6" r="1.8"/>',
- user:'<path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21"/><circle class="a" cx="12" cy="7.5" r="3.6"/>',
- trophy:'<path d="M7 3h10v6a5 5 0 0 1-10 0Z"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M7 21h10"/><circle class="a" cx="12" cy="7.6" r="2"/>',
- flame:'<path d="M12 22c-4 0-7-2.8-7-6.8C5 10 9 8 10 2c3 2.5 4.5 5 4.5 7.5 1-.8 1.6-2 1.8-3.3C18 8 19 11 19 15.2 19 19.2 16 22 12 22Z"/><circle class="a" cx="12" cy="17.2" r="2.4"/>',
- medal:'<path d="M7 2h3.5l2 5M17 2h-3.5L12 5.5"/><circle cx="12" cy="15" r="6.5"/><circle class="a" cx="12" cy="15" r="3"/>',
- spark:'<path class="a" d="M12 2.5 14 10l7.5 2-7.5 2-2 7.5-2-7.5-7.5-2L10 10Z"/>',
- gem:'<path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/><path class="a" d="M8.5 9 12 3l3.5 6Z"/>',
- trend:'<path d="M3 18l6-6 4 4 6-6"/><circle class="a" cx="19.5" cy="6.5" r="2.6"/>',
- camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle class="a" cx="12" cy="13.3" r="3.4"/>',
- ball:'<circle class="a" cx="12" cy="12" r="9.5"/><path d="M5.5 5.2a9.5 9.5 0 0 1 0 13.6M18.5 5.2a9.5 9.5 0 0 0 0 13.6" stroke="#0B0B0D" stroke-width="1.7"/>',
- drop:'<path d="M12 2.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5Z"/><circle class="a" cx="12" cy="15" r="2.4"/>',
- warn:'<path d="M12 3 2 21h20Z"/><path d="M12 9.5v5"/><circle class="a" cx="12" cy="17.8" r="1.5"/>',
- share:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 12v9h14v-9"/>',
- trash:'<path d="M3 6h18M9 6V3h6v3M5.5 6l1 15h11l1-15M10 10.5v6M14 10.5v6"/>',
- globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/>',
- save:'<path d="M4 3h12l4 4v14H4Z"/><path d="M8 3v5h7"/><circle class="a" cx="12" cy="15" r="2.8"/>',
- image:'<path d="M3 4h18v16H3Z"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle class="a" cx="15.5" cy="8.5" r="2"/>',
- inbox:'<path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 4h13L21 13v8H3v-8Z"/>',
- logout:'<path d="M14 3h6v18h-6M10 8l-4 4 4 4M6 12h10"/>',
- chat:'<path d="M21 11.5A8.5 8.5 0 0 1 8.6 19L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><circle class="a" cx="12.5" cy="11.5" r="2.2"/>',
+ sun:'<path d="M10.5 0h3v4h-3Zm0 20h3v4h-3ZM0 10.5h4v3H0Zm20 0h4v3h-4ZM3.1 5.2l2.1-2.1 2.8 2.8-2.1 2.1Zm12.8 12.9 2.1-2.1 2.9 2.8-2.1 2.1ZM3.1 18.8l2.8-2.9 2.1 2.1-2.8 2.9Zm12.8-12.9 2.8-2.8 2.1 2.1-2.8 2.8Z"/><circle class="a" cx="12" cy="12" r="5.3"/>',
+ moon:'<path d="M21 15.5A10 10 0 1 1 8.5 3a7.8 7.8 0 0 0 12.5 12.5Z"/><circle class="a" cx="18.5" cy="5.5" r="2"/>',
+ user:'<path d="M3 22.5v-2A7 7 0 0 1 10 13.5h4a7 7 0 0 1 7 7v2Z"/><circle class="a" cx="12" cy="6.8" r="4.8"/>',
+ trophy:'<path fill-rule="evenodd" d="M5 2.5h14V8a7 7 0 0 1-14 0Zm7 2.3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/><path d="M1.5 4h3.2v5.8A4 4 0 0 1 1.5 6Zm21 0h-3.2v5.8A4 4 0 0 0 22.5 6Z"/><path d="M10 14.6h4V18h-4Zm-4.5 3.4h13v3.5h-13Z"/><circle class="a" cx="12" cy="8.2" r="2.1"/>',
+ flame:'<path fill-rule="evenodd" d="M12 23c-4.6 0-8-3.1-8-7.6C4 9.6 9 7.6 10.2 1c3.8 3 5.4 6 5.4 8.6 1.2-.8 2-2.2 2.2-3.8C20 8.3 20 12 20 15.4 20 19.9 16.6 23 12 23Zm0-8.6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><circle class="a" cx="12" cy="17.4" r="2.1"/>',
+ medal:'<path d="M5 1.5h5l3.2 7h-5Z"/><path d="M19 1.5h-5l-1.5 3.3 2 4.2h1.3Z"/><path fill-rule="evenodd" d="M12 8.2a7.4 7.4 0 1 1 0 14.8 7.4 7.4 0 0 1 0-14.8Zm0 3.2a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Z"/><circle class="a" cx="12" cy="15.6" r="2.6"/>',
+ spark:'<path class="a" d="M12 1 14.8 9.2 23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8Z"/>',
+ gem:'<path d="M6 2.5h12L23 9 12 22 1 9Z"/><circle class="a" cx="12" cy="9.5" r="2.8"/>',
+ trend:'<path class="s" d="M2.5 18.5 9 12l4 4 6.5-6.5"/><circle class="a" cx="20" cy="7" r="3.2"/>',
+ camera:'<path fill-rule="evenodd" d="M2 7h4.5L8.5 3.5h7L17.5 7H22v14H2Zm10 2.8a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Z"/><circle class="a" cx="12" cy="14.5" r="2.9"/>',
+ ball:'<circle class="a" cx="12" cy="12" r="10.5"/><path class="s k" d="M5 4.6a10.5 10.5 0 0 1 0 14.8M19 4.6a10.5 10.5 0 0 0 0 14.8"/>',
+ drop:'<path d="M12 1.5s8 8.4 8 13.8a8 8 0 0 1-16 0C4 9.9 12 1.5 12 1.5Z"/><circle class="a" cx="9.5" cy="15.5" r="2"/>',
+ warn:'<path fill-rule="evenodd" d="M12 1.8 23 21.5H1Zm-1.8 7v6.2h3.6V8.8Zm0 7.9v2.6h3.6v-2.6Z"/>',
+ share:'<path d="M12 1.5 18 7.5h-4v7.5h-4V7.5H6Z"/><path d="M3 12h4v6h10v-6h4v10H3Z"/>',
+ trash:'<path d="M2.5 4.5h19v3.2h-19ZM8.5 1.5h7v3h-7Z"/><path fill-rule="evenodd" d="M4.3 8.8h15.4l-1.3 13.7H5.6Zm4.2 2.7v7.5h2.2v-7.5Zm4.8 0v7.5h2.2v-7.5Z"/>',
+ globe:'<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21ZM4.6 10.8h3.6c.1-2.6.6-4.9 1.4-6.6a7.7 7.7 0 0 0-5 6.6Zm6.4 0h2c-.1-2.4-.5-4.6-1-6-.5 1.4-.9 3.6-1 6Zm4.8 0h3.6a7.7 7.7 0 0 0-5-6.6c.8 1.7 1.3 4 1.4 6.6ZM4.6 13.2a7.7 7.7 0 0 0 5 6.6c-.8-1.7-1.3-4-1.4-6.6Zm6.4 0c.1 2.4.5 4.6 1 6 .5-1.4.9-3.6 1-6Zm4.8 0c-.1 2.6-.6 4.9-1.4 6.6a7.7 7.7 0 0 0 5-6.6Z"/>',
+ save:'<path fill-rule="evenodd" d="M2.5 2.5h14.5l4.5 4.5v14.5h-19ZM6 5.5v4.5h9V5.5Z"/><circle class="a" cx="12" cy="15.6" r="3"/>',
+ image:'<path fill-rule="evenodd" d="M1.5 3.5h21v17h-21Zm3 13.5h15l-5.5-7-4 5-2-2.5Z"/><circle class="a" cx="16.5" cy="8" r="2.2"/>',
+ inbox:'<path d="M5 2.5h14l3.5 10H16l-1.8 3H9.8L8 12.5H1.5Z"/><path d="M1.5 14.5h5.3l1.8 3h6.8l1.8-3h5.3v7h-21Z"/>',
+ logout:'<path d="M13 2h9v20h-9v-3.5h5.5v-13H13Z"/><path d="M8 6.5v3.5h7v4H8v3.5L1.5 12Z"/>',
+ chat:'<path d="M12 2c5.8 0 10.5 4 10.5 9s-4.7 9-10.5 9c-1.3 0-2.5-.2-3.7-.6L2.5 21.5l1.6-4.6A8.6 8.6 0 0 1 1.5 11c0-5 4.7-9 10.5-9Z"/><circle class="a" cx="12" cy="11" r="2.6"/>',
  w_cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z"/>',
  w_part:'<path d="M8 2.5V4M3 8H1.5M4.5 4.5l1 1M11.5 5.5A4 4 0 0 0 4.6 9.6"/><path d="M9 20h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 12a4 4 0 0 0 0 8Z"/>',
  w_partn:'<path d="M10 3.5A4.5 4.5 0 0 0 4.2 9.8 4.5 4.5 0 0 0 10 3.5Z"/><path d="M9 20h9a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9 12a4 4 0 0 0 0 8Z"/>',
@@ -5350,30 +5370,30 @@ const ICONS={
  w_rain:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M9 17l-1 4M13 17l-1 4M17 17l-1 4"/>',
  w_snow:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M8 18h.01M12 18.5h.01M16 18h.01M10 21h.01M14 21h.01"/>',
  w_storm:'<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 5.5 4.3 4.3 0 0 0 7 14Z"/><path d="M12.5 14 10 18h4l-2.5 4"/>',
- wa:'<path d="M21 11.5A8.5 8.5 0 0 1 8.6 19L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5Z"/><circle class="a" cx="12.5" cy="11.5" r="2.2"/>',
- mail:'<path d="M3 5h18v14H3Z"/><path d="m3 6 9 7 9-7"/>',
- pen:'<path d="M14.5 4.5l5 5L8 21H3v-5Z"/><path d="M12 7l5 5"/><circle class="a" cx="19.5" cy="19.5" r="1.8"/>',
- calplus:'<path d="M3 5h18v16H3ZM3 10h18M8 2.5v5M16 2.5v5"/><path class="a" d="M10.5 12.5h3v2h2v3h-2v2h-3v-2h-2v-3h2Z"/>',
- racket:'<path d="M10 2.5a6.5 6.5 0 0 1 6.5 6.5c0 3.6-2.9 6.5-6.5 6.5A6.5 6.5 0 0 1 3.5 9 6.5 6.5 0 0 1 10 2.5Z"/><path d="m14.6 13.6 5.2 5.9"/><circle class="a" cx="19.5" cy="5" r="2.2"/>',
- bell:'<path d="M5.5 17V10a6.5 6.5 0 0 1 13 0v7l2 2h-17Z"/><circle class="a" cx="12" cy="21" r="1.9"/>',
- clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/><circle class="a" cx="12" cy="12" r="1.9"/>',
- check:'<path d="M5 4h14v17H5Z"/><path d="M9 2.5h6v3H9Z"/><path d="m8.5 13 2.5 2.5 4.5-4.5"/>',
- users:'<path d="M2.5 21v-1A5 5 0 0 1 7.5 15h3a5 5 0 0 1 5 5v1"/><circle cx="9" cy="8" r="3.6"/><path d="M17.5 14.5A4.5 4.5 0 0 1 21.5 19v2"/><circle class="a" cx="17" cy="7.5" r="2.6"/>',
- megaphone:'<path d="M3 10v4l13 5V5Z"/><path d="M7 15.5 8.5 21h3l-1.2-4.2"/><circle class="a" cx="20" cy="12" r="1.9"/>',
- calendar:'<path d="M3 5h18v16H3ZM3 10h18M8 2.5v5M16 2.5v5"/><circle class="a" cx="15.5" cy="15.5" r="2.3"/>',
- contrast:'<circle cx="12" cy="12" r="9.5"/><path class="a" d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/>',
- eyeoff:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><path d="M4 20 20 4"/><circle class="a" cx="12" cy="12" r="2.6"/>',
- info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle class="a" cx="12" cy="7.6" r="1.6"/>',
- shield:'<path d="M12 2.5 20 5.5v6c0 5.5-3.6 8.8-8 10.5-4.4-1.7-8-5-8-10.5v-6Z"/><circle class="a" cx="12" cy="11.5" r="2.8"/>',
- send:'<path d="M21.5 2.5 2.5 10l7.5 3.5 3.5 7.5Z"/><path d="m21.5 2.5-11.5 11"/>',
- phone:'<path d="M6 2h12v20H6Z"/><circle class="a" cx="12" cy="18" r="1.6"/>',
- gear:'<path d="M10 2h4l.6 2.8 2.4 1.4 2.7-.9 2 3.4-2.1 1.9v2.8l2.1 1.9-2 3.4-2.7-.9-2.4 1.4L14 22h-4l-.6-2.8-2.4-1.4-2.7.9-2-3.4 2.1-1.9v-2.8L2.3 8.7l2-3.4 2.7.9 2.4-1.4Z"/><circle class="a" cx="12" cy="12" r="2.8"/>',
- back:'<path d="m15 18-6-6 6-6"/>',
- chev:'<path d="m9 18 6-6-6-6"/>',
- x:'<path d="M6 6l12 12M18 6 6 18"/>',
- tick:'<path d="m4.5 12.5 5 5 10-11"/>'
+ wa:'<path d="M12 2c5.8 0 10.5 4 10.5 9s-4.7 9-10.5 9c-1.3 0-2.5-.2-3.7-.6L2.5 21.5l1.6-4.6A8.6 8.6 0 0 1 1.5 11c0-5 4.7-9 10.5-9Z"/><circle class="a" cx="12" cy="11" r="2.6"/>',
+ mail:'<path d="M1.5 4h21v2.4L12 13.2 1.5 6.4Z"/><path d="M1.5 9.2 12 16l10.5-6.8V20h-21Z"/>',
+ pen:'<path d="M16.3 1.8 22.2 7.7 9.5 20.4 2 22l1.6-7.5Z"/><circle class="a" cx="19.7" cy="19.7" r="2.2"/>',
+ calplus:'<path fill-rule="evenodd" d="M2 4h4V1.5h3.5V4h5V1.5H18V4h4v18H2Zm3.5 5.5v9h13v-9Z"/><path class="a" d="M10.6 10.6h2.8v2.6H16V16h-2.6v2.5h-2.8V16H8v-2.8h2.6Z"/>',
+ racket:'<path fill-rule="evenodd" d="M12 1a8.2 8.2 0 1 1 0 16.4A8.2 8.2 0 0 1 12 1Zm0 3.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm-3.6 3.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm3.6 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm3.6 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM12 11.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/><path d="M10.3 16.8h3.4V23h-3.4Z"/><circle class="a" cx="19.8" cy="20.2" r="2.4"/>',
+ bell:'<path d="M12 1.5a7.5 7.5 0 0 1 7.5 7.5v6.5l2.5 3H2l2.5-3V9A7.5 7.5 0 0 1 12 1.5Z"/><circle class="a" cx="12" cy="21.3" r="2.2"/>',
+ clock:'<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm-1.5 4V13.5h7v-3h-4v-5Z"/>',
+ check:'<path fill-rule="evenodd" d="M3.5 3.5h4V2h9v1.5h4v19h-17Zm13.3 7.6-2.4-2.4-4.4 4.4-2-2-2.4 2.4 4.4 4.4Z"/>',
+ users:'<path d="M1 22v-1.5A6.5 6.5 0 0 1 7.5 14h3a6.5 6.5 0 0 1 6.5 6.5V22Z"/><circle cx="9" cy="7.5" r="4.5"/><path d="M18.5 14.2A5.8 5.8 0 0 1 23 19.8V22h-4.2v-1.5a8.4 8.4 0 0 0-2.3-5.8Z"/><circle class="a" cx="17.5" cy="6.8" r="3.2"/>',
+ megaphone:'<path d="M2 8.5h4.5L17 3v18L6.5 15.5H2Z"/><path d="M6.5 16.5h4l1 5.5h-4Z"/><circle class="a" cx="20.6" cy="12" r="2.4"/>',
+ calendar:'<path fill-rule="evenodd" d="M2 4h4V1.5h3.5V4h5V1.5H18V4h4v18H2Zm3.5 5.5v9h13v-9Z"/><circle class="a" cx="15" cy="14" r="2.5"/>',
+ contrast:'<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm0 3.2v14.6a7.3 7.3 0 0 0 0-14.6Z"/>',
+ eyeoff:'<path fill-rule="evenodd" d="M1 12S5 4.5 12 4.5 23 12 23 12s-4 7.5-11 7.5S1 12 1 12Zm11-4.2a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4Z"/><path class="s" d="M3.5 21.5 20.5 2.5"/>',
+ info:'<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm-1.8 8.5v8h3.6v-8Z"/><circle class="a" cx="12" cy="6.9" r="2"/>',
+ shield:'<path d="M12 1 21.5 4.5v6.8c0 6-4 10-9.5 11.7C6.5 21.3 2.5 17.3 2.5 11.3V4.5Z"/><circle class="a" cx="12" cy="11.2" r="3.2"/>',
+ send:'<path d="M23 1 1 9.5l8 3.5Z"/><path d="M23 1 11 15l3.5 8Z"/>',
+ phone:'<path fill-rule="evenodd" d="M5 1h14v22H5Zm3 3v12h8V4Z"/><circle class="a" cx="12" cy="19.5" r="1.7"/>',
+ gear:'<path fill-rule="evenodd" d="M9.8 1h4.4l.7 3 2.3 1.3 2.9-1 2.2 3.8-2.3 2v2.7l2.3 2-2.2 3.8-2.9-1-2.3 1.3-.7 3H9.8l-.7-3-2.3-1.3-2.9 1-2.2-3.8 2.3-2v-2.7l-2.3-2 2.2-3.8 2.9 1L9.1 4ZM12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Z"/><circle class="a" cx="12" cy="12" r="2.6"/>',
+ back:'<path class="s" d="M15.5 4.5 8 12l7.5 7.5"/>',
+ chev:'<path class="s" d="M8.5 4.5 16 12l-7.5 7.5"/>',
+ x:'<path class="s" d="M5 5l14 14M19 5 5 19"/>',
+ tick:'<path class="s" d="m3.5 12.5 5.5 5.5L20.5 6"/>'
 };
-function icon(n,cls){return `<svg class="ico${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true">${ICONS[n]||""}</svg>`}
+function icon(n,cls){const v=ICONS[n]||""; const solid=!n.startsWith("w_"); return solid?`<svg class="ico ico2${cls?" "+cls:""}" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">${v}</svg>`:`<svg class="ico${cls?" "+cls:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`}
 
 // ---------------------------------------------------------------------------
 // Notificaciones push. En iPhone solo existen con la web añadida a la pantalla
