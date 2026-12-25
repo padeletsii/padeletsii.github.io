@@ -7899,6 +7899,39 @@ function xmCountdown(){ const hd=document.querySelector("header"); if(!hd) retur
     }catch(_){} return out; }; })();
 (function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); try{ xmCountdown(); }catch(_){} return o; }; })();
 setTimeout(()=>{ try{xmCountdown()}catch(_){} },500);
+
+/* ===== Nombres cortos: nombre + primer apellido; los Francisco, «Fran» =====
+   Solo cambia lo que se ve: los datos guardados siguen con el nombre completo. */
+const SN_COMPOUND=new Set(["josé","jose","javier","pablo","alberto","luis","maría","maria","antonio","manuel","carlos","ignacio","miguel","olivia"]);
+const SN_PART=new Set(["de","del","la","las","los","y"]);
+function shortName(full){ const raw=String(full||"").trim(); if(!raw||/^por confirmar$/i.test(raw)) return raw;
+  const w=nameCase(raw).split(/\s+/); if(w.length<3) return fran(w.join(" "));
+  let i=1, given=[w[0]];
+  if(/^mar[ií]a$/i.test(w[0])&&SN_PART.has(w[1].toLowerCase())){ while(i<w.length-1&&SN_PART.has(w[i].toLowerCase())) given.push(w[i++]); given.push(w[i++]); }
+  else if(SN_COMPOUND.has(w[1].toLowerCase())&&w.length>3){ given.push(w[1]); i=2; }
+  else if(/^francisco$/i.test(w[0])&&/^javier$/i.test(w[1])){ i=2; }
+  const sur=[]; while(i<w.length&&SN_PART.has(w[i].toLowerCase())) sur.push(w[i++]); if(i<w.length) sur.push(w[i]);
+  return fran([...given,...sur].join(" ").replace(/\s+-.*$/,"")); }
+function fran(n){ return n.replace(/^Francisco\b/,"Fran"); }
+let SN_MAP=null, SN_RE=null, SN_REV={};
+function snBuild(){ const m={}; const add=n=>{ if(!n) return; const a=String(n).trim(), sh=shortName(a); if(!a||sh===a) return; m[a]=sh; m[nameCase(a)]=sh; };
+  Object.values(db.leagues||{}).forEach(L=>(L.teams||[]).forEach(t=>{ add(t.p1); add(t.p2); if(L.sport==="Tenis") add(t.team); }));
+  (typeof PLAYER_ROSTER!=="undefined"?PLAYER_ROSTER:[]).forEach(r=>add(r.name));
+  SN_MAP=m; SN_REV={}; Object.values(db.leagues||{}).forEach(L=>{ if(L.sport==="Tenis") (L.teams||[]).forEach(t=>{ SN_REV[shortName(t.team)]=t.team; }); });
+  const keys=Object.keys(m).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  SN_RE=keys.length?new RegExp(keys.join("|"),"g"):null; }
+function snApply(root){ if(!db||!db.leagues) return; if(!SN_MAP) snBuild(); if(!SN_RE) return;
+  const tw=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION)$/.test(p.tagName)||p.isContentEditable) return NodeFilter.FILTER_REJECT; return n.nodeValue.length>4?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const list=[]; while(tw.nextNode()) list.push(tw.currentNode);
+  list.forEach(n=>{ SN_RE.lastIndex=0; if(SN_RE.test(n.nodeValue)){ SN_RE.lastIndex=0; n.nodeValue=n.nodeValue.replace(SN_RE,x=>SN_MAP[x]||x); } }); }
+// lo que se busca por el texto visible vuelve a su nombre completo
+function snFull(k,name){ const L=db.leagues&&db.leagues[k]; if(!L||!name) return name; if((L.teams||[]).some(t=>t.team===name)) return name; return SN_REV[name]||name; }
+(function(){ const _s=showTeam; showTeam=function(k,n){ return _s.call(this,k,snFull(k,n)); };
+  if(typeof openCompare2==="function"){ const _c=openCompare2; openCompare2=function(k,a,b){ return _c.call(this,k,snFull(k,a),snFull(k,b)); }; }
+  if(typeof formOf==="function"){ const _f=formOf; formOf=function(k){ const f=_f.apply(this,arguments); try{ Object.keys(f).forEach(t=>{ const sh=shortName(t); if(sh!==t&&!(sh in f)) f[sh]=f[t]; }); }catch(_){} return f; }; } })();
+(function(){ let q=0; const run=()=>{ q=0; try{ snApply(document.body); }catch(_){} };
+  new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  const _r=render; render=function(){ SN_MAP=null; const o=_r.apply(this,arguments); try{ snApply(document.body); }catch(_){} return o; }; setTimeout(run,300); })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
