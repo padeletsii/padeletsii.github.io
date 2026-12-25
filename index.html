@@ -7904,7 +7904,7 @@ setTimeout(()=>{ try{xmCountdown()}catch(_){} },500);
    Solo cambia lo que se ve: los datos guardados siguen con el nombre completo. */
 const SN_COMPOUND=new Set(["josé","jose","javier","pablo","alberto","luis","maría","maria","antonio","manuel","carlos","ignacio","miguel","olivia"]);
 const SN_PART=new Set(["de","del","la","las","los","y"]);
-function shortName(full){ const raw=String(full||"").trim(); if(!raw||/^por confirmar$/i.test(raw)) return raw;
+function shortName(full){ const raw=String(full||"").trim(); if(!raw||/^por confirmar$/i.test(raw)) return raw; if(/^francisco javier velasco$/i.test(raw)) return nameCase(raw);
   const w=nameCase(raw).split(/\s+/); if(w.length<3) return fran(w.join(" "));
   let i=1, given=[w[0]];
   if(/^mar[ií]a$/i.test(w[0])&&SN_PART.has(w[1].toLowerCase())){ while(i<w.length-1&&SN_PART.has(w[i].toLowerCase())) given.push(w[i++]); given.push(w[i++]); }
