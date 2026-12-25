@@ -3596,6 +3596,11 @@ body.xmas .pr-hero .pr-eyebrow{font-size:clamp(15px,4.9vw,26px)!important;white-
 body.xmas .pr-hero .pr-eyebrow{font-size:clamp(13px,4.3vw,24px)!important;max-width:calc(100% - 70px)}
 
 body.xmas .pr-hero .pr-eyebrow::before{display:none!important}
+
+/* «Felices fiestas» como sello: etiqueta roja inclinada */
+body.xmas .pr-hero .pr-eyebrow{display:inline-flex!important;align-items:center;gap:10px;padding:8px 14px 7px!important;background:#C81E28;color:#fff!important;border-radius:4px;transform:rotate(-3deg);transform-origin:0 50%;box-shadow:0 10px 24px -10px rgba(200,30,40,.8);font:italic 900 clamp(15px,4.6vw,22px)/1 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;letter-spacing:.02em!important;text-transform:uppercase;white-space:nowrap;max-width:none!important}
+html[data-cat]:not(.dark) body.xmas .pr-hero .pr-eyebrow{color:#fff!important}
+body.xmas .pr-hero .pr-eyebrow .xe-c{font-weight:800;font-size:.62em;letter-spacing:.16em;opacity:.85;padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -7404,7 +7409,7 @@ function xmasStats(team){
   return {pl,games,b3,maxg,maxm,top,my};
 }
 function renderXmasCard(){
-  const box=document.getElementById("homeXmas"); if(!box) return;
+  const box=document.getElementById("homeXmas"); if(!box) return; setTimeout(()=>{ const mn=document.getElementById("homeMyNext"); if(mn&&box.parentNode&&box.nextSibling!==mn) box.parentNode.insertBefore(mn,box.nextSibling); },0);
   if(!xmasOn()){ box.innerHTML=""; return; }
   const st=xmasStats(""); if(!st.pl){ box.innerHTML=""; return; }
   const key=st.pl+"|"+st.games; if(box.dataset.k===key) return; box.dataset.k=key;
@@ -7557,7 +7562,7 @@ function applyXmas(){
   // portada: texto, bola de Navidad y nieve en el suelo
   const h=document.getElementById("prHero");
   if(h&&!h.dataset.xmas){ h.dataset.xmas="1";
-    const e=h.querySelector(".pr-eyebrow"); if(e) e.textContent="Felices fiestas · CD Industriales";
+    const e=h.querySelector(".pr-eyebrow"); if(e&&!e.querySelector(".xe-c")) e.innerHTML='Felices fiestas<span class="xe-c">CD Industriales</span>';
     h.insertAdjacentHTML("beforeend",'<svg class="xm-orn" viewBox="0 0 46 110" aria-hidden="true"><line x1="23" y1="0" x2="23" y2="52" stroke="#9A9AA3" stroke-width="1.5"/><rect x="16" y="50" width="14" height="9" rx="2" fill="#C9A84A"/><circle cx="23" cy="80" r="22" fill="#CCFF00"/><path d="M3 76 Q23 66 43 76" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><path d="M5 88 Q23 98 41 88" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/><circle cx="15" cy="72" r="5" fill="#fff" opacity=".45"/></svg>'); }
   // tarjeta del resumen del año
   const hp=document.getElementById("homePanel"), fr=document.getElementById("homeFriendlies");
@@ -7578,8 +7583,8 @@ function renderMyNext(){
   const hp=document.getElementById("homePanel"); if(!hp) return;
   let box=document.getElementById("homeMyNext");
   if(!box){ box=document.createElement("div"); box.id="homeMyNext"; }
-  const hr=document.getElementById("prHero");
-  if(hr&&hr.nextSibling!==box) hp.insertBefore(box,hr.nextSibling); else if(!hr&&box.parentNode!==hp) hp.insertBefore(box,hp.firstChild);
+  const hr=document.getElementById("prHero"), xm=document.getElementById("homeXmas"), anchor=(xm&&xm.parentNode===hp)?xm:hr;
+  if(anchor&&anchor.nextSibling!==box) hp.insertBefore(box,anchor.nextSibling); else if(!anchor&&box.parentNode!==hp) hp.insertBefore(box,hp.firstChild);
   if(!playerSession||!playerSession.team){ box.innerHTML=""; box.dataset.k=""; return; }
   let ms=[]; try{ ms=localMatchesForPlayer().filter(m=>!m.played); }catch(_){}
   if(!ms.length){ box.innerHTML=""; box.dataset.k=""; return; }
