@@ -3502,6 +3502,98 @@ html[data-cat] .id-emblem .xm-hat{left:-12%!important;top:-30%!important;width:7
 .sw-ghost.g-pd .st-r::before,.sw-ghost.g-pd .st-r.in::before{background:#CCFF00!important}
 
 html:not(.dark) .xm-cd b{color:#4F6B00}
+
+/* ===== Wrapped v2: editorial, letra estrecha en cursiva, un solo color por diapositiva ===== */
+.wr{font-family:Inter,sans-serif}
+.wr.w-red,.wr.w-gold{background:#8A0E1C}
+.wr.w-dark,.wr.w-green,.wr.w-final{background:#0B0B0D}
+.wr.w-red::after,.wr.w-gold::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 100% 0%,rgba(255,255,255,.10),transparent 60%),radial-gradient(80% 50% at 0% 100%,rgba(0,0,0,.35),transparent 70%);pointer-events:none}
+.wr-stage{align-items:flex-end!important;padding:20px 26px calc(env(safe-area-inset-bottom) + 64px)!important}
+.wr-slide{gap:10px!important;position:relative;z-index:2}
+.wr .w-eb{font:italic 800 13px/1 Archivo,Inter,sans-serif!important;letter-spacing:.18em!important;display:flex;align-items:center;gap:10px}
+.wr .w-eb::before{content:"";width:22px;height:2px;background:currentColor}
+.wr.w-red .w-eb,.wr.w-gold .w-eb{color:#fff!important}
+.wr .w-big{font:italic 900 clamp(48px,15vw,86px)/.86 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 62;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em!important}
+.wr .w-big em{font-style:italic;color:#CCFF00}
+.wr.w-red .w-big em,.wr.w-gold .w-big em{color:#fff;-webkit-text-stroke:0}
+.wr .w-num{font:italic 900 clamp(170px,58vw,300px)/.78 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 62;font-stretch:62%;letter-spacing:-.03em!important;margin:4px 0 -4px}
+.wr .w-num small{font-size:.32em;vertical-align:top;margin-right:4px}
+.wr.w-dark .w-num,.wr.w-green .w-num{color:#CCFF00}
+.wr .w-sub{font:italic 800 clamp(18px,5vw,24px)/1.15 Archivo,Inter,sans-serif;letter-spacing:-.01em}
+.wr .w-sub b{color:#CCFF00}.wr.w-red .w-sub b,.wr.w-gold .w-sub b{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.wr .w-foot{font-size:14px;line-height:1.45;opacity:.8;max-width:30ch}
+.wr .w-score{font:italic 900 clamp(40px,12vw,64px)/1 Archivo,Inter,sans-serif;font-variation-settings:"wdth" 62;letter-spacing:.02em;color:#CCFF00}
+.wr.w-red .w-score,.wr.w-gold .w-score{color:#fff}
+.wr .w-icon{width:56px!important;height:56px!important;color:#CCFF00}
+.wr.w-red .w-icon,.wr.w-gold .w-icon{color:#fff}
+.wr .w-icon i.ico5{width:56px;height:56px}
+.wr .w-icon i.ico5::after{background:currentColor}
+.wr.w-red .w-icon i.ico5::after{background:#CCFF00}
+/* marca de agua gigante, cortada por abajo */
+.w-wm{position:absolute;left:-4%;right:-4%;bottom:-.2em;z-index:1;pointer-events:none;font:italic 900 52vw/.8 Archivo,Impact,sans-serif;font-variation-settings:"wdth" 62;font-stretch:62%;letter-spacing:-.03em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10)}
+.wr.w-dark .w-wm,.wr.w-green .w-wm,.wr.w-final .w-wm{-webkit-text-stroke-color:rgba(204,255,0,.16)}
+@media (min-width:600px){.w-wm{font-size:300px}}
+/* barras arriba: finas y rectas */
+.wr-bars i{height:2px!important;border-radius:0!important}
+/* tarjeta final */
+.wr .w-card{background:#8A0E1C!important;border-radius:22px!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)!important}
+.wr .w-card .w-team{font:italic 900 46px/.9 Archivo,Inter,sans-serif;font-variation-settings:"wdth" 62;text-transform:uppercase;display:block;margin:6px 0 2px}
+.wr .w-card .w-arch{font:italic 800 16px Archivo,Inter,sans-serif;color:#CCFF00}
+.wr .w-card .w-g b{font:italic 900 30px/1 Archivo,Inter,sans-serif;font-variation-settings:"wdth" 70}
+.wr .w-ring b{font:italic 900 46px/1 Archivo,Inter,sans-serif!important}
+.wr .w-duo b{font:italic 900 32px/1 Archivo,Inter,sans-serif;font-variation-settings:"wdth" 62;text-transform:uppercase}
+
+/* ===== «Felices fiestas · CD Industriales» grande ===== */
+body.xmas .pr-hero .pr-eyebrow{font:italic 900 clamp(20px,6vw,30px)/1 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;font-stretch:70%;letter-spacing:.01em!important;text-transform:uppercase;gap:12px}
+body.xmas .pr-hero .pr-eyebrow::before{width:28px;height:3px}
+
+/* ===== Luces de Navidad v2 ===== */
+.xm-lights{height:34px!important;top:calc(100% - 4px)!important}
+.xm-lights svg{height:34px!important;overflow:visible}
+.xm-lights circle{animation:none!important;filter:none!important}
+.xm-lights .bb{transform-box:fill-box;transform-origin:50% 0}
+.xm-lights .bb .gl{opacity:.55;animation:xmGlow 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.xm-lights .bb .bd{animation:xmBulb 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes xmGlow{0%,100%{opacity:.18}50%{opacity:.7}}
+@keyframes xmBulb{0%,100%{filter:brightness(.62) saturate(.8)}50%{filter:brightness(1.15) saturate(1.1)}}
+.xm-lights.xm-burst .bb .gl,.xm-lights.xm-burst .bb .bd{animation:xmBurst2 .18s steps(2) 9!important}
+@keyframes xmBurst2{0%{opacity:.1}100%{opacity:1}}
+
+.wr .w-big,.wr .w-duo b,.wr .w-card .w-team{text-transform:none!important;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none}
+.wr .w-wm{font-size:78vw!important;bottom:-.16em}
+.wr .w-wm.n1{font-size:150vw!important}
+.wr .w-wm.n2{font-size:110vw!important}
+@media (min-width:600px){.wr .w-wm,.wr .w-wm.n1,.wr .w-wm.n2{font-size:420px!important}}
+
+/* Resumen del año en Inicio, mismo estilo que el wrapped */
+.xm-wr.xw2{background:#8A0E1C!important;border-radius:24px!important;padding:22px 20px 20px!important;box-shadow:0 30px 60px -30px rgba(138,14,28,.7)!important;isolation:isolate}
+.xm-wr.xw2::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 100% 0%,rgba(255,255,255,.12),transparent 60%);z-index:-1}
+.xm-wr.xw2 .xm-star{display:none}
+.xw-wm{position:absolute;right:-6%;bottom:-.2em;z-index:-1;font:italic 900 190px/.8 Archivo,Impact,sans-serif;font-variation-settings:"wdth" 62;font-stretch:62%;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14);pointer-events:none}
+.xm-wr.xw2 .eb{font:italic 800 12px/1 Archivo,Inter,sans-serif!important;letter-spacing:.18em;display:flex;align-items:center;gap:10px;opacity:1}
+.xm-wr.xw2 .eb::before{content:"";width:22px;height:2px;background:currentColor}
+.xm-wr.xw2 h3{font:italic 900 52px/.86 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 62;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em!important;margin:12px 0 16px!important}
+.xm-wr.xw2 h3 em{font-style:italic;color:#CCFF00}
+.xm-wr.xw2 .c{background:none!important;border-radius:0!important;padding:0!important}
+.xw-hero{display:flex;align-items:baseline;gap:10px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px!important}
+.xw-hero b{font:italic 900 96px/.82 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 62;font-stretch:62%;letter-spacing:-.02em!important;color:#fff}
+.xw-hero span{font:italic 800 16px/1.1 Archivo,Inter,sans-serif!important;opacity:1!important;margin:0!important}
+.xw-row{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.xw-row .c{padding:12px 8px 0 0!important}
+.xw-row .c+.c{border-left:1px solid rgba(255,255,255,.18);padding-left:12px!important}
+.xw-row b{font:italic 900 34px/.9 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 62;letter-spacing:-.01em!important}
+.xw-row span{font-size:11.5px!important;opacity:.8!important;margin-top:4px!important;display:block}
+.xw-note{font-size:13px;line-height:1.45;opacity:.85;margin:14px 0 16px;max-width:34ch}
+.xw-note b{font-weight:800}
+.xm-wr.xw2 .xm-btn{font:italic 900 15px/1 Archivo,Inter,sans-serif!important;background:#CCFF00!important;color:#0B0B0D!important;border-radius:999px!important;padding:13px 20px!important;border:0!important}
+/* eyebrow en una línea */
+body.xmas .pr-hero .pr-eyebrow{font-size:clamp(15px,4.9vw,26px)!important;white-space:nowrap}
+/* luces más finas */
+.xm-lights{height:26px!important}.xm-lights svg{height:26px!important}
+/* marca de agua: 4 cifras caben en el ancho */
+.wr .w-wm{font-size:62vw!important;left:0;right:0}
+
+body.xmas .pr-hero .pr-eyebrow{font-size:clamp(13px,4.3vw,24px)!important;max-width:calc(100% - 70px)}
 </style>
 </head>
 <body>
@@ -7314,10 +7406,11 @@ function renderXmasCard(){
   if(!xmasOn()){ box.innerHTML=""; return; }
   const st=xmasStats(""); if(!st.pl){ box.innerHTML=""; return; }
   const key=st.pl+"|"+st.games; if(box.dataset.k===key) return; box.dataset.k=key;
-  box.innerHTML=`<section class="xm-wr"><span class="xm-star" aria-hidden="true">★</span><div class="eb">Resumen del año</div><h3>La liga en <em>${xmasYear()}</em></h3>
-   <div class="g"><div class="c"><b>${st.pl}</b><span>partidos jugados</span></div><div class="c"><b>${st.games.toLocaleString("es-ES")}</b><span>juegos disputados</span></div>
-   <div class="c"><b>${st.b3}</b><span>partidos a 3 sets</span></div><div class="c"><b>${st.top[1]}</b><span>victorias de ${esc(st.top[0])}, el que más</span></div>
-   <div class="c w"><b>${st.maxg} juegos</b><span>el partido más largo: ${esc(st.maxm)}</span></div></div>
+  const y=xmasYear();
+  box.innerHTML=`<section class="xm-wr xw2"><div class="xw-wm" aria-hidden="true">${y}</div><div class="eb">Resumen del año</div><h3>La liga<br>en <em>${y}</em></h3>
+   <div class="xw-hero c"><b>${st.pl}</b><span>partidos jugados</span></div>
+   <div class="xw-row"><div class="c"><b>${st.games.toLocaleString("es-ES")}</b><span>juegos</span></div><div class="c"><b>${st.b3}</b><span>a tres sets</span></div><div class="c"><b>${st.maxg}</b><span>juegos, el más largo</span></div></div>
+   <p class="xw-note"><b>${esc(st.top[0])}</b> es quien más ha ganado: ${st.top[1]} victorias. El partido más largo fue ${esc(st.maxm)}.</p>
    <button class="xm-btn" onclick="openWrapped()">Ver mi wrapped <span aria-hidden="true">→</span></button></section>`;
 }
 /* ===== Wrapped personal: tu año en la liga, por pantallas ===== */
@@ -7368,21 +7461,22 @@ const WR_ICONS={
   clock:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="32" cy="34" r="22"/><path d="M32 22v12l8 6M26 6h12"/></svg>',
   star:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M32 6l7.6 16.4L58 24.6 44.6 37l3.6 18L32 46l-16.2 9 3.6-18L6 24.6l18.4-2.2z"/></svg>'
 };
+function wrIc(n){ const M={racket:'racket',flame:'flame',trophy:'trophy',swords:'users',clock:'clock',star:'spark'}; return typeof icon==='function'?icon(M[n]||n):''; }
 function wrappedSlides(d){
   const S=[]; const y=xmasYear(); const L=esc(d.lname||"la liga");
-  S.push({bg:"w-red",h:`<div class="w-eb">Wrapped ${y}</div><div class="w-big w-in">Tu año<br>en <em>${L}</em></div><div class="w-sub w-in2">${esc(d.team)}</div><div class="w-icon w-spin">${WR_ICONS.racket}</div><div class="w-hint">Toca para seguir</div>`});
+  S.push({bg:"w-red",h:`<div class="w-eb">Wrapped ${y}</div><div class="w-big w-in">Tu año<br>en <em>${L}</em></div><div class="w-sub w-in2">${esc(d.team)}</div><div class="w-icon w-spin">${wrIc('racket')}</div><div class="w-hint">Toca para seguir</div>`});
   if(!d.pj){ S.push({bg:"w-green",h:`<div class="w-big w-in">Este año no ha habido partidos</div><div class="w-sub w-in2">Pero la pista sigue ahí. En 2027 te queremos ver.</div>`}); return S; }
   S.push({bg:"w-dark",h:`<div class="w-eb">Empezamos fuerte</div><div class="w-sub w-in">Has jugado</div><div class="w-num w-count" data-to="${d.pj}">0</div><div class="w-sub w-in2">partidos de liga</div><div class="w-foot w-in3">Unas <b>${d.pj}</b> horas en pista · <b>${d.gw+d.gl}</b> juegos${d.topMonth?` · tu mes con más pádel: <b>${d.topMonth}</b>`:""}</div>`});
   const C=2*Math.PI*70;
   S.push({bg:"w-green",h:`<div class="w-eb">Victorias</div><div class="w-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" class="tr"/><circle cx="80" cy="80" r="70" class="pr" style="stroke-dasharray:${C};--off:${C*(1-d.pct/100)};--c:${C}"/></svg><div><b class="w-count" data-to="${d.pct}" data-suf="%">0%</b><small>ganados</small></div></div><div class="w-sub w-in2"><b>${d.pg}</b> victorias y <b>${d.pj-d.pg}</b> derrota${d.pj-d.pg===1?"":"s"}</div>${d.wo?`<div class="w-foot w-in3">${d.wo} por W.O.</div>`:""}`});
   const tot=Math.max(1,d.gw+d.gl);
   S.push({bg:"w-dark",h:`<div class="w-eb">Sets y juegos</div><div class="w-bars"><div class="w-bar"><span>Sets</span><i style="--w:${d.sw/Math.max(1,d.sw+d.sl)*100}%"><b>${d.sw}</b></i><em>${d.sl}</em></div><div class="w-bar"><span>Juegos</span><i style="--w:${d.gw/tot*100}%"><b>${d.gw}</b></i><em>${d.gl}</em></div></div><div class="w-foot w-in3">${d.bagel?`Y ojo: <b>${d.bagel}</b> set${d.bagel>1?"s":""} ganado${d.bagel>1?"s":""} 6-0. Rosco.`:`Diferencia de juegos: <b>${d.gw-d.gl>0?"+":""}${d.gw-d.gl}</b>`}</div>`});
-  if(d.bestWin) S.push({bg:"w-red",h:`<div class="w-eb">Tu mejor partido</div><div class="w-icon">${WR_ICONS.trophy}</div><div class="w-sub w-in">Contra</div><div class="w-big w-in2">${esc(d.bestWin.opp)}</div><div class="w-score w-in3">${esc(d.bestWin.score)}</div><div class="w-foot w-in3">Jornada ${d.bestWin.round}. Un recital.</div>`});
-  if(d.epic&&(!d.bestWin||d.epic.opp!==d.bestWin.opp)) S.push({bg:"w-dark",h:`<div class="w-eb">El más largo</div><div class="w-icon">${WR_ICONS.clock}</div><div class="w-num w-count" data-to="${d.epic.games}">0</div><div class="w-sub w-in2">juegos contra <b>${esc(d.epic.opp)}</b></div><div class="w-score w-in3">${esc(d.epic.score)}</div><div class="w-foot w-in3">${d.epic.win?"Y encima lo ganaste.":"Se escapó, pero qué partido."}</div>`});
-  if(d.best>=2||d.comeback) S.push({bg:"w-gold",h:`<div class="w-eb">Racha</div><div class="w-icon w-pulse">${WR_ICONS.flame}</div><div class="w-num w-count" data-to="${d.best}">0</div><div class="w-sub w-in2">victorias seguidas como mejor racha</div>${d.comeback?`<div class="w-foot w-in3"><b>${d.comeback}</b> remontada${d.comeback>1?"s":""} después de perder el primer set</div>`:""}`});
-  if(d.victim||d.nemesis) S.push({bg:"w-dark",h:`<div class="w-eb">Tus rivales</div><div class="w-icon">${WR_ICONS.swords}</div><div class="w-duo">${d.victim?`<div class="w-in"><small>Tu víctima favorita</small><b>${esc(d.victim[0])}</b><span>${d.victim[1].gd>0?"+":""}${d.victim[1].gd} en juegos</span></div>`:""}${d.nemesis?`<div class="w-in2"><small>Tu bestia negra</small><b>${esc(d.nemesis[0])}</b><span>${d.nemesis[1].gd>0?"+":""}${d.nemesis[1].gd} en juegos</span></div>`:""}</div>`});
+  if(d.bestWin) S.push({bg:"w-red",h:`<div class="w-eb">Tu mejor partido</div><div class="w-icon">${wrIc('trophy')}</div><div class="w-sub w-in">Contra</div><div class="w-big w-in2">${esc(d.bestWin.opp)}</div><div class="w-score w-in3">${esc(d.bestWin.score)}</div><div class="w-foot w-in3">Jornada ${d.bestWin.round}. Un recital.</div>`});
+  if(d.epic&&(!d.bestWin||d.epic.opp!==d.bestWin.opp)) S.push({bg:"w-dark",h:`<div class="w-eb">El más largo</div><div class="w-icon">${wrIc('clock')}</div><div class="w-num w-count" data-to="${d.epic.games}">0</div><div class="w-sub w-in2">juegos contra <b>${esc(d.epic.opp)}</b></div><div class="w-score w-in3">${esc(d.epic.score)}</div><div class="w-foot w-in3">${d.epic.win?"Y encima lo ganaste.":"Se escapó, pero qué partido."}</div>`});
+  if(d.best>=2||d.comeback) S.push({bg:"w-gold",h:`<div class="w-eb">Racha</div><div class="w-icon w-pulse">${wrIc('flame')}</div><div class="w-num w-count" data-to="${d.best}">0</div><div class="w-sub w-in2">victorias seguidas como mejor racha</div>${d.comeback?`<div class="w-foot w-in3"><b>${d.comeback}</b> remontada${d.comeback>1?"s":""} después de perder el primer set</div>`:""}`});
+  if(d.victim||d.nemesis) S.push({bg:"w-dark",h:`<div class="w-eb">Tus rivales</div><div class="w-icon">${wrIc('swords')}</div><div class="w-duo">${d.victim?`<div class="w-in"><small>Tu víctima favorita</small><b>${esc(d.victim[0])}</b><span>${d.victim[1].gd>0?"+":""}${d.victim[1].gd} en juegos</span></div>`:""}${d.nemesis?`<div class="w-in2"><small>Tu bestia negra</small><b>${esc(d.nemesis[0])}</b><span>${d.nemesis[1].gd>0?"+":""}${d.nemesis[1].gd} en juegos</span></div>`:""}</div>`});
   if(d.pos) S.push({bg:"w-green",h:`<div class="w-eb">Clasificación</div><div class="w-sub w-in">Cierras ${y}</div><div class="w-num"><small>nº</small><span class="w-count" data-to="${d.pos}">0</span></div><div class="w-sub w-in2">de ${d.of} en ${L}</div><div class="w-foot w-in3"><b>${d.pts}</b> puntos${d.pos<=3?" · en el podio":d.pos<=8?" · zona alta":""}</div>`});
-  S.push({bg:"w-red",h:`<div class="w-eb">Tu perfil de jugador</div><div class="w-icon w-spin">${WR_ICONS.star}</div><div class="w-big w-in">${d.arch.n}</div><div class="w-sub w-in2">${esc(d.arch.t)}</div>`});
+  S.push({bg:"w-red",h:`<div class="w-eb">Tu perfil de jugador</div><div class="w-icon w-spin">${wrIc('star')}</div><div class="w-big w-in">${d.arch.n}</div><div class="w-sub w-in2">${esc(d.arch.t)}</div>`});
   S.push({bg:"w-final",final:true,h:`<div class="w-card w-in"><div class="w-eb">Wrapped ${y} · Liga Pádel ETSII</div><b class="w-team">${esc(d.team)}</b><span class="w-arch">${d.arch.n}</span>
    <div class="w-g"><div><b>${d.pj}</b><small>partidos</small></div><div><b>${d.pct}%</b><small>victorias</small></div><div><b>${d.sw}-${d.sl}</b><small>sets</small></div><div><b>${d.best}</b><small>mejor racha</small></div>${d.pos?`<div><b>${d.pos}º</b><small>de ${d.of}</small></div>`:""}<div><b>${d.gw}</b><small>juegos ganados</small></div></div></div>
    <div class="w-acts"><button class="w-share" onclick="event.stopPropagation();shareWrapped()">Compartir</button><button class="w-again" onclick="event.stopPropagation();wrGo(0)">Ver otra vez</button></div>`});
@@ -7409,7 +7503,8 @@ function wrGo(i){
   WR.i=i; clearTimeout(WR.t); const sl=WR.S[i];
   WR.o.className="wr "+sl.bg;
   WR.o.querySelectorAll(".wr-bars i").forEach((b,k)=>{ b.className=k<i?"done":k===i?"on":""; });
-  const st=WR.o.querySelector(".wr-stage"); st.innerHTML=`<div class="wr-slide">${sl.h}</div>`;
+  const st=WR.o.querySelector(".wr-stage"); const wm=sl.wm||(()=>{ const n=st&&sl.h.match(/data-to="(\d+)"/); return n?n[1]:String(xmasYear()); })(); st.innerHTML=`<div class="w-wm n${String(wm).length}" aria-hidden="true">${wm}</div><div class="wr-slide">${sl.h}</div>`;
+  st.querySelectorAll(".w-big,.w-duo b,.w-team").forEach(el=>{ let fs=parseFloat(getComputedStyle(el).fontSize), g=0; while(el.scrollWidth>el.clientWidth+1&&fs>18&&g++<40){ fs-=2; el.style.setProperty("font-size",fs+"px","important"); } const words=el.textContent.split(/\s+/); });
   st.querySelectorAll(".w-count").forEach(el=>{ const to=+el.dataset.to, suf=el.dataset.suf||""; const t0=performance.now(), dur=1100;
     (function f(t){ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e)+suf; if(p<1&&WR) requestAnimationFrame(f); })(t0); });
   if(!sl.final) WR.t=setTimeout(()=>wrGo(WR.i+1),6500);
@@ -7450,9 +7545,13 @@ function applyXmas(){
     em.insertAdjacentHTML("beforeend",'<svg class="xm-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40 C9 22 22 8 40 7 C50 6 56 12 58 20 C52 16 46 17 43 24 C40 31 40 36 40 40Z" fill="#D9232D"/><path d="M14 38 C16 26 24 15 36 12" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="36" width="42" height="11" rx="5.5" fill="#F4F4F4"/><circle cx="58" cy="22" r="6" fill="#F4F4F4"/></svg>'); }
   // guirnalda colgando de la cabecera
   const hd=document.querySelector("header");
-  if(hd&&!hd.querySelector(".xm-lights")){ const cols=["#CCFF00","#FF4D4D","#FFFFFF","#FFC83D","#4DA3FF"]; let c="";
-    for(let i=0;i<16;i++){ const x=12+i*25, y=14+((i%2)?5:0)+Math.sin(i*.9)*2; c+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="4" fill="${cols[i%5]}" style="animation-delay:${(i%5)*.3}s;color:${cols[i%5]}"/>`; }
-    hd.insertAdjacentHTML("beforeend",`<div class="xm-lights" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 4 Q 50 22 100 8 T 200 8 T 300 8 T 400 4" stroke="#2c4a1f" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>${c}</svg></div>`); }
+  if(hd&&!hd.querySelector(".xm-lights")){ const cols=["#CCFF00","#FF3B3B","#FFE9B0","#FFB020","#5AA9FF"];
+    // cable con caídas entre ganchos y bombillas colgando a lo largo de la curva
+    const W=400, seg=6, sw=W/seg, sag=7; let d=`M0 2`; const pts=[];
+    for(let k=0;k<seg;k++){ const x0=k*sw, x1=x0+sw; d+=` Q ${x0+sw/2} ${2+sag*2} ${x1} 2`; for(let j=1;j<=3;j++){ const t=j/4, x=x0+sw*t, y=2+2*sag*2*t*(1-t)*1; pts.push([x,y,(1-2*t)]); } }
+    let c=""; pts.forEach(([x,y,sl],i)=>{ const col=cols[i%5], rot=(sl*14).toFixed(1);
+      c+=`<g class="bb" style="--d:${((i*0.37)%2.4).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(.78)"><circle class="gl" cx="0" cy="9" r="9" fill="${col}" opacity=".5" style="filter:blur(3px)"/><rect x="-1.6" y="0" width="3.2" height="3.4" rx=".8" fill="#2a2a2e"/><path class="bd" d="M0 2.8 C3.4 2.8 3.9 7 3.2 9.6 C2.6 12 1.3 13.4 0 13.4 C-1.3 13.4 -2.6 12 -3.2 9.6 C-3.9 7 -3.4 2.8 0 2.8Z" fill="${col}"/><ellipse cx="-1.1" cy="6.6" rx=".7" ry="1.6" fill="#fff" opacity=".55"/></g>`; });
+    hd.insertAdjacentHTML("beforeend",`<div class="xm-lights" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="${d}" stroke="#1c1c20" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/>${c}</svg></div>`); }
   // portada: texto, bola de Navidad y nieve en el suelo
   const h=document.getElementById("prHero");
   if(h&&!h.dataset.xmas){ h.dataset.xmas="1";
