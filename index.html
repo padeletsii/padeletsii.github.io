@@ -3611,18 +3611,44 @@ body.xmas .pr-hero .pr-eyebrow .xe-c{font-weight:800;font-size:.62em;letter-spac
   .xm-cd small{font-size:11px!important}
 }
 
-/* Pie en el ordenador: todo más grande */
+
+/* Pie en el ordenador: índice editorial a todo el ancho */
+footer .ft-tools .ft-wa{display:none}
 @media (min-width:900px){
-  html[data-cat] body .whatsapp-banner.wa-mini a{font-size:20px!important;padding:16px 30px!important;gap:12px!important}
-  html[data-cat] body .whatsapp-banner.wa-mini a svg{width:26px!important;height:26px!important}
-  html[data-cat] body.pr footer .ft-tools{gap:12px!important;padding:0 24px!important;margin-top:26px!important}
-  html[data-cat] body.pr footer .ft-tools .ft-btn{font-size:19px!important;padding:14px 22px!important;gap:10px!important}
-  html[data-cat] body.pr footer .ft-tools .ft-theme{margin-top:10px!important;padding:5px!important}
-  html[data-cat] body.pr footer .ft-tools .ft-theme button{font-size:19px!important;padding:12px 22px!important;gap:10px!important}
-  footer i.ico5.fi,.wa-mini i.ico5.fi{width:24px!important;height:24px!important;vertical-align:-5px!important}
-  footer .ft-btn svg,footer .ft-theme svg{width:22px!important;height:22px!important}
-  footer .ft-big .fk{font-size:18px!important;letter-spacing:.26em!important;padding:0 32px 14px!important;gap:20px!important}
-  footer .ft-big{margin-top:56px!important}
+  html[data-cat] body .whatsapp-banner.wa-mini{display:none!important}
+  html[data-cat] body.pr footer .ft-tools{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;width:100vw!important;max-width:none!important;padding:0!important;margin:40px 0 0 calc(50% - 50vw)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  footer .ft-tools::after{display:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn{all:unset;box-sizing:border-box;position:relative;display:flex!important;flex-direction:column;justify-content:space-between;gap:34px!important;min-height:150px;padding:22px 28px 24px!important;cursor:pointer;color:var(--text);border-left:1px solid var(--line);font:italic 900 clamp(26px,2.5vw,40px)/.95 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;letter-spacing:-.01em;text-transform:uppercase;transition:background .2s,color .2s}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:first-child{border-left:0}
+  html[data-cat] body.pr footer .ft-tools .ft-btn::before{content:attr(data-n);font:800 12px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--muted);font-style:normal}
+  html[data-cat] body.pr footer .ft-tools .ft-btn::after{content:"↗";position:absolute;right:26px;top:18px;font:400 26px/1 Inter,sans-serif;font-style:normal;color:var(--hl,#CCFF00);transition:transform .2s}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:hover{background:var(--hl,#CCFF00);color:#0B0B0D}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:hover::before{color:#0B0B0D}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:hover::after{color:#0B0B0D;transform:translate(3px,-3px)}
+  html[data-cat] body.pr footer .ft-tools .ft-btn svg,html[data-cat] body.pr footer .ft-tools .ft-btn i.ico5{display:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme{grid-column:1/-1;justify-self:end;display:flex!important;gap:22px!important;margin:0!important;padding:16px 28px!important;background:none!important;border:0!important;box-shadow:none!important;order:9}
+  html[data-cat] body.pr footer .ft-tools .ft-theme::before{content:"Tema";font:800 12px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button{all:unset;cursor:pointer;font:italic 800 16px/1 Archivo,Inter,sans-serif!important;color:var(--muted);padding:4px 0!important;border-bottom:2px solid transparent}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button svg,html[data-cat] body.pr footer .ft-tools .ft-theme button i{display:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button.on,html[data-cat] body.pr footer .ft-tools .ft-theme button[aria-pressed="true"],html[data-cat] body.pr footer .ft-tools .ft-theme button.active{color:var(--text)!important;border-bottom-color:var(--hl,#CCFF00);background:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button:hover{color:var(--text)}
+  footer .ft-tools .ft-wa{display:flex!important}
+  footer .ft-big{margin-top:18px!important}
+  footer .ft-big .fk{font-size:13px!important;padding:0 28px 12px!important}
+}
+
+@media (min-width:900px){
+  html[data-cat] body.pr footer .ft-tools .ft-btn,html[data-cat] body.pr footer .ft-tools .ft-btn.ft-cfg{border-radius:0!important;background:transparent!important;border:0!important;border-left:1px solid var(--line)!important;box-shadow:none!important;text-align:left!important;align-items:flex-start!important;justify-content:space-between!important;margin:0!important;width:auto!important;height:auto!important;min-height:160px!important;padding:22px 28px 26px!important;color:var(--text)!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:first-child{border-left:0!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:hover{background:var(--hl,#CCFF00)!important;color:#0B0B0D!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme{border-top:1px solid var(--line)!important;width:100%!important;justify-content:flex-end!important;box-sizing:border-box;border-radius:0!important}
+}
+
+@media (min-width:900px){
+  html[data-cat]:not(.dark) body.pr footer .ft-tools .ft-btn::after{color:#4F6B00}
+  html[data-cat]:not(.dark) body.pr footer .ft-tools .ft-theme button.on{border-bottom-color:#4F6B00!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:hover::after{color:#0B0B0D!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn{transform:none!important;top:0!important}
 }
 </style>
 </head>
@@ -8082,6 +8108,12 @@ function xmCdPlace(){ const hd=document.querySelector("header"), cd=hd&&hd.query
   if(gap<w+48){ cd.style.visibility="hidden"; return; }
   cd.style.visibility=""; cd.style.left=(L-hr.left+gap/2)+"px"; }
 (function(){ addEventListener("resize",()=>setTimeout(xmCdPlace,60)); setInterval(()=>{ if(innerWidth>=900) xmCdPlace(); },1500); setTimeout(xmCdPlace,300); setTimeout(xmCdPlace,1500); })();
+
+/* Pie en el ordenador: añade WhatsApp como primera columna y numera */
+(function(){ function ftIdx(){ const t=document.querySelector("footer .ft-tools"); if(!t) return;
+  if(!t.querySelector(".ft-wa")){ const w=document.querySelector(".wa-mini a"); if(w){ const a=document.createElement("a"); a.className="ft-btn ft-wa"; a.href=w.href; a.target="_blank"; a.rel="noopener"; a.textContent="Grupo de WhatsApp"; t.insertBefore(a,t.firstChild); } }
+  [...t.querySelectorAll(".ft-btn")].forEach((b,i)=>{ b.dataset.n=String(i+1).padStart(2,"0"); if(!b.classList.contains("ft-wa")){ const tn=[...b.childNodes].filter(n=>n.nodeType===3); tn.forEach(n=>{ n.textContent=n.textContent.replace(/ⓘ\s*/,"").replace(/^\s+/,""); }); } }); }
+  ftIdx(); setTimeout(ftIdx,800); setTimeout(ftIdx,2500); })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
