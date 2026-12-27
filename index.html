@@ -3601,6 +3601,15 @@ body.xmas .pr-hero .pr-eyebrow::before{display:none!important}
 body.xmas .pr-hero .pr-eyebrow{display:inline-flex!important;align-items:center;gap:10px;padding:8px 14px 7px!important;background:#C81E28;color:#fff!important;border-radius:4px;transform:rotate(-3deg);transform-origin:0 50%;box-shadow:0 10px 24px -10px rgba(200,30,40,.8);font:italic 900 clamp(15px,4.6vw,22px)/1 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;letter-spacing:.02em!important;text-transform:uppercase;white-space:nowrap;max-width:none!important}
 html[data-cat]:not(.dark) body.xmas .pr-hero .pr-eyebrow{color:#fff!important}
 body.xmas .pr-hero .pr-eyebrow .xe-c{font-weight:800;font-size:.62em;letter-spacing:.16em;opacity:.85;padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
+
+.xm-lights{overflow:hidden}
+.xm-lights svg{display:block;width:auto!important;height:26px!important}
+/* Ordenador: cuenta atrás en el hueco central de la cabecera, en una línea */
+@media (min-width:900px){
+  .xm-cd{right:auto!important;left:50%;transform:translate(-50%,-50%)!important;flex-direction:row!important;align-items:baseline!important;gap:10px!important}
+  .xm-cd b{font-size:24px!important}
+  .xm-cd small{font-size:11px!important}
+}
 </style>
 </head>
 <body>
@@ -7552,13 +7561,7 @@ function applyXmas(){
     em.insertAdjacentHTML("beforeend",'<svg class="xm-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40 C9 22 22 8 40 7 C50 6 56 12 58 20 C52 16 46 17 43 24 C40 31 40 36 40 40Z" fill="#D9232D"/><path d="M14 38 C16 26 24 15 36 12" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="36" width="42" height="11" rx="5.5" fill="#F4F4F4"/><circle cx="58" cy="22" r="6" fill="#F4F4F4"/></svg>'); }
   // guirnalda colgando de la cabecera
   const hd=document.querySelector("header");
-  if(hd&&!hd.querySelector(".xm-lights")){ const cols=["#CCFF00","#FF3B3B","#FFE9B0","#FFB020","#5AA9FF"];
-    // cable con caídas entre ganchos y bombillas colgando a lo largo de la curva
-    const W=400, seg=6, sw=W/seg, sag=7; let d=`M0 2`; const pts=[];
-    for(let k=0;k<seg;k++){ const x0=k*sw, x1=x0+sw; d+=` Q ${x0+sw/2} ${2+sag*2} ${x1} 2`; for(let j=1;j<=3;j++){ const t=j/4, x=x0+sw*t, y=2+2*sag*2*t*(1-t)*1; pts.push([x,y,(1-2*t)]); } }
-    let c=""; pts.forEach(([x,y,sl],i)=>{ const col=cols[i%5], rot=(sl*14).toFixed(1);
-      c+=`<g class="bb" style="--d:${((i*0.37)%2.4).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(.78)"><circle class="gl" cx="0" cy="9" r="9" fill="${col}" opacity=".5" style="filter:blur(3px)"/><rect x="-1.6" y="0" width="3.2" height="3.4" rx=".8" fill="#2a2a2e"/><path class="bd" d="M0 2.8 C3.4 2.8 3.9 7 3.2 9.6 C2.6 12 1.3 13.4 0 13.4 C-1.3 13.4 -2.6 12 -3.2 9.6 C-3.9 7 -3.4 2.8 0 2.8Z" fill="${col}"/><ellipse cx="-1.1" cy="6.6" rx=".7" ry="1.6" fill="#fff" opacity=".55"/></g>`; });
-    hd.insertAdjacentHTML("beforeend",`<div class="xm-lights" aria-hidden="true"><svg viewBox="0 0 400 26" preserveAspectRatio="none"><path d="${d}" stroke="#1c1c20" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/>${c}</svg></div>`); }
+  if(hd&&!hd.querySelector(".xm-lights")) xmLights(hd);
   // portada: texto, bola de Navidad y nieve en el suelo
   const h=document.getElementById("prHero");
   if(h&&!h.dataset.xmas){ h.dataset.xmas="1";
@@ -8038,6 +8041,33 @@ function snFull(k,name){ const L=db.leagues&&db.leagues[k]; if(!L||!name) return
 (function(){ let q=0; const run=()=>{ q=0; try{ snApply(document.body); }catch(_){} };
   new MutationObserver(()=>{ if(!q) q=requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true,characterData:true});
   const _r=render; render=function(){ SN_MAP=null; const o=_r.apply(this,arguments); try{ snApply(document.body); }catch(_){} return o; }; setTimeout(run,300); })();
+
+/* Luces de Navidad: tantas bombillas como quepan, sin estirarse */
+function xmLights(hd){
+  hd=hd||document.querySelector("header"); if(!hd) return;
+  const W=Math.max(320,Math.round(hd.getBoundingClientRect().width||innerWidth));
+  let box=hd.querySelector(".xm-lights"); if(box&&+box.dataset.w===W) return;
+  const cols=["#CCFF00","#FF3B3B","#FFE9B0","#FFB020","#5AA9FF"];
+  const seg=Math.max(4,Math.round(W/68)), sw=W/seg, sag=7; let d="M0 2"; const pts=[];
+  for(let k=0;k<seg;k++){ const x0=k*sw; d+=` Q ${(x0+sw/2).toFixed(1)} ${2+sag*2} ${(x0+sw).toFixed(1)} 2`;
+    for(let j=1;j<=3;j++){ const t=j/4; pts.push([x0+sw*t, 2+4*sag*t*(1-t), 1-2*t]); } }
+  let c=""; pts.forEach(([x,y,sl],i)=>{ const col=cols[i%5];
+    c+=`<g class="bb" style="--d:${((i*0.37)%2.4).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(sl*14).toFixed(1)}) scale(.78)"><circle class="gl" cx="0" cy="9" r="9" fill="${col}" opacity=".5" style="filter:blur(3px)"/><rect x="-1.6" y="0" width="3.2" height="3.4" rx=".8" fill="#2a2a2e"/><path class="bd" d="M0 2.8 C3.4 2.8 3.9 7 3.2 9.6 C2.6 12 1.3 13.4 0 13.4 C-1.3 13.4 -2.6 12 -3.2 9.6 C-3.9 7 -3.4 2.8 0 2.8Z" fill="${col}"/><ellipse cx="-1.1" cy="6.6" rx=".7" ry="1.6" fill="#fff" opacity=".55"/></g>`; });
+  const html=`<svg width="${W}" height="26" viewBox="0 0 ${W} 26"><path d="${d}" stroke="#1c1c20" stroke-width="1.6" fill="none"/>${c}</svg>`;
+  if(!box){ hd.insertAdjacentHTML("beforeend",`<div class="xm-lights" aria-hidden="true"></div>`); box=hd.querySelector(".xm-lights"); }
+  box.dataset.w=W; box.innerHTML=html;
+}
+(function(){ let t; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(document.querySelector("header .xm-lights")) xmLights(); },150); }); })();
+
+/* Cuenta atrás en el ordenador: en el hueco entre el logo y el menú; si no cabe, se oculta */
+function xmCdPlace(){ const hd=document.querySelector("header"), cd=hd&&hd.querySelector(".xm-cd"); if(!cd) return;
+  if(innerWidth<900){ cd.style.left=""; cd.style.visibility=""; return; }
+  const hr=hd.getBoundingClientRect(), bl=hd.querySelector(".brand-left"); if(!bl) return; const L=bl.getBoundingClientRect().right; let R=hr.right;
+  hd.querySelectorAll("nav button,.brand-right").forEach(e=>{ const q=e.getBoundingClientRect(); if(q.width&&q.left>L) R=Math.min(R,q.left); });
+  const w=cd.getBoundingClientRect().width, gap=R-L;
+  if(gap<w+48){ cd.style.visibility="hidden"; return; }
+  cd.style.visibility=""; cd.style.left=(L-hr.left+gap/2)+"px"; }
+(function(){ addEventListener("resize",()=>setTimeout(xmCdPlace,60)); setInterval(()=>{ if(innerWidth>=900) xmCdPlace(); },1500); setTimeout(xmCdPlace,300); setTimeout(xmCdPlace,1500); })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
