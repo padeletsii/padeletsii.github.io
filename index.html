@@ -3732,6 +3732,20 @@ html[data-cat] body.pr .jr-chips button.now,html[data-cat] body.pr .jr-chips but
 html[data-cat] body.pr .jr-chips button.now:not(.on){color:var(--muted)!important}
 
 html[data-cat] body #leagueTabs button{display:block!important;justify-items:center!important}
+
+/* Alineación: pie y «Más cosas» con el mismo borde y el mismo margen interior */
+@media (min-width:900px){
+  html[data-cat] body.pr footer .ft-tools{width:var(--cw,100vw)!important;margin-left:calc(var(--cl,0px) - (50vw - 50%))!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn,html[data-cat] body.pr footer .ft-tools .ft-btn.ft-cfg{justify-content:flex-start!important;gap:30px!important;padding:22px 24px 26px!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:first-child{padding-left:0!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn::after{right:24px!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme{padding-right:0!important}
+  #homeLow .mini-note{padding:22px 24px 26px!important}
+  #homeLow #homeFriendlies .mini-note{padding-left:0!important}
+  #homeLow .hl-h{padding-left:0!important}
+}
+
+@media (min-width:900px){ footer .ft-big .fk{padding-left:var(--cl,28px)!important;padding-right:var(--cl,28px)!important} }
 </style>
 </head>
 <body>
@@ -8205,6 +8219,11 @@ function xmCdPlace(){ const hd=document.querySelector("header"), cd=hd&&hd.query
   hs.style.alignSelf="start"; hs.style.position="sticky";
   const h=hs.offsetHeight; hs.style.top=(h+top+20>innerHeight? innerHeight-h-24 : top)+"px"; }
   addEventListener("resize",stick); (function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); setTimeout(stick,80); setTimeout(stick,800); return o; }; })(); setTimeout(stick,600); setTimeout(stick,2000); })();
+
+/* Pie: mismo ancho que el contenido */
+(function(){ function cw(){ const m=document.querySelector("main.wrap"); if(!m) return; const r=m.getBoundingClientRect(), pl=parseFloat(getComputedStyle(m).paddingLeft)||0;
+  document.documentElement.style.setProperty("--cw",(r.width-2*pl)+"px"); document.documentElement.style.setProperty("--cl",(r.left+pl)+"px"); }
+  addEventListener("resize",cw); setTimeout(cw,100); setTimeout(cw,1500); })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
