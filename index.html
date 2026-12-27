@@ -3691,6 +3691,47 @@ html:not(.dark) .season .rec em{color:#4F6B00!important}
 #homeLow>#homeFriendlies,#homeLow>#homeHall,#homeLow>#homeNews{margin:0!important;padding:0!important}
 html[data-cat] body #content .season .records .rec,html[data-cat] body .season .records .rec{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
 html[data-cat] body #content .season .records .rec:nth-child(even),html[data-cat] body .season .records .rec:nth-child(even){border-left:1px solid var(--line)!important}
+
+/* ===== 2 · Pestañas de liga y de sección: texto con subrayado lima ===== */
+html[data-cat] body #leagueTabs{background:none!important;border:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0!important;gap:0!important;overflow-x:auto;scrollbar-width:none}
+html[data-cat] body #leagueTabs button{flex:0 0 auto!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important;font:900 15px/1 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 80;letter-spacing:.06em!important;text-transform:uppercase;padding:14px 14px 12px!important;margin:0!important;border-bottom:3px solid transparent!important;margin-bottom:-1px!important;min-width:0!important;transform:none!important}
+html[data-cat] body #leagueTabs button.active{background:none!important;color:var(--text)!important;border-bottom-color:var(--hl,#CCFF00)!important}
+html[data-cat]:not(.dark) body #leagueTabs button.active{background:none!important;color:var(--text)!important;border-bottom-color:#4F6B00!important}
+html[data-cat] body #leagueTabs button::before,html[data-cat] body #leagueTabs button::after{display:none!important}
+html[data-cat] body #ligaSubTabs .liga-sub{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;gap:22px!important;margin:14px 0 18px!important}
+html[data-cat] body #ligaSubTabs .liga-sub button{flex:0 0 auto!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important;font:800 14px/1 Inter,sans-serif!important;padding:6px 0!important;border-bottom:2px solid transparent!important;width:auto!important}
+html[data-cat] body #ligaSubTabs .liga-sub button.active,html[data-cat] body #ligaSubTabs .liga-sub button.on{background:none!important;color:var(--text)!important;border-bottom-color:var(--hl,#CCFF00)!important}
+html[data-cat]:not(.dark) body #ligaSubTabs .liga-sub button.active,html[data-cat]:not(.dark) body #ligaSubTabs .liga-sub button.on{background:none!important;color:var(--text)!important;border-bottom-color:#4F6B00!important}
+html[data-cat] body #ligaSubTabs .liga-sub button::before,html[data-cat] body #ligaSubTabs .liga-sub button::after{display:none!important}
+/* jornadas */
+html[data-cat] body.pr .jr-chips button,html[data-cat] body .jr-chips button{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important;font-weight:800!important;padding:6px 6px!important;border-bottom:2px solid transparent!important}
+html[data-cat] body.pr .jr-chips button.on,html[data-cat] body .jr-chips button.on{color:var(--text)!important;border-bottom-color:var(--hl,#CCFF00)!important}
+html[data-cat]:not(.dark) body.pr .jr-chips button.on{border-bottom-color:#4F6B00!important}
+
+/* ===== 4 · Tarjetas de partidos planas con líneas ===== */
+html[data-cat] body .journey .match{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-top:1px solid var(--line)!important;padding:14px 4px!important;margin:0!important}
+html[data-cat] body .journey .match-status{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font:800 10.5px/1 Inter,sans-serif!important;letter-spacing:.16em!important}
+html[data-cat] body .journey .match-status.is-played{color:var(--hl,#CCFF00)!important}
+html[data-cat]:not(.dark) body .journey .match-status.is-played{color:#4F6B00!important}
+@media (min-width:900px){
+  html[data-cat] body .journey-grid{gap:0 28px!important}
+}
+
+/* ===== 1 · Títulos grandes en el ordenador ===== */
+@media (min-width:900px){
+  html[data-cat] body .hs-h{align-items:flex-end!important;margin-bottom:14px!important}
+  html[data-cat] body .hs-h>b{font:900 36px/.95 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;font-stretch:70%;text-transform:uppercase;letter-spacing:-.005em!important}
+  html[data-cat] body .hs-h>a{font-size:14px!important}
+  html[data-cat] body .panel-head h2,html[data-cat] body #panelTitle{font:900 44px/.95 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;font-stretch:70%;text-transform:uppercase;letter-spacing:-.005em!important}
+  html[data-cat] body .season-head b{font:900 30px/1 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;text-transform:uppercase}
+}
+
+html[data-cat] body #leagueTabs button{flex:1 1 0!important;text-align:center!important;width:auto!important;max-width:none!important}
+@media (min-width:900px){html[data-cat] body #leagueTabs button{flex:0 0 auto!important;padding:14px 22px 12px!important}}
+html[data-cat] body.pr .jr-chips button.now,html[data-cat] body.pr .jr-chips button.on.now,html[data-cat] body .jr-chips button.now{background:none!important;color:var(--text)!important;box-shadow:none!important}
+html[data-cat] body.pr .jr-chips button.now:not(.on){color:var(--muted)!important}
+
+html[data-cat] body #leagueTabs button{display:block!important;justify-items:center!important}
 </style>
 </head>
 <body>
@@ -8156,6 +8197,14 @@ function xmCdPlace(){ const hd=document.querySelector("header"), cd=hd&&hd.query
   if(!t.querySelector(".ft-wa")){ const w=document.querySelector(".wa-mini a"); if(w){ const a=document.createElement("a"); a.className="ft-btn ft-wa"; a.href=w.href; a.target="_blank"; a.rel="noopener"; a.textContent="Grupo de WhatsApp"; t.insertBefore(a,t.firstChild); } }
   [...t.querySelectorAll(".ft-btn")].forEach((b,i)=>{ b.dataset.n=String(i+1).padStart(2,"0"); if(!b.classList.contains("ft-wa")){ const tn=[...b.childNodes].filter(n=>n.nodeType===3); tn.forEach(n=>{ n.textContent=n.textContent.replace(/ⓘ\s*/,"").replace(/^\s+/,""); }); } }); }
   ftIdx(); setTimeout(ftIdx,800); setTimeout(ftIdx,2500); })();
+
+/* ===== 3 · Columna derecha de Inicio fija al bajar (ordenador) ===== */
+(function(){ function stick(){ const hs=document.getElementById("homeSide"); if(!hs) return;
+  if(innerWidth<900){ hs.style.top=""; hs.style.alignSelf=""; return; }
+  const hd=document.querySelector("header"), top=(hd?hd.getBoundingClientRect().height:66)+40;
+  hs.style.alignSelf="start"; hs.style.position="sticky";
+  const h=hs.offsetHeight; hs.style.top=(h+top+20>innerHeight? innerHeight-h-24 : top)+"px"; }
+  addEventListener("resize",stick); (function(){ const _r=render; render=function(){ const o=_r.apply(this,arguments); setTimeout(stick,80); setTimeout(stick,800); return o; }; })(); setTimeout(stick,600); setTimeout(stick,2000); })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
