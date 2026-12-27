@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B0B0D">
-<style>html{background-color:#0B0B0D!important}html:not(.dark){background-color:#F2F1EC!important}</style><script>try{if(!document.documentElement.getAttribute("data-cat"))document.documentElement.setAttribute("data-cat","padel");var _t=localStorage.getItem("liga_tema")||"dark";if(_t==="dark"||(_t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
+<style>html{background-color:#0B0B0D!important}html:not(.dark){background-color:#F2F1EC!important}</style><script>try{if(!document.documentElement.getAttribute("data-cat"))document.documentElement.setAttribute("data-cat","padel");var _t=localStorage.getItem("liga_tema")||"dark";if(_t!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3650,6 +3650,47 @@ footer .ft-tools .ft-wa{display:none}
   html[data-cat] body.pr footer .ft-tools .ft-btn:hover::after{color:#0B0B0D!important}
   html[data-cat] body.pr footer .ft-tools .ft-btn{transform:none!important;top:0!important}
 }
+
+/* «Más cosas» como índice, igual que el pie */
+#homeLow{margin-top:34px!important}
+#homeLow .hl-h{font:800 11px/1 Inter,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--muted)!important;margin:0 0 12px!important}
+#homeLow{counter-reset:hl}
+#homeLow .mini-note{counter-increment:hl;position:relative;display:block!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 4px 18px!important;margin:0!important}
+#homeLow #homeHall .mini-note{border-bottom:1px solid var(--line)!important}
+#homeLow .mini-note .mn-ic{display:none!important}
+#homeLow .mini-note::before{content:counter(hl,decimal-leading-zero);display:block;font:800 11px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+#homeLow .mn-t{all:unset;cursor:pointer;display:block;padding-right:56px}
+#homeLow .mn-t b{display:block;font:italic 900 34px/.92 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.01em;color:var(--text)!important}
+#homeLow .mn-t small{display:block;margin-top:6px;font-size:13px!important;color:var(--muted)!important}
+#homeLow .hh-go{position:absolute;right:4px;top:14px;all:unset;position:absolute;right:6px;top:14px;cursor:pointer;font-size:0!important;width:30px;height:30px}
+#homeLow .hh-go::after,#homeLow #homeFriendlies .mini-note::after{content:"↗";position:absolute;right:6px;top:12px;font:400 26px/1 Inter,sans-serif;color:var(--hl,#CCFF00);pointer-events:none}
+#homeLow .hh-go::after{right:0;top:0}
+#homeLow #homeHall .mini-note::after{display:none}
+#homeLow .mn-go{position:relative!important;margin-top:12px!important;display:inline-flex!important;background:none!important;border:0!important;border-bottom:2px solid var(--hl,#CCFF00)!important;border-radius:0!important;padding:3px 0!important;font:italic 800 14px/1 Archivo,Inter,sans-serif!important;color:var(--text)!important;box-shadow:none!important}
+html:not(.dark) #homeLow .hh-go::after,html:not(.dark) #homeLow #homeFriendlies .mini-note::after{color:#4F6B00}
+html:not(.dark) #homeLow .mn-go{border-bottom-color:#4F6B00!important}
+@media (hover:hover){#homeLow .mini-note:hover .mn-t b{color:var(--hl,#CCFF00)!important}html:not(.dark) #homeLow .mini-note:hover .mn-t b{color:#4F6B00!important}}
+@media (min-width:900px){
+  #homeLow{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  #homeLow .hl-h{grid-column:1/-1}
+  #homeLow #homeNews:empty{display:none}
+  #homeLow .mini-note{border-bottom:1px solid var(--line)!important;padding:20px 24px 24px!important;min-height:150px;box-sizing:border-box}
+  #homeLow #homeHall .mini-note{border-left:1px solid var(--line)!important}
+  #homeLow .mn-t b{font-size:40px!important}
+}
+
+/* Récords de la temporada: cifras grandes en celdas planas */
+.season .records{gap:0!important;border-top:1px solid var(--line)}
+.season .rec{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important;padding:16px 14px 16px 0!important}
+.season .rec:nth-child(even){border-left:1px solid var(--line)!important;padding-left:16px!important}
+.season .rec .rec-ic{display:none!important}
+.season .rec b{font:900 46px/.9 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 62;font-stretch:62%;letter-spacing:-.01em;color:var(--text)}
+.season .rec em{font-style:normal;font-weight:800;color:var(--hl,#CCFF00)!important}
+html:not(.dark) .season .rec em{color:#4F6B00!important}
+
+#homeLow>#homeFriendlies,#homeLow>#homeHall,#homeLow>#homeNews{margin:0!important;padding:0!important}
+html[data-cat] body #content .season .records .rec,html[data-cat] body .season .records .rec{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
+html[data-cat] body #content .season .records .rec:nth-child(even),html[data-cat] body .season .records .rec:nth-child(even){border-left:1px solid var(--line)!important}
 </style>
 </head>
 <body>
@@ -6751,7 +6792,8 @@ function isDark(){return document.documentElement.classList.contains("dark")}
 // Por defecto ("Automático") sigue el modo claro/oscuro del móvil u ordenador;
 // abajo del todo se puede forzar Claro u Oscuro.
 function themeMode(){try{return localStorage.getItem("liga_theme")||"auto"}catch(_){return "auto"}}
-function systemDark(){return !!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
+// «Automático» = oscuro (decisión de la organizadora)
+function systemDark(){return true}
 function applyTheme(dark){
   document.documentElement.classList.toggle("dark",dark);
   const mode=themeMode();
@@ -6765,7 +6807,7 @@ function setThemeMode(mode){
 }
 function toggleTheme(){ setThemeMode(isDark()?"light":"dark"); }
 applyTheme(isDark());
-try{ if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{ if(!localStorage.getItem("liga_theme")) applyTheme(e.matches) }); }catch(_){}
+try{ if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{ if(themeMode()==="auto") applyTheme(systemDark()) }); }catch(_){}
 
 /* ---- skeleton mientras llegan los resultados reales ---- */
 function skeletonHTML(n){
@@ -7277,7 +7319,7 @@ document.body.classList.add("pr");
   const _ap=applyTheme; applyTheme=function(dark){ _ap(dark); const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",dark?"#0B0B0D":"#F2F1EC"); };
   setThemeMode=function(mode){ try{ localStorage.setItem("liga_tema",mode); }catch(_){} applyTheme(mode==="auto"?systemDark():mode==="dark"); try{ if(document.body.classList.contains("cfg-open")&&typeof renderConfig==="function") renderConfig(); }catch(_){} };
   const curMode=themeMode(); applyTheme(curMode==="auto"?systemDark():curMode==="dark");
-  try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{ if(themeMode()==="auto") applyTheme(e.matches); }); }catch(_){}
+  try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{ if(themeMode()==="auto") applyTheme(systemDark()); }); }catch(_){}
   // Barra de progreso de lectura
   const bar=document.createElement("div"); bar.className="pr-progress"; bar.setAttribute("aria-hidden","true"); (document.querySelector("header")||document.body).appendChild(bar);
   let tk=false; addEventListener("scroll",()=>{ if(tk) return; tk=true; requestAnimationFrame(()=>{ const h=document.documentElement.scrollHeight-innerHeight; bar.style.transform=`scaleX(${h>0?scrollY/h:0})`; tk=false; }); },{passive:true});
