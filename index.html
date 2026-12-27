@@ -3746,6 +3746,81 @@ html[data-cat] body #leagueTabs button{display:block!important;justify-items:cen
 }
 
 @media (min-width:900px){ footer .ft-big .fk{padding-left:var(--cl,28px)!important;padding-right:var(--cl,28px)!important} }
+
+/* Copa: cuadro */
+.bk{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -4px 0;padding:0 4px 8px;scrollbar-width:none}
+.bk::-webkit-scrollbar{display:none}
+.bk-col{scroll-snap-align:start;display:flex;flex-direction:column;padding-right:26px}
+.bk-h{font:800 10.5px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.bk-body{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-height:360px}
+.bk-pair{position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:22px;flex:1}
+.bk-pair::after{content:"";position:absolute;right:-14px;top:25%;bottom:25%;border:1px solid var(--line);border-left:0}
+.bk-pair::before{content:"";position:absolute;right:-26px;top:50%;width:12px;border-top:1px solid var(--line)}
+.bk-f .bk-body>.bk-tie{position:relative}
+.bk-f .bk-body>.bk-tie::after{content:"";position:absolute;right:-26px;top:50%;width:26px;border-top:1px solid var(--line)}
+.bk-tie{display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bk-t{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 2px;font:800 14px/1.15 Inter,sans-serif;color:var(--text);cursor:pointer;min-width:0}
+.bk-t+.bk-t{border-top:1px solid var(--line)}
+.bk-t i{font:900 18px/1 Archivo,Inter,sans-serif;font-variation-settings:"wdth" 70;font-style:normal;color:var(--hl,#CCFF00);width:18px;flex:0 0 18px}
+html:not(.dark) .bk-t i{color:#4F6B00}
+.bk-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-t.tbd{color:var(--muted);font-weight:600;cursor:default}
+.bk-t.me span{color:var(--hl,#CCFF00)}
+html:not(.dark) .bk-t.me span{color:#4F6B00}
+@media (hover:hover){.bk-t:not(.tbd):hover span{text-decoration:underline;text-underline-offset:3px}}
+.bk-w{padding-right:0}
+.bk-cup{display:flex;flex-direction:column;align-items:flex-start;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.bk-cup .ico,.bk-cup svg,.bk-cup i.ico5{width:34px!important;height:34px!important;color:var(--hl,#CCFF00)}
+.bk-cup b{font:900 30px/.95 Archivo,Inter,sans-serif;font-variation-settings:"wdth" 70;text-transform:uppercase}
+.bk-cup small{font-size:12px;color:var(--muted)}
+.bk-note{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+@media (max-width:700px){.bk{grid-template-columns:repeat(4,72vw)}.bk-body{min-height:330px}}
+
+/* Salón de la fama: editorial */
+.hf h2{font:900 40px/.92 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;font-stretch:70%;text-transform:uppercase;letter-spacing:-.005em!important}
+.hf .hf-g{display:block!important;border-top:1px solid var(--line);margin-top:16px}
+.hf .hf-l{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important;padding:16px 0!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:6px 16px}
+.hf .hf-lh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.hf .hf-lh b{font:900 24px/1 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;text-transform:uppercase}
+.hf .hf-lh span{font-size:11px!important;color:var(--muted)!important;letter-spacing:.04em}
+.hf .hf-sl{background:none!important;border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important}
+.hf .hf-sl svg{display:none!important}
+.hf .hf-sl small{font:800 10px/1 Inter,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)!important;display:block;margin-bottom:5px}
+.hf .hf-sl b{font-size:15px!important;font-weight:800!important}
+.hf .hf-sl:not(.dim) b{color:var(--hl,#CCFF00)!important}
+html:not(.dark) .hf .hf-sl:not(.dim) b{color:#4F6B00!important}
+.hf .hf-sl.dim b{color:var(--muted)!important}
+
+/* Pie del móvil: índice 2×2 como el del ordenador */
+@media (max-width:899px){
+  html[data-cat] body .whatsapp-banner.wa-mini{display:none!important}
+  footer .ft-tools .ft-wa{display:flex!important}
+  html[data-cat] body.pr footer .ft-tools{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;width:calc(100% - 36px)!important;max-width:none!important;margin:24px auto 0!important;padding:0!important;border-top:1px solid var(--line);box-sizing:border-box!important}
+  footer .ft-tools::after{display:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn,html[data-cat] body.pr footer .ft-tools .ft-btn.ft-cfg{all:unset;box-sizing:border-box;position:relative;display:flex!important;flex-direction:column;justify-content:flex-start;gap:14px;min-height:96px;padding:14px 12px 16px!important;cursor:pointer;color:var(--text)!important;border-bottom:1px solid var(--line)!important;font:italic 900 19px/.95 Archivo,Inter,sans-serif!important;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.005em;background:none!important;border-radius:0!important;box-shadow:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:nth-child(odd){padding-left:0!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn:nth-child(even){border-left:1px solid var(--line)!important}
+  html[data-cat] body.pr footer .ft-tools .ft-btn::before{content:attr(data-n);font:800 10px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--muted);font-style:normal}
+  html[data-cat] body.pr footer .ft-tools .ft-btn::after{content:"↗";position:absolute;right:10px;top:10px;font:400 18px/1 Inter,sans-serif;font-style:normal;color:var(--hl,#CCFF00)}
+  html[data-cat]:not(.dark) body.pr footer .ft-tools .ft-btn::after{color:#4F6B00}
+  html[data-cat] body.pr footer .ft-tools .ft-btn svg,html[data-cat] body.pr footer .ft-tools .ft-btn i.ico5{display:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme{grid-column:1/-1;display:flex!important;justify-content:flex-start!important;gap:18px!important;margin:0!important;padding:14px 0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;order:9}
+  html[data-cat] body.pr footer .ft-tools .ft-theme::before{content:"Tema";font:800 10px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);align-self:center}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button{all:unset;cursor:pointer;font:italic 800 14px/1 Archivo,Inter,sans-serif!important;color:var(--muted)!important;padding:4px 0!important;border-bottom:2px solid transparent!important;background:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button svg,html[data-cat] body.pr footer .ft-tools .ft-theme button i{display:none!important}
+  html[data-cat] body.pr footer .ft-tools .ft-theme button.on{color:var(--text)!important;border-bottom-color:var(--hl,#CCFF00)!important;background:none!important}
+  html[data-cat]:not(.dark) body.pr footer .ft-tools .ft-theme button.on{border-bottom-color:#4F6B00!important}
+  footer .ft-big .fk{padding-left:18px!important;padding-right:18px!important}
+}
+
+.cup-mini{width:100%!important;max-width:none!important}
+.bk{width:100%;box-sizing:border-box}
+.bk-t.tbd,div.bk-t{padding-left:2px!important;margin:0!important;background:none!important;border-radius:0!important}
+.bk-cup b{font-size:24px!important;overflow-wrap:normal}
+@media (min-width:701px){.bk{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:899px){
+  html[data-cat] body.pr footer .ft-tools .ft-btn,html[data-cat] body.pr footer .ft-tools .ft-btn.ft-cfg{text-align:left!important;align-items:flex-start!important;width:auto!important;margin:0!important}
+}
 </style>
 </head>
 <body>
@@ -8030,7 +8105,7 @@ async function shareAwards(){
     go(dir,dx,Math.round(Math.max(170,Math.min(320,(w-Math.abs(dx))/Math.max(vel,1.1))))); }
   function stop(){ st=0; if(tgt){ tgt.removeEventListener("touchmove",onMove); tgt.removeEventListener("touchend",onEnd); tgt.removeEventListener("touchcancel",onEnd); tgt=null; } }
   document.addEventListener("touchstart",e=>{ stop(); if(busy||!LIGA_VIEWS.includes(currentView)||document.querySelector(".modal.open,.modal[style*='flex']")) return;
-    const t=e.target; card=document.getElementById("panelSection"); if(!card||!card.contains(t)||t.closest("input,textarea,select,.league-tabs,.liga-sub,.tl-s,.bracket-wrap,.tm-s")) return;
+    const t=e.target; card=document.getElementById("panelSection"); if(!card||!card.contains(t)||t.closest("input,textarea,select,.league-tabs,.liga-sub,.tl-s,.bracket-wrap,.bk,.tm-s")) return;
     let el=t; while(el&&el!==card){ if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)) return; el=el.parentElement; }
     sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; st=1; t0=performance.now();
     // los eventos siguen llegando al elemento tocado aunque la tarjeta se vuelva a pintar
@@ -8224,6 +8299,26 @@ function xmCdPlace(){ const hd=document.querySelector("header"), cd=hd&&hd.query
 (function(){ function cw(){ const m=document.querySelector("main.wrap"); if(!m) return; const r=m.getBoundingClientRect(), pl=parseFloat(getComputedStyle(m).paddingLeft)||0;
   document.documentElement.style.setProperty("--cw",(r.width-2*pl)+"px"); document.documentElement.style.setProperty("--cl",(r.left+pl)+"px"); }
   addEventListener("resize",cw); setTimeout(cw,100); setTimeout(cw,1500); })();
+
+/* ===== Copa: cuadro de eliminatorias de verdad ===== */
+(function(){ const _rc=renderCup; renderCup=function(L){ _rc.apply(this,arguments);
+  try{ if(!(L&&L.teams&&L.teams.length)) return; const c=document.getElementById("content"), mini=c.querySelector(".cup-mini"); if(!mini) return;
+    const k=currentLeague, top=calcStandings(L).slice(0,8), done=allLeaguePlayed(L);
+    const QF=[[0,7],[3,4],[2,5],[1,6]];
+    const row=i=>{ const t=top[i]; const nm=t?t.team:"Por definir"; const me=playerSession&&playerSession.team===nm;
+      return `<button class="bk-t${t?"":" tbd"}${me?" me":""}" ${t?`onclick="showTeam('${k}',${JSON.stringify(nm).replace(/"/g,"&quot;")})"`:"disabled"}><i>${i+1}</i><span>${esc(nm)}</span></button>`; };
+    const tie=(a,b)=>`<div class="bk-tie">${a}${b}</div>`;
+    const ph=t=>`<div class="bk-t tbd"><i></i><span>${t}</span></div>`;
+    const champ=k==="fem"?"Campeonas":k==="tenis"?"Campeón":"Campeones";
+    const head=mini.querySelector(".cup-head");
+    mini.innerHTML=(head?head.outerHTML:"")+`<div class="bk" role="group" aria-label="Cuadro de la Copa">
+      <div class="bk-col bk-qf"><div class="bk-h">Cuartos</div><div class="bk-body"><div class="bk-pair">${tie(row(0),row(7))}${tie(row(3),row(4))}</div><div class="bk-pair">${tie(row(2),row(5))}${tie(row(1),row(6))}</div></div></div>
+      <div class="bk-col bk-sf"><div class="bk-h">Semifinales</div><div class="bk-body"><div class="bk-pair">${tie(ph("Ganador C1"),ph("Ganador C2"))}${tie(ph("Ganador C3"),ph("Ganador C4"))}</div></div></div>
+      <div class="bk-col bk-f"><div class="bk-h">Final</div><div class="bk-body">${tie(ph("Finalista 1"),ph("Finalista 2"))}</div></div>
+      <div class="bk-col bk-w"><div class="bk-h">${champ}</div><div class="bk-body"><div class="bk-cup">${icon("trophy","em")}<b>Por decidir</b><small>${done?"Liga terminada":"Cuadro provisional"}</small></div></div></div>
+    </div><p class="bk-note">${done?"Cruces definitivos.":"Los cruces cambian según la clasificación hasta que termine la liga."} Toca una pareja para ver su ficha.</p>`;
+  }catch(_){}
+}; })();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
