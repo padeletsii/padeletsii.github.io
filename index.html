@@ -3832,6 +3832,80 @@ html:not(.dark) .hf .hf-sl:not(.dim) b{color:#4F6B00!important}
 
 #homeLow .hh-go{right:0!important}
 @media (max-width:899px){html[data-cat] body.pr footer .ft-tools{margin-top:8px!important}html[data-cat] body.pr footer{padding-top:18px!important}}
+
+/* =====================================================================
+   PREMIUM · Liquid Glass, muelles y luz especular
+   ===================================================================== */
+:root{--spring:cubic-bezier(.34,1.45,.55,1);--ease-out:cubic-bezier(.22,1,.36,1);
+  --glass-bg:rgba(22,22,26,.52);--glass-brd:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.22);--glass-sh:0 18px 50px -14px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.25)}
+html:not(.dark){--glass-bg:rgba(255,255,255,.58);--glass-brd:rgba(255,255,255,.7);--glass-hi:rgba(255,255,255,.9);--glass-sh:0 18px 44px -16px rgba(20,20,30,.35),0 2px 6px rgba(20,20,30,.08)}
+
+/* --- barra de pestañas flotante de cristal (móvil) --- */
+@media (max-width:899px){
+  html[data-cat] body.pr:not(.admin-mode) .bottom-nav{left:14px!important;right:14px!important;bottom:calc(env(safe-area-inset-bottom) + 10px)!important;width:auto!important;border-radius:32px!important;padding:6px!important;
+    background:var(--glass-bg)!important;border:1px solid var(--glass-brd)!important;border-top:1px solid var(--glass-brd)!important;
+    backdrop-filter:blur(26px) saturate(190%) brightness(1.05)!important;-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.05)!important;
+    box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(255,255,255,.04)!important;overflow:hidden;isolation:isolate;
+    transition:transform .55s var(--spring),opacity .3s!important}
+  html[data-cat] body.pr:not(.admin-mode) .bottom-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    background:radial-gradient(120px 60px at var(--mx,50%) 0%,rgba(255,255,255,.18),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.08),transparent 45%)}
+  html[data-cat] body.pr:not(.admin-mode) .bottom-nav.bn-hide{transform:translateY(8px) scale(.88)!important;opacity:.92}
+  html[data-cat] body.pr .bottom-nav button{position:relative;z-index:1;padding:8px 0 6px!important;border-radius:26px!important;transition:transform .45s var(--spring),color .3s!important}
+  html[data-cat] body.pr .bottom-nav button:active{transform:scale(.9)!important}
+  html[data-cat] body.pr .bottom-nav button .bn-icon-wrap,html[data-cat] body.pr .bottom-nav button.active .bn-icon-wrap{background:none!important;box-shadow:none!important;animation:none!important}
+  html[data-cat] body.pr .bottom-nav button.active{color:var(--hl,#CCFF00)!important}
+  html[data-cat]:not(.dark) body.pr .bottom-nav button.active{color:#3E5200!important}
+  html[data-cat] body.pr .bottom-nav button.active .bn-stroke{stroke:currentColor!important}
+  .bn-lens{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:26px;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(204,255,0,.26),rgba(204,255,0,.12));border:1px solid rgba(204,255,0,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -6px rgba(204,255,0,.35);
+    transition:transform .6s var(--spring),width .6s var(--spring)}
+  html:not(.dark) .bn-lens{background:linear-gradient(180deg,rgba(204,255,0,.55),rgba(204,255,0,.32));border-color:rgba(120,160,0,.35)}
+  html[data-cat="tenis"] .bn-lens{background:linear-gradient(180deg,rgba(217,105,58,.3),rgba(217,105,58,.14));border-color:rgba(217,105,58,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 18px -6px rgba(217,105,58,.4)}
+  html[data-cat="tenis"] body.pr .bottom-nav button.active{color:#E07A4B!important}
+}
+
+/* --- cabecera de cristal con borde de desplazamiento --- */
+html[data-cat] body.pr header{background:rgba(11,11,13,.66)!important;backdrop-filter:blur(24px) saturate(180%)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)!important}
+html[data-cat]:not(.dark) body.pr header{background:rgba(242,241,236,.78)!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
+
+/* --- ventanas como hojas de cristal --- */
+html[data-cat] body .modal{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);transition:background .35s var(--ease-out)}
+html[data-cat] body .modal .modal-card{background:linear-gradient(180deg,rgba(34,34,40,.82),rgba(20,20,24,.86))!important;backdrop-filter:blur(34px) saturate(180%);-webkit-backdrop-filter:blur(34px) saturate(180%);
+  border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html[data-cat]:not(.dark) body .modal .modal-card{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(248,247,243,.9))!important;border-color:rgba(255,255,255,.8)!important;box-shadow:0 40px 90px -30px rgba(20,20,30,.45),inset 0 1px 0 #fff!important}
+html[data-cat] body .modal.open .modal-card{animation:sheetIn .6s var(--ease-out) both}
+@keyframes sheetIn{from{transform:translateY(40px) scale(.965);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:899px){@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}}
+
+/* --- botón de admin de cristal --- */
+html[data-cat] body .admin-btn{background:var(--glass-bg)!important;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--glass-brd)!important;box-shadow:var(--glass-sh),inset 0 1px 0 var(--glass-hi)!important}
+
+/* --- respuesta al tocar: muelle --- */
+html[data-cat] body.pr :is(.mini-note,.ft-btn,.bk-t,.journey .match,.st-r,.hs-r,.rr>*,.xm-btn,.primary,.secondary,.mn-go){transition:transform .5s var(--spring),background .25s,color .25s}
+html[data-cat] body.pr :is(.mini-note,.journey .match,.rr>*,.xm-btn,.primary,.secondary):active{transform:scale(.975)}
+html[data-cat] body.pr :is(.st-r,.hs-r,.bk-t):active{transform:scale(.985)}
+
+/* --- tarjetas grandes con brillo que sigue al dedo o al ratón --- */
+.xm-wr.xw2,.pr-hero{--mx:70%;--my:0%}
+.xm-wr.xw2::after,.pr-hero .glare{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(420px 280px at var(--mx) var(--my),rgba(255,255,255,.10),transparent 60%);transition:opacity .4s}
+.xm-wr.xw2>*:not(.xw-wm){position:relative;z-index:1}
+
+/* --- barra de progreso de lectura fina --- */
+@media (prefers-reduced-motion:reduce){.bn-lens,html[data-cat] body .modal.open .modal-card{transition:none!important;animation:none!important}}
+
+@media (max-width:899px){html[data-cat] body.pr:not(.admin-mode) .bottom-nav{view-transition-name:none!important;--glass-bg:rgba(18,18,22,.74)}
+html[data-cat]:not(.dark) body.pr:not(.admin-mode) .bottom-nav{--glass-bg:rgba(255,255,255,.62)}}
+
+/* borde de desplazamiento bajo la cabecera (donde cuelgan las luces) */
+.xm-lights{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);background:linear-gradient(rgba(11,11,13,.55),transparent)}
+html:not(.dark) .xm-lights{background:linear-gradient(rgba(242,241,236,.6),transparent)}
+/* menú del ordenador como cápsula de cristal */
+@media (min-width:900px){
+  html[data-cat] body.pr header #nav{background:var(--glass-bg)!important;border:1px solid var(--glass-brd)!important;border-radius:999px!important;padding:4px!important;gap:2px!important;box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 24px -12px rgba(0,0,0,.5)!important;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+  html[data-cat] body.pr header #nav button{transition:background .4s var(--spring),color .3s,transform .4s var(--spring)!important}
+  html[data-cat] body.pr header #nav button:active{transform:scale(.94)}
+}
 </style>
 </head>
 <body>
@@ -8330,6 +8404,24 @@ function xmCdPlace(){ const hd=document.querySelector("header"), cd=hd&&hd.query
     </div><p class="bk-note">${done?"Cruces definitivos.":"Los cruces cambian según la clasificación hasta que termine la liga."} Toca una pareja para ver su ficha.</p>`;
   }catch(_){}
 }; })();
+
+/* ===== PREMIUM: lente que se desliza en la barra, brillos y vibración ===== */
+(function(){
+  const nav=document.getElementById("bottomNav"); if(!nav) return;
+  let lens=nav.querySelector(".bn-lens"); if(!lens){ lens=document.createElement("span"); lens.className="bn-lens"; nav.insertBefore(lens,nav.firstChild); }
+  let first=true;
+  function place(){ const a=nav.querySelector("button.active"); if(!a||innerWidth>=900) return; const nr=nav.getBoundingClientRect(), r=a.getBoundingClientRect();
+    if(first){ lens.style.transition="none"; } lens.style.width=r.width+"px"; lens.style.transform=`translateX(${r.left-nr.left-1}px)`;
+    if(first){ lens.offsetWidth; lens.style.transition=""; first=false; } }
+  new MutationObserver(place).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});
+  addEventListener("resize",place); setTimeout(place,300); setTimeout(place,1200);
+  // brillo especular de la barra que sigue el dedo
+  nav.addEventListener("pointermove",e=>{ const r=nav.getBoundingClientRect(); nav.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%"); },{passive:true});
+  nav.addEventListener("touchmove",e=>{ const t=e.touches[0], r=nav.getBoundingClientRect(); nav.style.setProperty("--mx",((t.clientX-r.left)/r.width*100)+"%"); },{passive:true});
+  // brillo en las tarjetas grandes (ordenador)
+  document.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; const c=e.target.closest&&e.target.closest(".xm-wr.xw2"); if(!c) return; const r=c.getBoundingClientRect();
+    c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px"); },{passive:true});
+})();
 trackEvent("visit");
 restorePlayerSession();
 if(location.hash==="#mis-partidos") currentView="profile";
